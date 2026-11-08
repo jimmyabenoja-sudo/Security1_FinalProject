@@ -11,7 +11,7 @@
  * real mailbox for admin OTP delivery.
  */
 $config = [
-    'email' => getenv('ADMIN_EMAIL') ?: 'kenjeeabenoja@gmail.com',
+    'email' => getenv('ADMIN_EMAIL') ?: 'laarn8@gmail.com',
 ];
 
 $local_file = __DIR__ . '/admin.local.php';

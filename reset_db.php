@@ -4,7 +4,7 @@ $db_user = 'root';
 $db_pass = '';
 
 $admin_config = require __DIR__ . '/config/admin.php';
-$admin_email = (string) ($admin_config['email'] ?? 'admin@realestate.local');
+$admin_email = (string) ($admin_config['email'] ?? 'laarn8@gmail.com');
 
 $conn = new PDO("mysql:host=$host", $db_user, $db_pass);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

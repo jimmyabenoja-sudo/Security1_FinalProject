@@ -4,7 +4,7 @@ $username = 'root';
 $password = '';
 
 $admin_config = require __DIR__ . '/config/admin.php';
-$admin_email = (string) ($admin_config['email'] ?? 'admin@realestate.local');
+$admin_email = (string) ($admin_config['email'] ?? 'laarn8@gmail.com');
 
 try {
     $conn = new PDO("mysql:host=$host", $username, $password);

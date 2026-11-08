@@ -18,7 +18,7 @@ $db_user = 'root';
 $db_pass = '';
 
 $admin_config = require __DIR__ . '/config/admin.php';
-$admin_email = (string) ($admin_config['email'] ?? 'kenjeeabenoja@gmail.com');
+$admin_email = (string) ($admin_config['email'] ?? 'laarn8@gmail.com');
 
 try {
     $conn = new PDO(

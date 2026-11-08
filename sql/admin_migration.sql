@@ -28,7 +28,7 @@ SELECT
     'ADMIN-0001', 'Admin', 'admin', 'admin',
     '$2y$10$UUhTpPRRj0zzuy6e4K4L1uPTrrHiWJLK6eqOYvV6N.M78Clvl8un2',
     'System', NULL, 'Administrator', NULL,
-    '2000-01-01', 26, 'Other', 'kenjeeabenoja@gmail.com', '00000000000',
+    '2000-01-01', 26, 'Other', 'laarn8@gmail.com', '00000000000',
     'Admin Office', 'Admin', 'Admin', 'Admin', 'Philippines', '0000',
     'Admin account recovery', '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',
     'Admin account recovery', '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',

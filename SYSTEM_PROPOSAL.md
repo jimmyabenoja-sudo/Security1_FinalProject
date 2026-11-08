@@ -203,7 +203,7 @@ id_number    : ADMIN-0001
 username     : Admin
 account_type : admin
 role         : admin
-email        : kenjeeabenoja@gmail.com
+email        : laarn8@gmail.com
 password     : @dm1n (bcrypt hash stored in the database)
 ```
 
@@ -286,7 +286,7 @@ The system provides deterministic seed data for local development and demonstrat
 | `username` | `Admin` |
 | `account_type` | `admin` |
 | `role` | `admin` |
-| `email` | `kenjeeabenoja@gmail.com` |
+| `email` | `laarn8@gmail.com` |
 | `password` | `@dm1n` |
 | `email_verified_at` | Set to the seed timestamp |
 
@@ -354,7 +354,7 @@ The administrator seed is idempotent. `seed.php` updates the admin email and rol
 
 ### 12.3 Email testing
 
-- A test message is sent to `kenjeeabenoja@gmail.com` through the configured SMTP provider.
+- A test message is sent to `laarn8@gmail.com` through the configured SMTP provider.
 - OTP delivery is verified during the admin login flow.
 - Alert emails are logged as `ALERT_EMAIL_SENT` or `ALERT_EMAIL_FAILED`.
 

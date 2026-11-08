@@ -16,7 +16,7 @@ Open `http://127.0.0.1:8000`.
 - Sign in through the normal login page: `http://127.0.0.1:8000/login.php`
 - Username: `Admin`
 - Password: `@dm1n`
-- Administrator email: `kenjeeabenoja@gmail.com`
+- Administrator email: `laarn8@gmail.com`
 - Dashboard: `http://127.0.0.1:8000/admin_dashboard.php`
 
 Administrators complete the same email OTP step as buyers and sellers. The old `admin_login.php` portal redirects to `login.php`.
