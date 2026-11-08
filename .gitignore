@@ -1,0 +1,17 @@
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Local SMTP credentials (Gmail App Password, etc.)
+config/mail.local.php
+
+# Local reCAPTCHA secret key
+config/recaptcha.local.php
+
+# Local administrator OTP mailbox
+config/admin.local.php
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
