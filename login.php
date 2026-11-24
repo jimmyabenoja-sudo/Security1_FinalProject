@@ -3,7 +3,7 @@ $page_title = 'Sign In';
 $container_class = 'login-main-container';
 include 'config/db.php';
 require_once 'includes/otp.php';
-require_once 'includes/recaptcha.php';
+require_once 'includes/captcha.php';
 
 $pending_otp = otp_current_flow();
 
@@ -167,7 +167,7 @@ include 'includes/header.php';
                         id="username" 
                         name="username" 
                         class="form-input" 
-                        placeholder="Enter your username" 
+                        placeholder="e.g. juan_dela"
                         pattern="[A-Za-z][A-Za-z0-9_]{0,49}"
                         maxlength="50"
                         title="1-50 characters, starts with a letter"
@@ -228,7 +228,7 @@ include 'includes/header.php';
                 <a href="forgot_password.php" class="forgot-link">Forgot Password?</a>
             </div>
 
-            <?php echo recaptcha_widget(); ?>
+            <?php echo captcha_widget(); ?>
 
             <!-- Submit Button -->
             <button type="submit" class="btn-login-cta" id="loginSubmitBtn" <?php echo $is_login_locked ? 'disabled' : ''; ?>>

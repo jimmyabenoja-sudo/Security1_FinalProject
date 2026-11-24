@@ -2,7 +2,7 @@
 require_once 'config/db.php';
 require_once 'includes/otp.php';
 require_once 'includes/mailer.php';
-require_once 'includes/recaptcha.php';
+require_once 'includes/captcha.php';
 require_once 'includes/password_reset.php';
 
 $reset_security = session_security_config();
@@ -34,10 +34,7 @@ $action = (string) ($_POST['action'] ?? '');
 
 if ($action === 'identify') {
     // The CAPTCHA belongs to the identify step only.
-    $captcha = recaptcha_verify(
-        $_POST['g-recaptcha-response'] ?? '',
-        $_SERVER['REMOTE_ADDR'] ?? null
-    );
+    $captcha = captcha_verify($_POST['captcha_code'] ?? '');
 
     if (!$captcha['ok']) {
         forgot_fail($captcha['error']);

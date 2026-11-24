@@ -3048,3 +3048,124 @@ footer .footer-links span {
         padding: 28px 20px;
     }
 }
+
+/* ==========================================================================
+   Letter CAPTCHA + form placeholder examples
+   ========================================================================== */
+
+.form-group input::placeholder,
+.form-group select::placeholder,
+.form-input::placeholder,
+.phone-input-group input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+    font-weight: 400;
+}
+
+.letter-captcha {
+    margin: 14px 0 4px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%);
+}
+
+.letter-captcha-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.letter-captcha-label {
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.letter-captcha-refresh {
+    background: transparent;
+    border: none;
+    color: var(--brand-blue);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 0;
+    text-decoration: underline;
+}
+
+.letter-captcha-refresh:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.letter-captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.letter-captcha-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 46px;
+    padding: 8px 13px;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.letter-captcha-code span {
+    display: inline-block;
+    color: #1e3a8a;
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1;
+    text-shadow: 1px 1px 0 #dbeafe;
+}
+
+.letter-captcha-input-wrap {
+    flex: 1 1 180px;
+    min-width: 160px;
+}
+
+.letter-captcha-input {
+    padding-left: 14px !important;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.letter-captcha-input::placeholder {
+    letter-spacing: normal;
+    text-transform: none;
+    font-weight: 400;
+}
+
+.letter-captcha-hint {
+    color: var(--text-muted);
+    font-size: 11.5px;
+    line-height: 1.4;
+    margin-top: 6px;
+}
+
+@media (max-width: 520px) {
+    .letter-captcha {
+        padding: 12px;
+    }
+
+    .letter-captcha-row {
+        align-items: stretch;
+    }
+
+    .letter-captcha-input-wrap {
+        flex-basis: 100%;
+    }
+}

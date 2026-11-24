@@ -2,7 +2,7 @@
 require_once 'config/db.php';
 require_once 'includes/otp.php';
 require_once 'includes/mailer.php';
-require_once 'includes/recaptcha.php';
+require_once 'includes/captcha.php';
 
 function register_fail($message)
 {
@@ -61,10 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
-$captcha = recaptcha_verify(
-    $_POST['g-recaptcha-response'] ?? '',
-    $_SERVER['REMOTE_ADDR'] ?? null
-);
+$captcha = captcha_verify($_POST['captcha_code'] ?? '');
 if (!$captcha['ok']) {
     register_fail($captcha['error']);
 }

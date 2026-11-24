@@ -3,7 +3,7 @@ $page_title = 'Reset Password';
 $container_class = 'login-main-container';
 include 'config/db.php';
 require_once 'includes/otp.php';
-require_once 'includes/recaptcha.php';
+require_once 'includes/captcha.php';
 require_once 'includes/password_reset.php';
 
 if (isset($_SESSION['user_id'])) {
@@ -258,7 +258,7 @@ include 'includes/header.php';
                             id="username"
                             name="username"
                             class="form-input"
-                            placeholder="Enter your registered username"
+                            placeholder="e.g. juan_dela"
                             pattern="[A-Za-z][A-Za-z0-9_]{5,17}"
                             maxlength="18"
                             title="6-18 characters, starts with a letter"
@@ -269,7 +269,7 @@ include 'includes/header.php';
                     </div>
                 </div>
 
-                <?php echo recaptcha_widget(); ?>
+                <?php echo captcha_widget(); ?>
 
                 <button type="submit" class="btn-login-cta" style="margin-top:10px;">
                     <span>Continue</span>

@@ -2,7 +2,7 @@
 $page_title = 'Create Account';
 $container_class = 'wide-container';
 include 'config/db.php';
-require_once 'includes/recaptcha.php';
+require_once 'includes/captcha.php';
 include 'includes/header.php';
 
 $questions = [
@@ -118,7 +118,7 @@ $questions = [
             <div class="form-row">
                 <div class="form-group">
                     <label for="password">Password <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="password" id="password" name="password" placeholder="At least 8 characters"
+                    <input type="password" id="password" name="password" placeholder="e.g. Juan@12345"
                            minlength="8" required autocomplete="new-password">
                     <div class="password-strength" id="passwordStrength">
                         <div class="password-strength-track">
@@ -131,7 +131,7 @@ $questions = [
                 </div>
                 <div class="form-group">
                     <label for="confirm_password">Re-enter Password <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password"
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="e.g. Juan@12345"
                            minlength="8" required autocomplete="new-password">
                     <div class="password-match-text" id="passwordMatchText" role="status" aria-live="polite"></div>
                 </div>
@@ -151,20 +151,20 @@ $questions = [
             <div class="form-row">
                 <div class="form-group">
                     <label for="first_name">First Name <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="first_name" name="first_name" placeholder="First name" maxlength="50"
+                    <input type="text" id="first_name" name="first_name" placeholder="e.g. Juan" maxlength="50"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
                            required>
                     <div class="field-error" id="first_name_error" role="alert"></div>
                 </div>
                 <div class="form-group">
                     <label for="middle_name">Middle Name <span class="label-optional">(optional)</span></label>
-                    <input type="text" id="middle_name" name="middle_name" placeholder="Middle name" maxlength="50"
+                    <input type="text" id="middle_name" name="middle_name" placeholder="e.g. Santos" maxlength="50"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS.">
                     <div class="field-error" id="middle_name_error" role="alert"></div>
                 </div>
                 <div class="form-group">
                     <label for="last_name">Last Name <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="last_name" name="last_name" placeholder="Last name" maxlength="50"
+                    <input type="text" id="last_name" name="last_name" placeholder="e.g. Dela Cruz" maxlength="50"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
                            required>
                     <div class="field-error" id="last_name_error" role="alert"></div>
@@ -219,25 +219,25 @@ $questions = [
             <div class="form-row">
                 <div class="form-group">
                     <label for="purok_street">Purok / Street <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="purok_street" name="purok_street" placeholder="Purok / Street" maxlength="100" required>
+                    <input type="text" id="purok_street" name="purok_street" placeholder="e.g. Purok 2, Mabini St." maxlength="100" required>
                 </div>
                 <div class="form-group">
                     <label for="barangay">Barangay <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="barangay" name="barangay" placeholder="Barangay" maxlength="100" required>
+                    <input type="text" id="barangay" name="barangay" placeholder="e.g. Poblacion" maxlength="100" required>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="municipal_city">Municipality / City <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="municipal_city" name="municipal_city" placeholder="Municipality / City" maxlength="100"
+                    <input type="text" id="municipal_city" name="municipal_city" placeholder="e.g. Cagayan de Oro" maxlength="100"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
                            required>
                     <div class="field-error" id="municipal_city_error" role="alert"></div>
                 </div>
                 <div class="form-group">
                     <label for="province">Province <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="province" name="province" placeholder="Province" maxlength="100"
+                    <input type="text" id="province" name="province" placeholder="e.g. Misamis Oriental" maxlength="100"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
                            required>
                     <div class="field-error" id="province_error" role="alert"></div>
@@ -251,7 +251,7 @@ $questions = [
                 </div>
                 <div class="form-group">
                     <label for="zip_code">ZIP Code <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="zip_code" name="zip_code" placeholder="0000"
+                    <input type="text" id="zip_code" name="zip_code" placeholder="e.g. 9000"
                            pattern="[0-9]{4}" maxlength="4" title="4-digit ZIP code" required>
                 </div>
             </div>
@@ -259,7 +259,7 @@ $questions = [
             <div class="form-row">
                 <div class="form-group">
                     <label for="email">Email Address <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="email" id="email" name="email" placeholder="you@example.com" maxlength="100" required>
+                    <input type="email" id="email" name="email" placeholder="e.g. juan.dela@email.com" maxlength="100" required>
                 </div>
                 <div class="form-group">
                     <label for="contact_number">Contact Number <span class="label-required" aria-hidden="true">*</span></label>
@@ -268,7 +268,7 @@ $questions = [
                             <span class="phone-code">+63</span>
                             <span class="phone-code-label">Country Code</span>
                         </div>
-                        <input type="tel" id="contact_number" name="contact_number" placeholder="917 123 4567"
+                        <input type="tel" id="contact_number" name="contact_number" placeholder="e.g. 917 123 4567"
                                maxlength="20" inputmode="tel" autocomplete="tel-national"
                                title="Enter the 10-digit Philippine mobile number after +63, e.g. 9171234567" required>
                     </div>
@@ -300,7 +300,7 @@ $questions = [
                     <div class="form-group">
                         <label for="auth_answer<?php echo $i; ?>">Answer <?php echo $i; ?> <span class="label-required" aria-hidden="true">*</span></label>
                         <input type="text" id="auth_answer<?php echo $i; ?>" name="auth_answer<?php echo $i; ?>"
-                               placeholder="Your answer" maxlength="255" required>
+                               placeholder="e.g. Santos" maxlength="255" required>
                     </div>
                 </div>
             <?php endfor; ?>
@@ -327,7 +327,7 @@ $questions = [
                 After registration, we will email a 6-digit code to activate your account. You cannot log in until it is verified.
             </p>
 
-            <?php echo recaptcha_widget(); ?>
+            <?php echo captcha_widget(); ?>
 
             <button type="submit" class="btn btn-primary btn-block" id="registerSubmit" style="margin-top: 10px;">
                 <span>Create Account</span>
@@ -360,6 +360,39 @@ $questions = [
         </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        var questionExamples = {
+            "What is your mother's maiden name?": "e.g. Santos",
+            "What was the name of your first pet?": "e.g. Brownie",
+            "What is the name of your elementary school?": "e.g. Mabini Elementary School",
+            "What city were you born in?": "e.g. Cagayan de Oro",
+            "What is your favorite book?": "e.g. Noli Me Tangere",
+            "What is your favorite food?": "e.g. Adobo",
+            "What was your childhood nickname?": "e.g. Jun",
+            "What is the name of your best friend in high school?": "e.g. Maria"
+        };
+
+        for (var i = 1; i <= 3; i++) {
+            (function (index) {
+                var select = document.getElementById('auth_question' + index);
+                var answer = document.getElementById('auth_answer' + index);
+
+                if (!select || !answer) {
+                    return;
+                }
+
+                function updateAnswerExample() {
+                    answer.placeholder = questionExamples[select.value] || 'e.g. Enter your answer';
+                }
+
+                select.addEventListener('change', updateAnswerExample);
+                updateAnswerExample();
+            })(i);
+        }
+    })();
+</script>
 
 <script>
     (function () {

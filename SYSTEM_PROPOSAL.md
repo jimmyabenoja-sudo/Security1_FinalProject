@@ -4,7 +4,7 @@
 
 **RealEstate** is a web-based property marketplace for buying, selling, and renting residential and commercial properties. It connects buyers with sellers, supports direct messaging and transaction tracking, and gives administrators a read-only security monitoring dashboard over an append-only audit log.
 
-The system is implemented as a PHP 8 web application backed by MariaDB/MySQL. It uses server-rendered HTML, responsive CSS, vanilla JavaScript, PHPMailer for transactional email, Google reCAPTCHA v2 on sign-in, and Chart.js for the admin dashboard's 24-hour failure chart.
+The system is implemented as a PHP 8 web application backed by MariaDB/MySQL. It uses server-rendered HTML, responsive CSS, vanilla JavaScript, PHPMailer for transactional email, a built-in letter CAPTCHA on sign-in, and Chart.js for the admin dashboard's 24-hour failure chart.
 
 **Live development URL:** `http://127.0.0.1:8000`
 
@@ -13,7 +13,7 @@ The system is implemented as a PHP 8 web application backed by MariaDB/MySQL. It
 ## 2. Objectives
 
 1. Provide a secure, easy-to-use property listing platform for buyers and sellers.
-2. Protect accounts with strong password policy, reCAPTCHA, email OTP verification, login lockouts, and idle-session timeouts.
+2. Protect accounts with strong password policy, a letter CAPTCHA, email OTP verification, login lockouts, and idle-session timeouts.
 3. Give administrators a unified sign-in experience through the same `login.php` + OTP flow as buyers and sellers.
 4. Maintain an append-only activity log that supports auditing without allowing application-level edits or deletions.
 5. Surface security findings through a read-only monitoring dashboard with summary metrics, failure charts, top offending IPs, automated flags, and recent events.
@@ -28,7 +28,7 @@ The system is implemented as a PHP 8 web application backed by MariaDB/MySQL. It
 - Buyer and seller registration with email verification.
 - Property listing creation, editing, publishing, and status changes.
 - Property search, favorites, messaging, and transaction records.
-- Secure authentication with password verification, reCAPTCHA, email OTP, lockout handling, and session hardening.
+- Secure authentication with password verification, a letter CAPTCHA, email OTP, lockout handling, and session hardening.
 - Administrator role stored in the `users` table and validated against the database on every dashboard request.
 - Read-only administrator security dashboard with automatic JSON refresh every 60 seconds.
 - Append-only activity logging for authentication, OTP, account, admin, and alert events.
@@ -63,7 +63,7 @@ The public registration form only creates buyers and sellers. Administrator acco
 ### 5.1 Buyer
 
 - Register with personal information, security questions, and a verified email address.
-- Sign in with username, password, reCAPTCHA, and a six-digit email OTP.
+- Sign in with username, password, a letter CAPTCHA, and a six-digit email OTP.
 - Browse available sale and rental properties.
 - Filter and search by location, property type, price, and listing type.
 - View property details, image galleries, and seller information.
@@ -84,7 +84,7 @@ The public registration form only creates buyers and sellers. Administrator acco
 
 ### 5.3 Administrator
 
-- Sign in through `login.php` with username, password, reCAPTCHA, and email OTP.
+- Sign in through `login.php` with username, password, a letter CAPTCHA, and email OTP.
 - Open `admin_dashboard.php`; every successful open appends `ADMIN_VIEWED_DASHBOARD`.
 - View today's summary cards:
   - Successful log-ins
@@ -111,7 +111,7 @@ The public registration form only creates buyers and sellers. Administrator acco
 |---|---|
 | Password storage | `password_hash()` / `password_verify()` using PHP's default bcrypt algorithm. |
 | Password policy | Registration and password changes enforce length, uppercase, lowercase, number, and symbol requirements. Login itself only checks that a password was supplied, allowing legacy and seeded accounts to authenticate. |
-| Bot protection | Google reCAPTCHA v2 is verified server-side before credential checks. |
+| Bot protection | A built-in five-letter CAPTCHA is verified server-side before credential checks. |
 | OTP verification | Six-digit codes generated with `random_int()`, stored as hashes, single-use, time-limited, attempt-limited, and resend-cooldown protected. |
 | Session security | HttpOnly, SameSite=Lax cookies; HTTPS-aware Secure flag; session ID regeneration after login; idle timeout; cache prevention. |
 | Login lockout | Consecutive failure tracking with escalating lockout tiers and alert emails. |
@@ -120,7 +120,7 @@ The public registration form only creates buyers and sellers. Administrator acco
 | Admin authorization | Dashboard validates `users.role = 'admin'` from the database on every request. |
 | Admin access denial | Non-admin attempts return HTTP 403 and append `ADMIN_ACCESS_DENIED` with available session identity. |
 | Admin session polling | JSON auto-refresh validates the admin session but does not extend the idle timer. |
-| Secrets management | SMTP credentials, reCAPTCHA secret keys, and local admin mailbox overrides live in ignored `*.local.php` configuration files. |
+| Secrets management | SMTP credentials and local admin mailbox overrides live in ignored `*.local.php` configuration files. The letter CAPTCHA needs no secret key. |
 
 ---
 
@@ -138,7 +138,7 @@ PHP application (Apache or PHP built-in server)
   |-- Admin pages: admin_dashboard, admin_dashboard_data (JSON)
   |-- Processes: login_process, otp_verify_process, register_process,
   |              forgot_password_process, message and listing handlers
-  |-- Services: activity_log, otp, mailer, login_lockout, recaptcha,
+  |-- Services: activity_log, otp, mailer, login_lockout, captcha,
   |             security_alerts, ip_block, admin_auth, admin_monitoring
   |
   v
@@ -150,7 +150,6 @@ MariaDB / MySQL
   v
 External services
   |-- SMTP (Gmail or local Mailpit) for OTP and security alerts
-  |-- Google reCAPTCHA siteverify endpoint
 ```
 
 ### Technology stack
@@ -162,7 +161,7 @@ External services
 | Front end | HTML5, CSS3, vanilla JavaScript |
 | Charting | Local `js/chart.umd.min.js` |
 | Email | PHPMailer 6, SMTP |
-| Bot protection | Google reCAPTCHA v2 |
+| Bot protection | Built-in five-letter CAPTCHA |
 | Development server | PHP built-in server (`php -S 127.0.0.1:8000`) |
 
 ---
@@ -215,9 +214,9 @@ The separate legacy `admins` table is retained on existing databases for histori
 
 ```text
 1. User opens login.php
-2. User submits username + password + reCAPTCHA
+2. User submits username + password + letter CAPTCHA
 3. login_process.php:
-   - verifies reCAPTCHA
+   - verifies the letter CAPTCHA
    - checks lockout state
    - verifies the password hash
    - issues a six-digit OTP
@@ -350,7 +349,7 @@ The administrator seed is idempotent. `seed.php` updates the admin email and rol
 - Expired sessions are rejected.
 - No application code executes `UPDATE` or `DELETE` on `activity_logs`.
 - Login lockout and OTP cooldown behave as configured.
-- reCAPTCHA failure is refused before credentials are checked.
+- CAPTCHA failure is refused before credentials are checked.
 
 ### 12.3 Email testing
 
@@ -367,7 +366,7 @@ The administrator seed is idempotent. `seed.php` updates the admin email and rol
 - PHP 8.0 or newer with PDO MySQL and OpenSSL enabled.
 - MariaDB 10.4 or MySQL 8.
 - SMTP account or local Mailpit/MailHog for OTP and alert email.
-- Google reCAPTCHA v2 site and secret keys.
+- No third-party CAPTCHA keys are required.
 
 ### 13.2 Configuration files
 
@@ -376,8 +375,8 @@ The administrator seed is idempotent. `seed.php` updates the admin email and rol
 | `config/db.php` | Database credentials and session bootstrap | No |
 | `config/mail.php` | SMTP defaults | No |
 | `config/mail.local.php` | Real SMTP credentials | Yes |
-| `config/recaptcha.php` | reCAPTCHA defaults | No |
-| `config/recaptcha.local.php` | Real reCAPTCHA keys | Yes |
+| `config/recaptcha.php` | Legacy Google reCAPTCHA defaults (unused) | No |
+| `config/recaptcha.local.php` | Legacy Google reCAPTCHA keys (unused) | Yes |
 | `config/admin.php` | Seeded administrator defaults | No |
 | `config/admin.local.php` | Local administrator OTP mailbox | Yes |
 

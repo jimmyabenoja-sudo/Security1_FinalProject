@@ -38,7 +38,7 @@ D:\Xampp\php\php.exe reset_db.php
 
 - [System Proposal](SYSTEM_PROPOSAL.md)
 - [OTP Setup](OTP_SETUP.md)
-- [reCAPTCHA Setup](RECAPTCHA_SETUP.md)
+- [CAPTCHA Setup](CAPTCHA_SETUP.md)
 - [Security Alerts](SECURITY_ALERTS.md)
 
 ## Security notes
@@ -47,4 +47,5 @@ D:\Xampp\php\php.exe reset_db.php
 - Dashboard access requires `users.role = 'admin'`, validated against the database.
 - The dashboard JSON endpoint returns an empty HTTP 403 when no admin session exists.
 - Local secrets belong in `config/*.local.php` files, which are ignored by Git.
+- Public forms use a built-in letter CAPTCHA; no Google reCAPTCHA keys are required.
 - Change the default administrator password after the first sign-in.

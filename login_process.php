@@ -3,7 +3,7 @@ require_once 'config/db.php';
 require_once 'includes/otp.php';
 require_once 'includes/mailer.php';
 require_once 'includes/login_lockout.php';
-require_once 'includes/recaptcha.php';
+require_once 'includes/captcha.php';
 
 $login_security = session_security_config();
 $d1_seconds = max(0, (int) ($login_security['d1_seconds'] ?? 4));
@@ -33,12 +33,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
-// Server-side reCAPTCHA check. A missing or invalid token is refused before
-// any credential or lockout logic runs.
-$captcha = recaptcha_verify(
-    $_POST['g-recaptcha-response'] ?? '',
-    $_SERVER['REMOTE_ADDR'] ?? null
-);
+// Server-side letter CAPTCHA check. A missing or invalid code is refused
+// before any credential or lockout logic runs.
+$captcha = captcha_verify($_POST['captcha_code'] ?? '');
 if (!$captcha['ok']) {
     activity_log($conn, 'LOGIN_FAILED', [
         'reason' => 'captcha_failed',

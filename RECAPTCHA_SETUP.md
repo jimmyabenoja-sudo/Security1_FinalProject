@@ -1,4 +1,8 @@
-# Google reCAPTCHA v2 Setup
+# Google reCAPTCHA v2 Setup (Legacy)
+
+> **Legacy note:** The public forms now use the built-in letter CAPTCHA. See
+> [CAPTCHA_SETUP.md](CAPTCHA_SETUP.md). This Google reCAPTCHA document is kept
+> for historical reference only.
 
 ## 1. Create keys
 
