@@ -211,6 +211,10 @@ foreach ([1 => [$auth_question1, $auth_answer1], 2 => [$auth_question2, $auth_an
     }
 }
 
+if (count(array_unique([$auth_question1, $auth_question2, $auth_question3])) !== 3) {
+    register_fail('Please choose three different security questions.');
+}
+
 /* ------------------------------------------------------------------
    Duplicate checks
    ------------------------------------------------------------------ */

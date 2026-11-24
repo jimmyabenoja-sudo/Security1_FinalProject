@@ -374,23 +374,89 @@ $questions = [
             "What is the name of your best friend in high school?": "e.g. Maria"
         };
 
+        var selects = [];
+        var answers = [];
+
         for (var i = 1; i <= 3; i++) {
-            (function (index) {
-                var select = document.getElementById('auth_question' + index);
-                var answer = document.getElementById('auth_answer' + index);
+            var select = document.getElementById('auth_question' + i);
+            var answer = document.getElementById('auth_answer' + i);
 
-                if (!select || !answer) {
-                    return;
-                }
-
-                function updateAnswerExample() {
-                    answer.placeholder = questionExamples[select.value] || 'e.g. Enter your answer';
-                }
-
-                select.addEventListener('change', updateAnswerExample);
-                updateAnswerExample();
-            })(i);
+            if (select && answer) {
+                selects.push(select);
+                answers.push(answer);
+            }
         }
+
+        if (selects.length === 0) {
+            return;
+        }
+
+        // Capture the full list before any options are removed.
+        var allQuestions = [];
+        Array.prototype.forEach.call(selects[0].options, function (option) {
+            if (option.value) {
+                allQuestions.push(option.value);
+            }
+        });
+
+        function updateAnswerExample(index) {
+            var select = selects[index];
+            var answer = answers[index];
+
+            if (!select || !answer) {
+                return;
+            }
+
+            answer.placeholder = questionExamples[select.value] || 'e.g. Enter your answer';
+        }
+
+        function refreshOptions(priorityIndex) {
+            var selected = selects.map(function (item) {
+                return item.value;
+            });
+
+            selects.forEach(function (item, index) {
+                var current = selected[index];
+                var usedByOthers = selected.filter(function (value, otherIndex) {
+                    return otherIndex !== index && value !== '';
+                });
+                var keepCurrent = index === priorityIndex;
+
+                // Keep the "Select a question" placeholder and rebuild the
+                // available questions, leaving out questions used in another
+                // dropdown.
+                while (item.options.length > 1) {
+                    item.remove(1);
+                }
+
+                allQuestions.forEach(function (question) {
+                    if (usedByOthers.indexOf(question) !== -1 && !(keepCurrent && question === current)) {
+                        return;
+                    }
+
+                    var option = document.createElement('option');
+                    option.value = question;
+                    option.textContent = question;
+                    item.appendChild(option);
+                });
+
+                if (!keepCurrent && current !== '' && usedByOthers.indexOf(current) !== -1) {
+                    item.value = '';
+                } else {
+                    item.value = current;
+                }
+
+                updateAnswerExample(index);
+            });
+        }
+
+        selects.forEach(function (item, index) {
+            item.addEventListener('change', function () {
+                refreshOptions(index);
+            });
+        });
+
+        refreshOptions(-1);
     })();
 </script>
 
