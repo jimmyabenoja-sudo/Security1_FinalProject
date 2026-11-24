@@ -3,6 +3,9 @@
 The public forms use a built-in **five-letter CAPTCHA** instead of the Google
 reCAPTCHA checkbox.
 
+> This is a lightweight CAPTCHA for usability and basic bot deterrence. For
+> production-grade bot protection, consider a dedicated CAPTCHA service later.
+
 ## How it works
 
 - `includes/captcha.php` generates five random uppercase letters.
