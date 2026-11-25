@@ -6,6 +6,20 @@ require_once 'includes/captcha.php';
 
 function register_fail($message)
 {
+    // Keep the user's non-sensitive answers so the multi-step form can be
+    // prefilled after a server-side validation error. Passwords, security
+    // answers, and the CAPTCHA are intentionally never stored.
+    $keep = $_POST;
+    unset(
+        $keep['password'],
+        $keep['confirm_password'],
+        $keep['captcha_code'],
+        $keep['auth_answer1'],
+        $keep['auth_answer2'],
+        $keep['auth_answer3']
+    );
+    $_SESSION['register_old'] = $keep;
+
     header('Location: register.php?error=' . urlencode($message));
     exit();
 }
@@ -310,6 +324,8 @@ otp_start_flow($id_number, 'register', $email, [
     'name' => $full_name,
     'username' => $username,
 ]);
+
+unset($_SESSION['register_old']);
 
 header('Location: verify_otp.php');
 exit();

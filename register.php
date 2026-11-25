@@ -15,6 +15,11 @@ $questions = [
     "What was your childhood nickname?",
     "What is the name of your best friend in high school?"
 ];
+
+// A failed submission stores non-sensitive fields in the session so the
+// wizard can be prefilled after the redirect.
+$old = $_SESSION['register_old'] ?? [];
+unset($_SESSION['register_old']);
 ?>
 <div class="register-layout">
     <!-- Left Panel: Visual & Steps -->
@@ -26,32 +31,39 @@ $questions = [
             </div>
 
             <ul class="register-steps-list">
-                <li class="register-step-item">
+                <li class="register-step-item is-active" data-step="1">
                     <span class="step-num-bubble">1</span>
                     <div class="step-text">
                         <h4>Account Type &amp; Credentials</h4>
                         <p>Choose buyer or seller, then your login details.</p>
                     </div>
                 </li>
-                <li class="register-step-item">
+                <li class="register-step-item" data-step="2">
                     <span class="step-num-bubble">2</span>
                     <div class="step-text">
                         <h4>Personal Information</h4>
                         <p>Tell us about yourself.</p>
                     </div>
                 </li>
-                <li class="register-step-item">
+                <li class="register-step-item" data-step="3">
                     <span class="step-num-bubble">3</span>
                     <div class="step-text">
                         <h4>Address &amp; Contact</h4>
                         <p>Where can we reach you?</p>
                     </div>
                 </li>
-                <li class="register-step-item">
+                <li class="register-step-item" data-step="4">
                     <span class="step-num-bubble">4</span>
                     <div class="step-text">
                         <h4>Account Recovery</h4>
                         <p>Set your security questions.</p>
+                    </div>
+                </li>
+                <li class="register-step-item" data-step="5">
+                    <span class="step-num-bubble">5</span>
+                    <div class="step-text">
+                        <h4>Verify &amp; Create</h4>
+                        <p>Agree to privacy and verify the CAPTCHA.</p>
                     </div>
                 </li>
             </ul>
@@ -86,6 +98,21 @@ $questions = [
         <?php endif; ?>
 
         <form action="register_process.php" method="POST" id="registerForm">
+
+            <noscript>
+                <style>
+                    .register-step-viewport { overflow: visible; }
+                    .register-step-track { display: block; transform: none !important; }
+                    .register-step-panel { display: block; margin-bottom: 18px; }
+                    .register-step-nav .register-step-back,
+                    .register-step-nav .register-step-next { display: none; }
+                    .register-step-nav .register-step-submit { display: inline-flex !important; }
+                </style>
+            </noscript>
+
+            <div class="register-step-viewport" id="registerStepViewport">
+            <div class="register-step-track" id="registerStepTrack">
+            <section class="register-step-panel" data-step="1" aria-label="Step 1: Account Type and Credentials">
 
             <!-- 1. Account Credentials -->
             <div class="form-section-header">
@@ -136,6 +163,10 @@ $questions = [
                     <div class="password-match-text" id="passwordMatchText" role="status" aria-live="polite"></div>
                 </div>
             </div>
+
+            </section>
+
+            <section class="register-step-panel" data-step="2" aria-label="Step 2: Personal Information">
 
             <!-- 2. Personal Information -->
             <div class="form-section-header">
@@ -204,6 +235,10 @@ $questions = [
                     <input type="number" id="age" name="age" placeholder="Auto-computed" readonly>
                 </div>
             </div>
+
+            </section>
+
+            <section class="register-step-panel" data-step="3" aria-label="Step 3: Address and Contact">
 
             <!-- 3. Address & Contact -->
             <div class="form-section-header">
@@ -276,6 +311,10 @@ $questions = [
                 </div>
             </div>
 
+            </section>
+
+            <section class="register-step-panel" data-step="4" aria-label="Step 4: Account Recovery">
+
             <!-- 4. Account Recovery -->
             <div class="form-section-header">
                 <div class="form-section-icon">
@@ -305,6 +344,20 @@ $questions = [
                 </div>
             <?php endfor; ?>
 
+            </section>
+
+            <section class="register-step-panel" data-step="5" aria-label="Step 5: Privacy, CAPTCHA, and Create Account">
+
+            <div class="form-section-header">
+                <div class="form-section-icon">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <div class="form-section-title">Privacy &amp; Verification</div>
+            </div>
+
             <div class="form-group privacy-consent">
                 <input type="hidden" id="privacy_consent" value="">
                 <div class="privacy-consent-note" id="privacyConsentNote">
@@ -329,9 +382,19 @@ $questions = [
 
             <?php echo captcha_widget(); ?>
 
-            <button type="submit" class="btn btn-primary btn-block" id="registerSubmit" style="margin-top: 10px;">
-                <span>Create Account</span>
-            </button>
+            </section>
+            </div>
+            </div>
+
+            <div class="register-step-error" id="registerStepError" role="alert"></div>
+
+            <div class="register-step-nav is-first" id="registerStepNav">
+                <button type="button" class="btn register-step-back" id="registerPrev">Back</button>
+                <button type="button" class="btn btn-primary register-step-next" id="registerNext">Next</button>
+                <button type="submit" class="btn btn-primary register-step-submit" id="registerSubmit">
+                    <span>Create Account</span>
+                </button>
+            </div>
 
             <p style="text-align: center; margin-top: 14px; font-size: 13px; color: #64748b;">
                 Already have an account? <a href="login.php" style="color: #2563eb; font-weight: 600; text-decoration: none;">Log in here</a>
@@ -360,6 +423,45 @@ $questions = [
         </div>
     </div>
 </div>
+
+<?php if (!empty($old)): ?>
+<script type="application/json" id="registerOldInput"><?php echo json_encode((object) $old, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?></script>
+<script>
+    (function () {
+        var data = document.getElementById('registerOldInput');
+        if (!data) {
+            return;
+        }
+
+        var old;
+        try {
+            old = JSON.parse(data.textContent || '{}');
+        } catch (error) {
+            return;
+        }
+
+        var fields = [
+            'account_type', 'username',
+            'first_name', 'middle_name', 'last_name', 'name_extension', 'gender', 'birthdate',
+            'purok_street', 'barangay', 'municipal_city', 'province', 'country', 'zip_code',
+            'email', 'contact_number',
+            'auth_question1', 'auth_question2', 'auth_question3'
+        ];
+
+        fields.forEach(function (id) {
+            var element = document.getElementById(id);
+            if (element && typeof old[id] === 'string' && old[id] !== '') {
+                element.value = old[id];
+            }
+        });
+
+        var consent = document.getElementById('privacy_consent');
+        if (consent && old.privacy_consent === '1') {
+            consent.value = '1';
+        }
+    })();
+</script>
+<?php endif; ?>
 
 <script>
     (function () {
@@ -481,6 +583,7 @@ $questions = [
         }
 
         birthdate.addEventListener('change', computeAge);
+        computeAge();
     })();
 </script>
 
@@ -807,7 +910,8 @@ $questions = [
             });
         }
 
-        showPrivacyBanner();
+        // Keep the floating notice closed until the user reaches the final
+        // step or asks to review it.
         setPrivacyNote(privacyIsAgreed(), false);
 
         form.addEventListener('submit', function (event) {
@@ -829,12 +933,227 @@ $questions = [
 
             if (!valid) {
                 event.preventDefault();
-                var firstInvalid = form.querySelector('.is-invalid');
+                var firstInvalid = form.querySelector('.is-invalid') || form.querySelector(':invalid');
                 if (firstInvalid) {
+                    var invalidPanel = firstInvalid.closest('.register-step-panel');
+                    if (invalidPanel && typeof window.registerGoToStep === 'function') {
+                        var invalidStep = parseInt(invalidPanel.getAttribute('data-step'), 10) - 1;
+                        window.registerGoToStep(invalidStep);
+                    }
                     firstInvalid.focus();
                 }
             }
         });
+    })();
+</script>
+
+<script>
+    (function () {
+        var form = document.getElementById('registerForm');
+        var viewport = document.getElementById('registerStepViewport');
+        var track = document.getElementById('registerStepTrack');
+        var nav = document.getElementById('registerStepNav');
+        var prev = document.getElementById('registerPrev');
+        var next = document.getElementById('registerNext');
+        var stepError = document.getElementById('registerStepError');
+        var sideSteps = Array.prototype.slice.call(document.querySelectorAll('.register-step-item'));
+        var panels = track ? Array.prototype.slice.call(track.querySelectorAll('.register-step-panel')) : [];
+        var current = 0;
+
+        if (!form || !viewport || !track || !nav || panels.length === 0) {
+            return;
+        }
+
+        function setStepError(message) {
+            if (!stepError) {
+                return;
+            }
+
+            stepError.textContent = message || '';
+            stepError.classList.toggle('is-visible', message !== '');
+        }
+
+        function updateSidebar() {
+            sideSteps.forEach(function (item, index) {
+                item.classList.toggle('is-active', index === current);
+                item.classList.toggle('is-complete', index < current);
+
+                if (index === current) {
+                    item.setAttribute('aria-current', 'step');
+                } else {
+                    item.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        function updateHeight() {
+            if (!panels[current]) {
+                return;
+            }
+
+            viewport.style.height = panels[current].offsetHeight + 'px';
+        }
+
+        function setStep(index, focusFirst) {
+            if (index < 0 || index >= panels.length) {
+                return;
+            }
+
+            current = index;
+            track.style.transform = 'translateX(-' + (index * 100) + '%)';
+
+            panels.forEach(function (panel, panelIndex) {
+                var isActive = panelIndex === index;
+                panel.classList.toggle('is-active', isActive);
+                panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+
+                if (isActive) {
+                    panel.removeAttribute('inert');
+                } else {
+                    panel.setAttribute('inert', '');
+                }
+            });
+
+            nav.classList.toggle('is-first', index === 0);
+            nav.classList.toggle('is-last', index === panels.length - 1);
+            updateSidebar();
+            setStepError('');
+            updateHeight();
+
+            if (focusFirst) {
+                var firstField = panels[index].querySelector('input:not([type="hidden"]):not([readonly]), select, textarea');
+                if (firstField) {
+                    try {
+                        firstField.focus({ preventScroll: true });
+                    } catch (error) {
+                        firstField.focus();
+                    }
+                }
+            }
+        }
+
+        function validatePanel(panel) {
+            var fields = panel.querySelectorAll('input:not([type="hidden"]), select, textarea');
+
+            for (var i = 0; i < fields.length; i++) {
+                var field = fields[i];
+
+                if (field.disabled || field.readOnly) {
+                    continue;
+                }
+
+                if (!field.checkValidity()) {
+                    field.reportValidity();
+                    setStepError('Please complete the required fields in this step.');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function validatePasswordStep() {
+            var password = document.getElementById('password');
+            var confirmPassword = document.getElementById('confirm_password');
+
+            if (!password || !confirmPassword) {
+                return true;
+            }
+
+            var value = password.value;
+            var strong = value.length >= 8
+                && /[a-z]/.test(value)
+                && /[A-Z]/.test(value)
+                && /[0-9]/.test(value)
+                && /[^A-Za-z0-9]/.test(value);
+
+            if (!strong) {
+                setStepError('Use a strong password with 8+ characters, uppercase, lowercase, number, and symbol.');
+                password.focus();
+                return false;
+            }
+
+            if (password.value !== confirmPassword.value) {
+                setStepError('The two passwords do not match.');
+                confirmPassword.focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        function validateStep(index) {
+            setStepError('');
+
+            if (index === 0 && !validatePasswordStep()) {
+                return false;
+            }
+
+            return validatePanel(panels[index]);
+        }
+
+        if (prev) {
+            prev.addEventListener('click', function () {
+                if (current > 0) {
+                    setStep(current - 1, true);
+                }
+            });
+        }
+
+        if (next) {
+            next.addEventListener('click', function () {
+                if (!validateStep(current)) {
+                    return;
+                }
+
+                if (current < panels.length - 1) {
+                    setStep(current + 1, true);
+                }
+            });
+        }
+
+        // The form submit validator can jump back to the step containing the
+        // first invalid field.
+        window.registerGoToStep = function (index) {
+            setStep(index, false);
+        };
+
+        if (window.ResizeObserver) {
+            var resizeObserver = new ResizeObserver(function () {
+                updateHeight();
+            });
+
+            panels.forEach(function (panel) {
+                resizeObserver.observe(panel);
+            });
+        }
+
+        window.addEventListener('resize', updateHeight);
+        form.addEventListener('input', updateHeight);
+        form.addEventListener('change', updateHeight);
+
+        // Enter should move to the next step instead of submitting the whole
+        // form while the user is still on an earlier step.
+        form.addEventListener('keydown', function (event) {
+            if (event.key !== 'Enter' || event.shiftKey) {
+                return;
+            }
+
+            var target = event.target;
+
+            if (!target || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.tagName === 'BUTTON') {
+                return;
+            }
+
+            if (current < panels.length - 1) {
+                event.preventDefault();
+                if (next) {
+                    next.click();
+                }
+            }
+        });
+
+        setStep(0, false);
     })();
 </script>
 <?php include 'includes/footer.php'; ?>

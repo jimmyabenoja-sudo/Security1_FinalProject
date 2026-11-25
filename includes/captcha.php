@@ -1,10 +1,10 @@
 <?php
 /**
- * Lightweight letter CAPTCHA.
+ * Lightweight distorted letter CAPTCHA.
  *
- * This replaces the Google reCAPTCHA checkbox on the public forms. The code is
- * stored in the session, shown as spaced letters, and verified server-side
- * before login, registration, or password recovery continues.
+ * The code is stored in the session and drawn as an SVG made from rectangles,
+ * so the image source does not contain the plain letters. The server verifies
+ * the answer before login, registration, or password recovery continues.
  */
 
 function captcha_generate_code($length = 5)
@@ -47,41 +47,36 @@ function captcha_ensure_code()
     return captcha_refresh();
 }
 
-function captcha_letters_html($code)
-{
-    $letters = str_split(strtoupper((string) $code));
-    $rotations = [-7, 5, -4, 8, -6, 4, -8];
-    $html = '';
-
-    foreach ($letters as $index => $letter) {
-        $rotation = $rotations[$index % count($rotations)];
-        $html .= '<span style="transform: rotate(' . $rotation . 'deg);">'
-            . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8')
-            . '</span>';
-    }
-
-    return $html;
-}
-
 function captcha_widget()
 {
     if (isset($_GET['captcha_refresh'])) {
         captcha_refresh();
     }
 
-    $code = captcha_ensure_code();
+    captcha_ensure_code();
+    $nonce = time() . '-' . random_int(1000, 9999);
+    $image_url = 'captcha_image.php?t=' . rawurlencode($nonce);
 
     return '<div class="letter-captcha">'
         . '<div class="letter-captcha-head">'
-        . '<label class="letter-captcha-label" for="captcha_code">Type the letters you see</label>'
+        . '<label class="letter-captcha-label" for="captcha_code">Type the distorted letters</label>'
         . '<button type="button" class="letter-captcha-refresh" data-captcha-refresh>New letters</button>'
         . '</div>'
         . '<div class="letter-captcha-row">'
-        . '<div class="letter-captcha-code" data-captcha-code>' . captcha_letters_html($code) . '</div>'
+        . '<div class="letter-captcha-image-wrap">'
+        . '<img class="letter-captcha-image" data-captcha-image src="'
+        . htmlspecialchars($image_url, ENT_QUOTES, 'UTF-8')
+        . '" alt="Distorted CAPTCHA letters" width="260" height="90">'
+        . '</div>'
         . '<div class="letter-captcha-input-wrap">'
-        . '<input type="text" id="captcha_code" name="captcha_code" class="form-input letter-captcha-input"'
-        . ' placeholder="e.g. KMTAB" maxlength="5" autocomplete="off"'
-        . ' autocapitalize="characters" spellcheck="false" aria-describedby="captcha_hint" required>'
+        . '<input type="text" id="captcha_code" name="captcha_code" data-captcha-input'
+        . ' class="form-input letter-captcha-input" placeholder="e.g. KMTAB" maxlength="5"'
+        . ' autocomplete="off" autocapitalize="characters" spellcheck="false"'
+        . ' aria-describedby="captcha_hint" required>'
+        . '<div class="letter-captcha-actions">'
+        . '<button type="button" class="letter-captcha-verify" data-captcha-verify>Verify CAPTCHA</button>'
+        . '<span class="letter-captcha-status" data-captcha-status role="status" aria-live="polite"></span>'
+        . '</div>'
         . '<div class="letter-captcha-hint" id="captcha_hint">Letters only. Not case-sensitive.</div>'
         . '</div>'
         . '</div>'
@@ -90,25 +85,64 @@ function captcha_widget()
         . 'var script=document.currentScript;'
         . 'var box=script?script.closest(".letter-captcha"):null;'
         . 'if(!box){return;}'
-        . 'var btn=box.querySelector("[data-captcha-refresh]");'
-        . 'var codeBox=box.querySelector("[data-captcha-code]");'
-        . 'if(!btn||!codeBox){return;}'
-        . 'btn.addEventListener("click",function(){'
-        . 'if(btn.disabled){return;}'
-        . 'btn.disabled=true;'
-        . 'btn.textContent="Loading...";'
+        . 'var img=box.querySelector("[data-captcha-image]");'
+        . 'var input=box.querySelector("[data-captcha-input]");'
+        . 'var refresh=box.querySelector("[data-captcha-refresh]");'
+        . 'var verify=box.querySelector("[data-captcha-verify]");'
+        . 'var status=box.querySelector("[data-captcha-status]");'
+        . 'function setStatus(message,type){'
+        . 'if(!status){return;}'
+        . 'status.textContent=message||"";'
+        . 'status.classList.remove("is-correct","is-wrong","is-checking");'
+        . 'if(type){status.classList.add(type);}'
+        . '}'
+        . 'function refreshImage(keepStatus){'
+        . 'if(!refresh){return;}'
+        . 'refresh.disabled=true;'
+        . 'refresh.textContent="Loading...";'
         . 'fetch("captcha_refresh.php",{headers:{"Accept":"application/json"},cache:"no-store"})'
         . '.then(function(response){if(!response.ok){throw new Error("HTTP "+response.status);}return response.json();})'
-        . '.then(function(data){if(!data||!data.ok||!data.html){throw new Error("Invalid response");}codeBox.innerHTML=data.html;})'
+        . '.then(function(data){'
+        . 'if(!data||!data.ok||!data.image_url){throw new Error("Invalid response");}'
+        . 'if(img){img.src=data.image_url;}'
+        . 'if(input){input.value="";input.focus();}'
+        . 'if(!keepStatus){setStatus("","");}'
+        . '})'
         . '.catch(function(){window.location.reload();})'
-        . '.finally(function(){btn.disabled=false;btn.textContent="New letters";});'
-        . '});'
+        . '.finally(function(){refresh.disabled=false;refresh.textContent="New letters";});'
+        . '}'
+        . 'function verifyCode(){'
+        . 'if(!input||!verify){return;}'
+        . 'var value=input.value.trim();'
+        . 'if(value===""){setStatus("Enter the letters first.","is-wrong");input.focus();return;}'
+        . 'verify.disabled=true;'
+        . 'verify.textContent="Checking...";'
+        . 'setStatus("Checking...","is-checking");'
+        . 'fetch("captcha_verify.php",{'
+        . 'method:"POST",'
+        . 'headers:{"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},'
+        . 'body:"captcha_code="+encodeURIComponent(value),'
+        . 'cache:"no-store"'
+        . '})'
+        . '.then(function(response){if(!response.ok){throw new Error("HTTP "+response.status);}return response.json();})'
+        . '.then(function(data){'
+        . 'if(data&&data.ok){setStatus(data.message||"CAPTCHA is correct.","is-correct");return;}'
+        . 'var message=(data&&data.message)||"CAPTCHA is incorrect.";'
+        . 'setStatus(message,"is-wrong");'
+        . 'if(data&&data.reset){refreshImage(true);}'
+        . '})'
+        . '.catch(function(){setStatus("Could not verify the CAPTCHA. Please try again.","is-wrong");})'
+        . '.finally(function(){verify.disabled=false;verify.textContent="Verify CAPTCHA";});'
+        . '}'
+        . 'if(refresh){refresh.addEventListener("click",function(){refreshImage(false);});}'
+        . 'if(verify){verify.addEventListener("click",verifyCode);}'
+        . 'if(input){input.addEventListener("input",function(){setStatus("","");});}'
         . '})();'
         . '</script>'
         . '</div>';
 }
 
-function captcha_verify($input)
+function captcha_verify($input, $consume = true)
 {
     $captcha = $_SESSION['letter_captcha'] ?? null;
 
@@ -117,7 +151,8 @@ function captcha_verify($input)
         || (int) ($captcha['expires'] ?? 0) < time()) {
         return [
             'ok' => false,
-            'error' => 'The CAPTCHA expired. Please refresh the page and try again.',
+            'error' => 'The CAPTCHA expired. Please click New letters and try again.',
+            'reset' => true,
         ];
     }
 
@@ -133,7 +168,8 @@ function captcha_verify($input)
             unset($_SESSION['letter_captcha']);
             return [
                 'ok' => false,
-                'error' => 'Too many incorrect CAPTCHA attempts. New letters will be shown.',
+                'error' => 'Too many incorrect CAPTCHA attempts. A new challenge will be shown.',
+                'reset' => true,
             ];
         }
 
@@ -142,10 +178,13 @@ function captcha_verify($input)
         return [
             'ok' => false,
             'error' => 'The CAPTCHA letters did not match. Please try again.',
+            'reset' => false,
         ];
     }
 
-    unset($_SESSION['letter_captcha']);
+    if ($consume) {
+        unset($_SESSION['letter_captcha']);
+    }
 
-    return ['ok' => true, 'error' => ''];
+    return ['ok' => true, 'error' => '', 'reset' => false];
 }

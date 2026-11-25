@@ -780,6 +780,7 @@ header {
 }
 
 .register-main-card {
+    min-width: 0;
     padding: 38px 44px;
     background: #ffffff;
 }
@@ -1134,6 +1135,7 @@ header {
 .form-group {
     margin-bottom: 15px;
     flex: 1;
+    min-width: 0;
 }
 
 .form-group label {
@@ -3108,27 +3110,72 @@ footer .footer-links span {
     flex-wrap: wrap;
 }
 
-.letter-captcha-code {
-    display: inline-flex;
+.letter-captcha-image-wrap {
+    flex: 0 0 auto;
+    display: flex;
     align-items: center;
-    gap: 5px;
-    min-height: 46px;
-    padding: 8px 13px;
+    justify-content: center;
+    padding: 6px;
     border: 1.5px dashed #cbd5e1;
     border-radius: 10px;
     background: #ffffff;
     box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-.letter-captcha-code span {
-    display: inline-block;
-    color: #1e3a8a;
-    font-family: var(--font-heading);
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    line-height: 1;
-    text-shadow: 1px 1px 0 #dbeafe;
+.letter-captcha-image {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    user-select: none;
+}
+
+.letter-captcha-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.letter-captcha-verify {
+    border: none;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #ffffff;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    transition: var(--transition);
+}
+
+.letter-captcha-verify:hover {
+    background: #1e293b;
+}
+
+.letter-captcha-verify:disabled {
+    cursor: wait;
+    opacity: 0.6;
+}
+
+.letter-captcha-status {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.letter-captcha-status.is-checking {
+    color: #64748b;
+}
+
+.letter-captcha-status.is-correct {
+    color: #15803d;
+}
+
+.letter-captcha-status.is-wrong {
+    color: #dc2626;
 }
 
 .letter-captcha-input-wrap {
@@ -3165,7 +3212,137 @@ footer .footer-links span {
         align-items: stretch;
     }
 
+    .letter-captcha-image-wrap,
     .letter-captcha-input-wrap {
         flex-basis: 100%;
+    }
+}
+
+/* ==========================================================================
+   Sliding registration steps
+   ========================================================================== */
+.register-step-viewport {
+    overflow: hidden;
+    transition: height 0.35s ease;
+}
+
+.register-step-track {
+    display: flex;
+    align-items: flex-start;
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+}
+
+.register-step-panel {
+    flex: 0 0 100%;
+    min-width: 100%;
+    padding-bottom: 6px;
+}
+
+.register-step-panel[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+.register-step-error {
+    display: none;
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.register-step-error.is-visible {
+    display: block;
+}
+
+.register-step-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.register-step-nav .register-step-next,
+.register-step-nav .register-step-submit {
+    flex: 1 1 auto;
+}
+
+.register-step-back {
+    flex: 0 0 auto;
+    background: #ffffff;
+    color: #334155;
+    border: 1.5px solid #cbd5e1;
+    box-shadow: none;
+}
+
+.register-step-back:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
+.register-step-submit {
+    display: none;
+}
+
+.register-step-nav.is-last .register-step-next {
+    display: none;
+}
+
+.register-step-nav.is-last .register-step-submit {
+    display: inline-flex;
+}
+
+.register-step-nav.is-first .register-step-back {
+    display: none;
+}
+
+.register-step-item {
+    opacity: 0.68;
+    transition: opacity 0.25s ease;
+}
+
+.register-step-item.is-active,
+.register-step-item.is-complete {
+    opacity: 1;
+}
+
+.register-step-item .step-num-bubble {
+    transition: var(--transition);
+}
+
+.register-step-item.is-active .step-num-bubble {
+    background: #fbbf24;
+    color: #0f172a;
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18);
+}
+
+.register-step-item.is-active .step-text h4 {
+    color: #fbbf24;
+}
+
+.register-step-item.is-complete .step-num-bubble {
+    background: #10b981;
+    color: #ffffff;
+    border-color: #10b981;
+}
+
+.register-step-item.is-complete .step-text h4 {
+    color: #d1fae5;
+}
+
+@media (max-width: 520px) {
+    .register-step-nav {
+        flex-direction: column-reverse;
+    }
+
+    .register-step-nav .btn {
+        width: 100%;
     }
 }
