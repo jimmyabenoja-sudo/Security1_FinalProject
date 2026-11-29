@@ -1,6 +1,6 @@
 <?php
 /**
- * Seeds the property listings posted by the demo seller (once).
+ * Seeds the property listings posted by the sellers (once).
  * Can be included from setup.php / reset_db.php where $conn already exists.
  */
 
@@ -64,6 +64,24 @@ if ($count === 0) {
             'city' => 'Butuan City', 'address' => 'Along the Highway',
             'beds' => 0, 'baths' => 1, 'area_sqft' => 75,
             'status' => 'available', 'image' => 'uploads/prop_0f13a85cd32cc1c7.jpg'
+        ],
+        [
+            'seller_id' => '3900-5369', 'seller_name' => 'Jimbo Dela Cruz',
+            'title' => 'House for Sale',
+            'description' => "3 bedrooms\n2 toilet and bath\nFurnished house\nWith bar counter\nAircon tanan room\nWith own water supply\nWalay problema sa water\n\n09454509062",
+            'property_type' => 'house', 'listing_type' => 'sale', 'price' => 2000000,
+            'city' => 'Butuan City', 'address' => 'miraville',
+            'beds' => 3, 'baths' => 2, 'area_sqft' => 400,
+            'status' => 'available', 'image' => 'uploads/prop_49fd49d955b44783.jpg'
+        ],
+        [
+            'seller_id' => '3900-5369', 'seller_name' => 'Jimbo Dela Cruz',
+            'title' => '3-storey corner commercial building in Cabadbaran',
+            'description' => "RUSH 💥💥\nCOMMERCIAL BUILDING FOR SALE 🌆\n📍 Cabadbaran City\n✔️ Corner Lot\n✔️ Along busy road (CBR), near major establishments\n✔️ Accessible and strategic location\n🏢 3- Storey Building with Rooftop\n📐 Lot Area: 110 sqm\n🛏 3 Bedrooms\n🚿 4 Comfort Rooms\n🏗 Built in 2021 – Strong and well-built foundation\n💰 Estimated Daily Sales: ₱60,000 – ₱70,000\n📩 Message for more details and viewing!",
+            'property_type' => 'commercial', 'listing_type' => 'sale', 'price' => 4000000,
+            'city' => 'Cabadbaran City', 'address' => 'Barangay 4  Near at Flower shop',
+            'beds' => 3, 'baths' => 4, 'area_sqft' => 110,
+            'status' => 'available', 'image' => 'uploads/prop_2e1069eed7bae3c4.jpg'
         ]
     ];
 
@@ -84,7 +102,7 @@ if ($count === 0) {
     }
 
     if ($standalone) {
-        echo '<p>Seeded ' . count($rows) . ' demo properties.</p>';
+        echo '<p>Seeded ' . count($rows) . ' seller listings.</p>';
     }
 } elseif ($standalone) {
     echo '<p>Properties already exist (' . $count . '). Nothing to seed.</p>';

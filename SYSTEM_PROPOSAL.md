@@ -289,23 +289,21 @@ The system provides deterministic seed data for local development and demonstrat
 | `password` | `@dm1n` |
 | `email_verified_at` | Set to the seed timestamp |
 
-### 11.2 Demo property seed
+### 11.2 Seller listing seed
 
-`seed_properties.php` inserts nine demo listings when the `properties` table is empty, covering:
+`seed_properties.php` inserts the listings posted by the demo sellers when the `properties` table is empty, covering:
 
-| Type | Listing type | Location | Price |
-|---|---|---|---|
-| Villa | Sale | Cebu City | 8,450,000 |
-| Condo | Sale | Makati | 5,200,000 |
-| House | Sale | Quezon City | 12,900,000 |
-| Villa | Rent | Cebu City | 65,000 / month |
-| Condo | Rent | Makati | 42,000 / month |
-| House | Rent | Quezon City | 28,000 / month |
-| Apartment | Rent | Butuan City | 3,500 / month |
-| Condo | Rent | Davao City | 9,500 / month |
-| House | Sale | Butuan City | 3,500,000 |
+| Seller | Listing | Type | Listing type | Location | Price |
+|---|---|---|---|---|---|
+| Jimmy Abenoja | Lot for lease | Lot | Rent | Cabadbaran City | 15,000 / month |
+| Jimmy Abenoja | House and Lot for Sale | House | Sale | Cabadbaran City | 2,500,000 |
+| Jimmy Abenoja | Apartment for rent | Apartment | Rent | Butuan City | 25,000 / month |
+| Jimmy Abenoja | House for Rent | Villa | Rent | Butuan City | 10,000 / month |
+| Jimmy Abenoja | Commercial Space for Rent | Commercial | Rent | Butuan City | 450,000 / month |
+| Jimbo Dela Cruz | House for Sale | House | Sale | Butuan City | 2,000,000 |
+| Jimbo Dela Cruz | 3-storey corner commercial building in Cabadbaran | Commercial | Sale | Cabadbaran City | 4,000,000 |
 
-Each seeded listing receives a gallery row in `property_images`.
+Each seeded listing keeps the seller's real title, description, address, and primary photo, and receives a gallery row in `property_images`.
 
 ### 11.3 Seed commands
 

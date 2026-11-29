@@ -7,7 +7,7 @@
  *
  * Seeds:
  *   - the administrator user (users table)
- *   - demo property listings when the properties table is empty
+ *   - seller property listings when the properties table is empty
  *
  * Safe to run repeatedly. Existing users and listings are not duplicated.
  */
@@ -98,7 +98,7 @@ if ($existing) {
 
 $property_count = (int) $conn->query('SELECT COUNT(*) FROM properties')->fetchColumn();
 
-// Reuse the existing demo property seeder. It only inserts when the table is
+// Reuse the existing property seeder. It only inserts when the table is
 // empty and always ensures each listing has a gallery row.
 include __DIR__ . '/seed_properties.php';
 
