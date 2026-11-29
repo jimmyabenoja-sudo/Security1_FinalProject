@@ -4,26 +4,20 @@ $container_class = 'wide-container';
 include 'config/db.php';
 require_once 'includes/helpers.php';
 
+$is_admin = (($_SESSION['role'] ?? '') === 'admin');
+
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
     exit();
 }
 
-if (($_SESSION['account_type'] ?? '') !== 'seller') {
+if (!$is_admin && ($_SESSION['account_type'] ?? '') !== 'seller') {
     header('Location: buyer_home.php');
     exit();
 }
 
-$seller_id = $_SESSION['user_id'];
+$seller_id = $is_admin ? '' : $_SESSION['user_id'];
 $max_images = 8;
-
-$stmt = $conn->prepare('SELECT first_name, last_name, username FROM users WHERE id_number = ?');
-$stmt->execute([$seller_id]);
-$seller_row = $stmt->fetch(PDO::FETCH_ASSOC);
-$seller_name = trim(($seller_row['first_name'] ?? '') . ' ' . ($seller_row['last_name'] ?? ''));
-if ($seller_name === '') {
-    $seller_name = $seller_row['username'] ?? $seller_id;
-}
 
 $property_types = ['house', 'condo', 'apartment', 'villa', 'lot', 'commercial'];
 $status_options = ['available' => 'Available', 'occupied' => 'Occupied', 'sold' => 'Sold / Rented', 'unavailable' => 'Unavailable'];
@@ -34,17 +28,30 @@ $existing_images = [];
 $edit_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if ($edit_id) {
-    $stmt = $conn->prepare('SELECT * FROM properties WHERE id = ? AND seller_id = ?');
-    $stmt->execute([$edit_id, $seller_id]);
+    if ($is_admin) {
+        $stmt = $conn->prepare('SELECT * FROM properties WHERE id = ?');
+        $stmt->execute([$edit_id]);
+    } else {
+        $stmt = $conn->prepare('SELECT * FROM properties WHERE id = ? AND seller_id = ?');
+        $stmt->execute([$edit_id, $seller_id]);
+    }
     $property = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$property) {
-        header('Location: seller_listings.php?error=' . urlencode('That listing could not be found.'));
+        $not_found_location = $is_admin
+            ? 'admin_listings.php?error=' . urlencode('That listing could not be found.')
+            : 'seller_listings.php?error=' . urlencode('That listing could not be found.');
+        header('Location: ' . $not_found_location);
         exit();
     }
 
     $editing = true;
     $page_title = 'Edit Listing';
+
+    // Administrators edit the listing on behalf of its seller.
+    if ($is_admin) {
+        $seller_id = (string) $property['seller_id'];
+    }
 
     $existing_images = property_gallery_rows($conn, $property['id']);
 
@@ -54,6 +61,20 @@ if ($edit_id) {
         $stmt->execute([$property['id'], $property['image']]);
         $existing_images = property_gallery_rows($conn, $property['id']);
     }
+}
+
+// Administrators moderate listings; they do not create new ones.
+if ($is_admin && !$editing) {
+    header('Location: admin_listings.php?error=' . urlencode('Administrators can edit or remove listings, but not create new ones.'));
+    exit();
+}
+
+$stmt = $conn->prepare('SELECT first_name, last_name, username FROM users WHERE id_number = ?');
+$stmt->execute([$seller_id]);
+$seller_row = $stmt->fetch(PDO::FETCH_ASSOC);
+$seller_name = trim(($seller_row['first_name'] ?? '') . ' ' . ($seller_row['last_name'] ?? ''));
+if ($seller_name === '') {
+    $seller_name = $seller_row['username'] ?? $seller_id;
 }
 
 $inquirers = [];
@@ -402,7 +423,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
         }
 
-        header('Location: seller_listings.php?success=' . urlencode($success_message));
+        $success_location = $is_admin
+            ? 'admin_listings.php?success=' . urlencode($success_message)
+            : 'seller_listings.php?success=' . urlencode($success_message);
+        header('Location: ' . $success_location);
         exit();
     }
 }
@@ -419,7 +443,7 @@ include 'includes/header.php';
         <p>Fill in the property details and upload one or more photos.</p>
     </div>
     <div class="welcome-actions">
-        <a href="seller_listings.php" class="btn btn-secondary" style="font-size: 13.5px; padding: 9px 18px;">Back to My Listings</a>
+        <a href="<?php echo $is_admin ? 'admin_listings.php' : 'seller_listings.php'; ?>" class="btn btn-secondary" style="font-size: 13.5px; padding: 9px 18px;"><?php echo $is_admin ? 'Back to Listings' : 'Back to My Listings'; ?></a>
     </div>
 </div>
 
@@ -434,13 +458,13 @@ include 'includes/header.php';
     </div>
 <?php endif; ?>
 
-<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px 28px; box-shadow: var(--shadow-sm);">
-    <form action="seller_listing_form.php<?php echo $editing ? '?id=' . (int) $property['id'] : ''; ?>" method="POST" enctype="multipart/form-data">
+<div class="listing-form-panel" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 26px 28px; box-shadow: var(--shadow-sm);">
+    <form action="seller_listing_form.php<?php echo $editing ? '?id=' . (int) $property['id'] : ''; ?>" method="POST" enctype="multipart/form-data" autocomplete="off">
         <div class="section-title">Listing Details</div>
 
         <div class="form-group">
             <label for="title">Title</label>
-            <input type="text" id="title" name="title" maxlength="150" value="<?php echo htmlspecialchars($form['title']); ?>" required>
+            <input type="text" id="title" name="title" maxlength="150" value="<?php echo htmlspecialchars($form['title']); ?>" required autocomplete="off">
         </div>
 
         <div class="form-group">
@@ -511,31 +535,31 @@ include 'includes/header.php';
         <div class="form-row">
             <div class="form-group">
                 <label for="price">Price (&#8369;)</label>
-                <input type="number" id="price" name="price" min="0" step="any" value="<?php echo htmlspecialchars($form['price']); ?>" required>
+                <input type="number" id="price" name="price" min="0" step="any" value="<?php echo htmlspecialchars($form['price']); ?>" required autocomplete="off">
             </div>
             <div class="form-group">
                 <label for="city">City</label>
-                <input type="text" id="city" name="city" maxlength="100" value="<?php echo htmlspecialchars($form['city']); ?>" required>
+                <input type="text" id="city" name="city" maxlength="100" value="<?php echo htmlspecialchars($form['city']); ?>" required autocomplete="off">
             </div>
         </div>
 
         <div class="form-group">
             <label for="address">Address</label>
-            <input type="text" id="address" name="address" maxlength="255" value="<?php echo htmlspecialchars($form['address']); ?>" required>
+            <input type="text" id="address" name="address" maxlength="255" value="<?php echo htmlspecialchars($form['address']); ?>" required autocomplete="off">
         </div>
 
         <div class="form-row">
             <div class="form-group">
                 <label for="beds">Bedrooms</label>
-                <input type="number" id="beds" name="beds" min="0" step="1" value="<?php echo htmlspecialchars($form['beds']); ?>">
+                <input type="number" id="beds" name="beds" min="0" step="1" value="<?php echo htmlspecialchars($form['beds']); ?>" autocomplete="off">
             </div>
             <div class="form-group">
                 <label for="baths">Bathrooms</label>
-                <input type="number" id="baths" name="baths" min="0" step="0.5" value="<?php echo htmlspecialchars($form['baths']); ?>">
+                <input type="number" id="baths" name="baths" min="0" step="0.5" value="<?php echo htmlspecialchars($form['baths']); ?>" autocomplete="off">
             </div>
             <div class="form-group">
                 <label for="area_sqft">Floor Area (sq ft)</label>
-                <input type="number" id="area_sqft" name="area_sqft" min="0" step="1" value="<?php echo htmlspecialchars($form['area_sqft']); ?>">
+                <input type="number" id="area_sqft" name="area_sqft" min="0" step="1" value="<?php echo htmlspecialchars($form['area_sqft']); ?>" autocomplete="off">
             </div>
         </div>
 
@@ -579,7 +603,7 @@ include 'includes/header.php';
 
         <div style="display: flex; gap: 10px; margin-top: 10px;">
             <button type="submit" class="btn btn-primary" style="padding: 10px 28px;"><?php echo $editing ? 'Save Changes' : 'Publish Listing'; ?></button>
-            <a href="seller_listings.php" class="btn" style="padding: 10px 24px; background: #e2e8f0; color: #334155;">Cancel</a>
+            <a href="<?php echo $is_admin ? 'admin_listings.php' : 'seller_listings.php'; ?>" class="btn" style="padding: 10px 24px; background: #e2e8f0; color: #334155;">Cancel</a>
         </div>
     </form>
 </div>

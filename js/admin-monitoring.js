@@ -157,7 +157,7 @@
                             display: false
                         },
                         ticks: {
-                            color: '#64748b',
+                            color: '#94a3b8',
                             maxRotation: 0,
                             autoSkip: true,
                             maxTicksLimit: 12,
@@ -171,7 +171,7 @@
                         suggestedMax: 1,
                         ticks: {
                             precision: 0,
-                            color: '#64748b'
+                            color: '#94a3b8'
                         },
                         grid: {
                             color: 'rgba(148, 163, 184, 0.18)'

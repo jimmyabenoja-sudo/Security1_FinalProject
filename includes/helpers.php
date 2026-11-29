@@ -285,6 +285,104 @@ function log_listing_activity(PDO $conn, $seller_id, $property_id, $event_type, 
 }
 
 /**
+ * Upload paths (property_images + cover) for one listing.
+ */
+function property_upload_paths(PDO $conn, $property_id)
+{
+    $property_id = (int) $property_id;
+    $paths = [];
+
+    $stmt = $conn->prepare('SELECT image FROM property_images WHERE property_id = ?');
+    $stmt->execute([$property_id]);
+    foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $image) {
+        $paths[] = (string) $image;
+    }
+
+    $stmt = $conn->prepare('SELECT image FROM properties WHERE id = ?');
+    $stmt->execute([$property_id]);
+    $cover = $stmt->fetchColumn();
+    if ($cover !== false && $cover !== null && $cover !== '') {
+        $paths[] = (string) $cover;
+    }
+
+    return array_values(array_unique($paths));
+}
+
+/**
+ * Delete a listing and every row that references it.
+ * Returns the upload paths so the caller can unlink the files.
+ */
+function delete_property_records(PDO $conn, $property_id)
+{
+    $property_id = (int) $property_id;
+    $paths = property_upload_paths($conn, $property_id);
+
+    $conn->prepare('DELETE FROM favorites WHERE property_id = ?')->execute([$property_id]);
+    $conn->prepare('DELETE FROM messages WHERE property_id = ?')->execute([$property_id]);
+    $conn->prepare('DELETE FROM transactions WHERE property_id = ?')->execute([$property_id]);
+    $conn->prepare('DELETE FROM listing_activity WHERE property_id = ?')->execute([$property_id]);
+    $conn->prepare('DELETE FROM property_images WHERE property_id = ?')->execute([$property_id]);
+    $conn->prepare('DELETE FROM properties WHERE id = ?')->execute([$property_id]);
+
+    return $paths;
+}
+
+/**
+ * Remove listing photo files from disk (only files under assets/uploads).
+ */
+function delete_uploaded_files(array $paths)
+{
+    $root = dirname(__DIR__);
+
+    foreach ($paths as $path) {
+        $path = trim((string) $path);
+        if (strpos($path, 'uploads/') === 0) {
+            @unlink($root . '/assets/' . $path);
+        }
+    }
+}
+
+/**
+ * Delete a seller account and everything they own: listings, gallery photos,
+ * inquiries, favorites, transactions, listing activity, OTPs and lockouts.
+ * Returns the upload paths so the caller can unlink the files.
+ */
+function delete_seller_records(PDO $conn, $seller_id)
+{
+    $seller_id = (string) $seller_id;
+    $paths = [];
+
+    $stmt = $conn->prepare('SELECT id FROM properties WHERE seller_id = ?');
+    $stmt->execute([$seller_id]);
+    foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $property_id) {
+        $paths = array_merge($paths, delete_property_records($conn, (int) $property_id));
+    }
+
+    $conn->prepare('DELETE FROM messages WHERE sender_id = ? OR recipient_id = ?')->execute([$seller_id, $seller_id]);
+    $conn->prepare('DELETE FROM favorites WHERE buyer_id = ?')->execute([$seller_id]);
+    $conn->prepare('DELETE FROM transactions WHERE seller_id = ?')->execute([$seller_id]);
+    $conn->prepare('DELETE FROM listing_activity WHERE seller_id = ?')->execute([$seller_id]);
+
+    try {
+        $conn->prepare('DELETE FROM otp_codes WHERE user_id = ?')->execute([$seller_id]);
+    } catch (PDOException $e) {
+        // Optional table on older installs.
+    }
+
+    $stmt = $conn->prepare('SELECT username FROM users WHERE id_number = ? AND account_type = ?');
+    $stmt->execute([$seller_id, 'seller']);
+    $username = (string) $stmt->fetchColumn();
+
+    if ($username !== '') {
+        $conn->prepare('DELETE FROM login_attempts WHERE username = ?')->execute([$username]);
+    }
+
+    $conn->prepare('DELETE FROM users WHERE id_number = ? AND account_type = ?')->execute([$seller_id, 'seller']);
+
+    return $paths;
+}
+
+/**
  * Render chat bubbles. Each message must have sender_id, sender_name and created_at.
  */
 function render_chat_messages(array $messages, $self_id)

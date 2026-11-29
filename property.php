@@ -1,6 +1,7 @@
 <?php
 $page_title = 'Property Details';
 $container_class = 'wide-container';
+$body_class = 'page-property';
 include 'config/db.php';
 require_once 'includes/helpers.php';
 
@@ -10,6 +11,8 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $is_buyer = (($_SESSION['account_type'] ?? '') === 'buyer');
+$is_seller = (($_SESSION['account_type'] ?? '') === 'seller');
+$is_admin = (($_SESSION['role'] ?? '') === 'admin');
 $member_id = $_SESSION['user_id'];
 
 $property_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -21,6 +24,13 @@ if (!$property_id || $property_id < 1) {
 $stmt = $conn->prepare('SELECT * FROM properties WHERE id = ?');
 $stmt->execute([$property_id]);
 $property = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Sellers may only open their own listings. Buyers can view every listing and
+// administrators can inspect any listing for moderation.
+if ($property && $is_seller && !$is_admin && (string) $property['seller_id'] !== (string) $member_id) {
+    header('Location: seller_listings.php?error=' . urlencode('You can only view your own listings.'));
+    exit();
+}
 
 $is_favorite = false;
 if ($property && $is_buyer) {
@@ -70,6 +80,13 @@ $property_type_labels = [
     'commercial' => 'Commercial',
 ];
 
+// Administrators view listings with the shared admin top bar. The detail
+// content keeps its light public styling so photos and text stay readable.
+if ($is_admin) {
+    $body_class = 'page-property';
+    $container_class = 'admin-main';
+}
+
 include 'includes/header.php';
 ?>
 
@@ -77,7 +94,7 @@ include 'includes/header.php';
     <div style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 48px; text-align: center; color: #64748b;">
         <h2 style="color: #1e293b; margin-bottom: 8px;">Property not found</h2>
         <p style="margin-bottom: 18px;">The listing you are looking for may have been removed.</p>
-        <a href="buyer_home.php" class="btn btn-primary" style="padding: 10px 24px;">Back to Properties</a>
+        <a href="<?php echo $is_admin ? 'admin_listings.php' : 'buyer_home.php'; ?>" class="btn btn-primary" style="padding: 10px 24px;"><?php echo $is_admin ? 'Back to Listings' : 'Back to Properties'; ?></a>
     </div>
 <?php else: ?>
     <?php if (isset($_GET['sent'])): ?>
@@ -102,8 +119,8 @@ include 'includes/header.php';
     <?php endif; ?>
 
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
-        <a href="buyer_home.php" style="color: #475569; font-size: 13.5px; font-weight: 600; text-decoration: none;">
-            &larr; Back to Properties
+        <a href="<?php echo $is_admin ? 'admin_listings.php' : 'buyer_home.php'; ?>" style="color: #475569; font-size: 13.5px; font-weight: 600; text-decoration: none;">
+            &larr; <?php echo $is_admin ? 'Back to Listings' : 'Back to Properties'; ?>
         </a>
         <?php if ($is_buyer): ?>
             <form action="favorite_toggle.php" method="POST" style="margin: 0;">

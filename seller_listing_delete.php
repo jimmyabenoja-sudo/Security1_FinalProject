@@ -1,5 +1,6 @@
 <?php
 require_once 'config/db.php';
+require_once 'includes/helpers.php';
 
 function delete_redirect($message, $is_error = false)
 {
@@ -38,23 +39,7 @@ if (!$property) {
     delete_redirect('That listing could not be found.', true);
 }
 
-$conn->prepare('DELETE FROM favorites WHERE property_id = ?')->execute([$property_id]);
-$conn->prepare('DELETE FROM messages WHERE property_id = ?')->execute([$property_id]);
-$conn->prepare('DELETE FROM transactions WHERE property_id = ?')->execute([$property_id]);
-$conn->prepare('DELETE FROM listing_activity WHERE property_id = ?')->execute([$property_id]);
-
-$stmt = $conn->prepare('SELECT image FROM property_images WHERE property_id = ?');
-$stmt->execute([$property_id]);
-foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $image_path) {
-    if (strpos($image_path, 'uploads/') === 0) {
-        @unlink(__DIR__ . '/assets/' . $image_path);
-    }
-}
-$conn->prepare('DELETE FROM property_images WHERE property_id = ?')->execute([$property_id]);
-$conn->prepare('DELETE FROM properties WHERE id = ? AND seller_id = ?')->execute([$property_id, $seller_id]);
-
-if (strpos($property['image'], 'uploads/') === 0) {
-    @unlink(__DIR__ . '/assets/' . $property['image']);
-}
+$upload_paths = delete_property_records($conn, $property_id);
+delete_uploaded_files($upload_paths);
 
 delete_redirect('"' . $property['title'] . '" was deleted.');

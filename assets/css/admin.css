@@ -1,0 +1,983 @@
+/* ==========================================================================
+   RealEstate Admin — transparent glass theme
+   Style-only layer loaded after style.css (and luxury.css when present).
+   Everything is scoped to body.admin-shell so public pages are untouched.
+   ========================================================================== */
+
+body.admin-shell {
+    --adm-bg: #070d18;
+    --adm-panel: rgba(17, 27, 43, 0.58);
+    --adm-panel-strong: rgba(17, 27, 43, 0.78);
+    --adm-border: rgba(148, 163, 184, 0.18);
+    --adm-border-strong: rgba(148, 163, 184, 0.30);
+    --adm-text: #e2e8f0;
+    --adm-muted: #94a3b8;
+    --adm-teal: #2dd4a7;
+    --adm-teal-strong: #34d399;
+    --adm-blue: #38bdf8;
+    --adm-gold: #fbbf24;
+
+    min-height: 100vh;
+    color: var(--adm-text);
+    color-scheme: dark;
+    background-color: #050a12;
+    background-image: linear-gradient(160deg, #050a12 0%, #0a1320 55%, #070d18 100%);
+    background-attachment: fixed;
+}
+
+/* Full-bleed photo background with a slow cinematic pan. */
+body.admin-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(5, 10, 18, 0.82) 0%, rgba(5, 10, 18, 0.84) 40%, rgba(5, 10, 18, 0.92) 100%),
+        radial-gradient(1200px 700px at 18% 4%, rgba(5, 10, 18, 0.55), transparent 70%),
+        url('../images/luxury_villa.jpg') center / cover no-repeat;
+    transform-origin: center;
+    animation: adminBgPan 36s ease-in-out infinite alternate;
+}
+
+/* Soft colour wash so the photo matches the teal / blue accent palette. */
+body.admin-shell::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(900px 620px at 12% 8%, rgba(45, 212, 167, 0.16), transparent 62%),
+        radial-gradient(820px 600px at 92% 16%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(760px 620px at 50% 108%, rgba(99, 102, 241, 0.12), transparent 64%);
+}
+
+body.admin-shell > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Overlays appended to <body> must stay fixed above the admin chrome. */
+body.admin-shell > .session-timeout-warning,
+body.admin-shell > .image-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+}
+
+/* The idle warning keeps its light system-dialog look on the dark theme. */
+body.admin-shell .session-timeout-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+body.admin-shell .session-timeout-card h2 {
+    color: #0f172a;
+}
+
+body.admin-shell .session-timeout-card p {
+    color: #475569;
+}
+
+body.admin-shell .session-timeout-card strong {
+    color: #b91c1c;
+}
+
+body.admin-shell .session-timeout-actions .btn-secondary {
+    background: #ffffff;
+    color: #1e293b;
+    border-color: #cbd5e1;
+}
+
+body.admin-shell .session-timeout-actions .btn-secondary:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #94a3b8;
+}
+
+@keyframes adminBgPan {
+    0% { transform: scale(1.06) translate3d(-0.6%, -0.4%, 0); }
+    50% { transform: scale(1.12) translate3d(0.6%, 0.4%, 0); }
+    100% { transform: scale(1.08) translate3d(-0.4%, 0.6%, 0); }
+}
+
+body.admin-shell ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+body.admin-shell ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+body.admin-shell ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.30);
+    border-radius: 999px;
+}
+
+body.admin-shell ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Top bar — dark glass
+   -------------------------------------------------------------------------- */
+header.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(115deg, rgba(8, 15, 26, 0.92) 0%, rgba(12, 23, 40, 0.82) 55%, rgba(8, 15, 26, 0.92) 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 18px 44px -28px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    padding: 14px 26px;
+}
+
+header.admin-topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #2dd4a7 0%, #38bdf8 45%, rgba(56, 189, 248, 0) 100%);
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+}
+
+.admin-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(45, 212, 167, 0.22), rgba(56, 189, 248, 0.16));
+    border: 1px solid rgba(45, 212, 167, 0.35);
+    box-shadow: 0 0 22px -6px rgba(45, 212, 167, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #2dd4a7;
+}
+
+.admin-brand-mark svg {
+    display: block;
+}
+
+.admin-brand-gold {
+    color: #2dd4a7;
+    text-shadow: 0 0 18px rgba(45, 212, 167, 0.45);
+}
+
+.admin-signed-in {
+    color: #94a3b8;
+    font-size: 12.5px;
+    padding: 0 4px;
+}
+
+.admin-signed-in strong {
+    color: #e2e8f0;
+}
+
+.admin-nav {
+    gap: 6px;
+}
+
+.admin-nav a {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    padding: 8px 14px;
+    color: rgba(203, 213, 225, 0.86);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-nav-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    opacity: 0.9;
+}
+
+/* Soft pill that fades in behind the hovered / selected link. */
+.admin-nav a::before {
+    content: "";
+    position: absolute;
+    inset: 2px 4px;
+    z-index: -1;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(45, 212, 167, 0.34) 0%, rgba(56, 189, 248, 0.34) 100%);
+    opacity: 0;
+    transform: scale(0.72);
+    transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Animated underline that grows under the selected link. */
+.admin-nav a::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2dd4a7 0%, #38bdf8 100%);
+    box-shadow: 0 0 12px rgba(45, 212, 167, 0.85);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.admin-nav a:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.admin-nav a:hover::before {
+    opacity: 0.6;
+    transform: scale(1);
+}
+
+.admin-nav a:hover::after {
+    transform: scaleX(0.55);
+}
+
+.admin-nav a.is-active {
+    color: #ffffff;
+    background: rgba(45, 212, 167, 0.08);
+    animation: adminActiveGlow 3.4s ease-in-out infinite;
+}
+
+.admin-nav a.is-active::before {
+    opacity: 1;
+    transform: scale(1);
+    animation: adminNavPill 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+}
+
+.admin-nav a.is-active::after {
+    transform: scaleX(1);
+    animation: adminNavUnderline 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.admin-nav a.is-active .admin-nav-icon {
+    color: #6ee7b7;
+    filter: drop-shadow(0 0 6px rgba(45, 212, 167, 0.65));
+}
+
+@keyframes adminNavPill {
+    0% { opacity: 0; transform: scale(0.6); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes adminNavUnderline {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+@keyframes adminActiveGlow {
+    0%, 100% { box-shadow: inset 0 0 0 1px rgba(45, 212, 167, 0.22), 0 0 0 rgba(45, 212, 167, 0); }
+    50% { box-shadow: inset 0 0 0 1px rgba(45, 212, 167, 0.35), 0 0 22px -4px rgba(45, 212, 167, 0.55); }
+}
+
+.admin-nav .admin-logout {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.9) 0%, rgba(185, 28, 28, 0.9) 100%);
+    box-shadow: 0 8px 20px -10px rgba(220, 38, 38, 0.9);
+}
+
+.admin-nav .admin-logout::before,
+.admin-nav .admin-logout::after {
+    display: none;
+}
+
+.admin-nav .admin-logout:hover {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+    transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Page shell & headings
+   -------------------------------------------------------------------------- */
+.admin-main {
+    width: 100%;
+    max-width: 1240px;
+    padding: 30px 22px 64px;
+}
+
+.admin-shell h1,
+.admin-shell h2,
+.admin-shell h3,
+.admin-shell .section-title {
+    color: #f1f5f9;
+    letter-spacing: -0.02em;
+}
+
+.admin-shell .admin-main h1 {
+    letter-spacing: -0.025em;
+}
+
+.admin-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.admin-shell .portal-tag {
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.admin-shell .security-dashboard-title .portal-tag,
+.admin-shell .portal-tag.security-tag {
+    color: #6ee7b7;
+}
+
+.admin-shell .security-dashboard-title p,
+.admin-shell .security-card-note,
+.admin-shell .security-live-status,
+.admin-shell .security-live-events,
+.admin-shell .admin-form-card-head p,
+.admin-shell .admin-field-hint,
+.admin-shell .admin-empty {
+    color: #94a3b8;
+}
+
+.admin-shell .security-live-events strong {
+    color: #e2e8f0;
+}
+
+/* --------------------------------------------------------------------------
+   Cards & stats — frosted glass
+   -------------------------------------------------------------------------- */
+.admin-card,
+.security-card,
+.security-live-panel {
+    background: linear-gradient(160deg, rgba(23, 35, 54, 0.72) 0%, rgba(13, 22, 36, 0.55) 100%);
+    border: 1px solid var(--adm-border);
+    box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    animation: adminCardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.admin-card {
+    border-radius: 18px;
+}
+
+.admin-stat {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--adm-border);
+    background: linear-gradient(160deg, rgba(23, 35, 54, 0.80) 0%, rgba(13, 22, 36, 0.62) 100%);
+    box-shadow: 0 20px 44px -30px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    padding: 18px 20px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    animation: adminCardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.admin-stat::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.07) 48%, transparent 66%);
+    transform: translateX(-130%);
+    animation: adminSheen 7s ease-in-out infinite;
+}
+
+.admin-stat:hover {
+    transform: translateY(-3px);
+    border-color: rgba(45, 212, 167, 0.30);
+    box-shadow: 0 26px 48px -26px rgba(0, 0, 0, 0.9), 0 0 26px -12px rgba(45, 212, 167, 0.45);
+}
+
+.admin-stat-label {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #94a3b8;
+}
+
+.admin-stat-value {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #f8fafc;
+}
+
+.admin-stat-foot {
+    color: #94a3b8;
+    font-size: 10.5px;
+    line-height: 1.35;
+    margin-top: 7px;
+}
+
+.security-stat {
+    border-top-width: 3px;
+    padding-top: 15px;
+}
+
+.admin-shell .security-stat-success { border-top-color: #34d399; }
+.admin-shell .security-stat-danger { border-top-color: #f87171; }
+.admin-shell .security-stat-warning { border-top-color: #fbbf24; }
+.admin-shell .security-stat-critical { border-top-color: #fb7185; }
+.admin-shell .security-stat-info { border-top-color: #38bdf8; }
+.admin-shell .security-stat-neutral { border-top-color: #94a3b8; }
+
+/* Stagger the entrance of stat cards. */
+.admin-stat-grid .admin-stat:nth-child(2) { animation-delay: 0.04s; }
+.admin-stat-grid .admin-stat:nth-child(3) { animation-delay: 0.08s; }
+.admin-stat-grid .admin-stat:nth-child(4) { animation-delay: 0.12s; }
+.admin-stat-grid .admin-stat:nth-child(5) { animation-delay: 0.16s; }
+.admin-stat-grid .admin-stat:nth-child(6) { animation-delay: 0.20s; }
+.admin-stat-grid .admin-stat:nth-child(7) { animation-delay: 0.24s; }
+.admin-stat-grid .admin-stat:nth-child(8) { animation-delay: 0.28s; }
+.admin-stat-grid .admin-stat:nth-child(9) { animation-delay: 0.32s; }
+
+@keyframes adminCardIn {
+    0% { opacity: 0; transform: translateY(14px) scale(0.99); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes adminSheen {
+    0%, 55% { transform: translateX(-130%); }
+    80%, 100% { transform: translateX(130%); }
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.admin-shell .btn {
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.admin-shell .btn:hover {
+    transform: translateY(-1px);
+}
+
+.admin-shell .btn-primary {
+    background: linear-gradient(135deg, #0f9f8a 0%, #2dd4a7 100%);
+    color: #04121a;
+    box-shadow: 0 12px 26px -14px rgba(45, 212, 167, 0.85);
+}
+
+.admin-shell .btn-primary:hover {
+    background: linear-gradient(135deg, #0ea5a4 0%, #34d399 100%);
+    box-shadow: 0 16px 30px -14px rgba(45, 212, 167, 0.95);
+}
+
+.admin-shell .btn-secondary,
+.admin-shell .admin-btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    border: 1px solid var(--adm-border-strong);
+    box-shadow: 0 8px 18px -16px rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.admin-shell .btn-secondary:hover,
+.admin-shell .admin-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(45, 212, 167, 0.45);
+    color: #ffffff;
+}
+
+.admin-head-actions .btn {
+    padding: 9px 18px;
+}
+
+/* Compact table actions */
+.admin-shell .admin-btn-view,
+.admin-shell .admin-btn-edit,
+.admin-shell .admin-btn-danger {
+    padding: 7px 12px;
+    font-size: 12px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+.admin-shell .admin-btn-view {
+    background: rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+    border-color: rgba(148, 163, 184, 0.24);
+}
+
+.admin-shell .admin-btn-view:hover {
+    background: rgba(148, 163, 184, 0.22);
+    color: #ffffff;
+}
+
+.admin-shell .admin-btn-edit {
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    border-color: rgba(56, 189, 248, 0.30);
+}
+
+.admin-shell .admin-btn-edit:hover {
+    background: rgba(56, 189, 248, 0.22);
+    color: #bae6fd;
+}
+
+.admin-shell .admin-btn-danger {
+    background: rgba(248, 113, 113, 0.12);
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.32);
+}
+
+.admin-shell .admin-btn-danger:hover {
+    background: rgba(248, 113, 113, 0.22);
+    color: #fecaca;
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+.admin-table-wrap {
+    border-radius: 14px;
+    border: 1px solid var(--adm-border);
+    background: rgba(10, 18, 30, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    overflow: auto;
+    animation: adminCardIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13.5px;
+}
+
+.admin-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: rgba(13, 23, 38, 0.94);
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--adm-border);
+    white-space: nowrap;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.admin-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+    vertical-align: middle;
+    color: #cbd5e1;
+}
+
+/* Keep row action buttons on a single line so they never stack awkwardly. */
+.admin-table tbody td .btn,
+.admin-table tbody td button,
+.admin-table tbody td a[class*="btn"] {
+    white-space: nowrap;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-table tbody tr {
+    transition: background 0.14s ease;
+}
+
+.admin-table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.admin-table td strong {
+    color: #f1f5f9;
+}
+
+.admin-table a {
+    color: #7dd3fc;
+}
+
+.admin-table img {
+    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.8);
+}
+
+.admin-empty {
+    padding: 44px 20px;
+    text-align: center;
+    font-size: 13.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Form controls
+   -------------------------------------------------------------------------- */
+.admin-shell input[type="text"],
+.admin-shell input[type="email"],
+.admin-shell input[type="password"],
+.admin-shell input[type="number"],
+.admin-shell input[type="date"],
+.admin-shell input[type="search"],
+.admin-shell select,
+.admin-shell textarea {
+    border: 1px solid var(--adm-border-strong);
+    border-radius: 10px;
+    background: rgba(8, 15, 26, 0.62);
+    color: #e2e8f0;
+    font-size: 13.5px;
+    padding: 10px 12px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.admin-shell input::placeholder,
+.admin-shell textarea::placeholder {
+    color: #64748b;
+}
+
+.admin-shell select option {
+    background: #0d1726;
+    color: #e2e8f0;
+}
+
+.admin-shell input:focus,
+.admin-shell select:focus,
+.admin-shell textarea:focus {
+    outline: none;
+    border-color: rgba(45, 212, 167, 0.65);
+    background: rgba(8, 15, 26, 0.85);
+    box-shadow: 0 0 0 3px rgba(45, 212, 167, 0.16);
+}
+
+.admin-shell input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.75);
+}
+
+/* Password visibility toggle (seller create / edit form). */
+.admin-shell .password-field {
+    position: relative;
+    width: 100%;
+}
+
+.admin-shell .password-field input {
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 46px;
+}
+
+.admin-shell .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.admin-shell .password-toggle:hover {
+    background: rgba(45, 212, 167, 0.12);
+    color: #6ee7b7;
+}
+
+.admin-shell .password-toggle:focus-visible {
+    outline: 2px solid #2dd4a7;
+    outline-offset: 1px;
+}
+
+.admin-shell .password-toggle svg {
+    display: block;
+}
+
+.admin-shell .password-toggle .icon-eye-off {
+    display: none;
+}
+
+.admin-shell .password-toggle.is-visible .icon-eye {
+    display: none;
+}
+
+.admin-shell .password-toggle.is-visible .icon-eye-off {
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Alerts
+   -------------------------------------------------------------------------- */
+.admin-shell .alert {
+    border-radius: 12px;
+    border-width: 1px;
+    padding: 12px 16px;
+    font-size: 13px;
+    box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.admin-shell .alert-success {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.34);
+    color: #6ee7b7;
+}
+
+.admin-shell .alert-error {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.34);
+    color: #fca5a5;
+}
+
+/* 403 / access-denied card. */
+.admin-shell .security-denied-card p {
+    color: #94a3b8;
+}
+
+.admin-shell .security-denied-note {
+    color: #94a3b8 !important;
+}
+
+.admin-shell .security-denied-mark {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.32);
+    color: #fca5a5;
+}
+
+/* --------------------------------------------------------------------------
+   Admin forms (seller create/edit)
+   -------------------------------------------------------------------------- */
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin-form-card {
+    padding: 22px 24px;
+}
+
+.admin-form-card-head {
+    margin-bottom: 16px;
+}
+
+.admin-form-card-head h2 {
+    margin: 0 0 4px;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: #f1f5f9;
+}
+
+.admin-form-card-head p {
+    margin: 0;
+    font-size: 12.5px;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+}
+
+.admin-form-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.admin-field label {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.admin-field input,
+.admin-field select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-field-hint {
+    font-size: 11.5px;
+    line-height: 1.4;
+}
+
+.admin-required {
+    color: #fca5a5;
+}
+
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 2px;
+}
+
+.admin-form-actions .btn {
+    padding: 10px 22px;
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard extras
+   -------------------------------------------------------------------------- */
+.security-live-panel {
+    border-radius: 16px;
+}
+
+.security-card {
+    border-radius: 18px;
+}
+
+.security-readonly-banner {
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    color: #fcd34d;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 26px -22px rgba(146, 64, 14, 0.8);
+}
+
+.security-refresh-button {
+    border-radius: 9px;
+    font-size: 11.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Shared seller pages viewed by an administrator
+   -------------------------------------------------------------------------- */
+.admin-shell .dashboard-welcome {
+    background: linear-gradient(135deg, rgba(13, 23, 38, 0.88) 0%, rgba(23, 35, 54, 0.62) 100%);
+    border: 1px solid var(--adm-border);
+    box-shadow: 0 24px 52px -32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+}
+
+.admin-shell .listing-form-panel {
+    background: linear-gradient(160deg, rgba(23, 35, 54, 0.72) 0%, rgba(13, 22, 36, 0.55) 100%) !important;
+    border-color: var(--adm-border) !important;
+    box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+}
+
+.admin-shell .form-group label,
+.admin-shell .form-group .section-title {
+    color: #cbd5e1;
+}
+
+/* The seller form uses a few light inline styles; keep its fields dark. */
+.admin-shell .listing-form-panel input[type="text"],
+.admin-shell .listing-form-panel input[type="number"],
+.admin-shell .listing-form-panel input[type="date"],
+.admin-shell .listing-form-panel textarea,
+.admin-shell .listing-form-panel select {
+    background: rgba(8, 15, 26, 0.62) !important;
+    color: #e2e8f0 !important;
+    border-color: rgba(148, 163, 184, 0.30) !important;
+}
+
+.admin-shell .listing-form-panel [style*="background: #f8fafc"] {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .admin-form-grid--3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .admin-main {
+        padding: 22px 14px 52px;
+    }
+
+    header.admin-topbar {
+        padding: 12px 16px;
+    }
+
+    .admin-signed-in {
+        width: 100%;
+        padding: 0;
+    }
+
+    .admin-form-grid,
+    .admin-form-grid--3 {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-card {
+        padding: 18px 16px;
+    }
+
+    .admin-stat-value {
+        font-size: 26px;
+    }
+
+    .admin-table thead th,
+    .admin-table tbody td {
+        padding: 11px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.admin-shell::before,
+    .admin-nav a,
+    .admin-nav a::before,
+    .admin-nav a::after,
+    .admin-stat,
+    .admin-stat::after,
+    .admin-card,
+    .security-card,
+    .security-live-panel,
+    .admin-table-wrap,
+    .admin-shell .btn {
+        animation: none !important;
+        transition: none !important;
+    }
+}
