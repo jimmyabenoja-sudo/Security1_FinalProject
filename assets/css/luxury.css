@@ -1,0 +1,3509 @@
+/* ==========================================================================
+   RealEstate — Architectural Luxury
+   Page-scoped refinement for Home, Login, and Register.
+   Loaded after style.css so the existing application behaviour stays intact.
+   ========================================================================== */
+
+body.page-home,
+body.page-login,
+body.page-register {
+    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    --lux-navy: #0f172a;
+    --lux-navy-soft: #1e293b;
+    --lux-gold: #eab308;
+    --lux-gold-soft: rgba(234, 179, 8, 0.14);
+    --lux-blue: #2563eb;
+    --lux-blue-dark: #1d4ed8;
+    --lux-light: #f8fafc;
+    --lux-line: #e2e8f0;
+    font-family: var(--font-body);
+}
+
+body.page-home {
+    background: #f8fafc;
+}
+
+body.page-login,
+body.page-register {
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: hidden; /* prevent page scroll — form is self-contained */
+    background-color: #070d1a;
+    color: #f8fafc;
+}
+
+body.page-login {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* ==========================================================================
+   Redesigned Luxury Segmented Glass Navbar (Sitewide)
+   ========================================================================== */
+header {
+    background: rgba(9, 16, 33, 0.78);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 34px rgba(2, 6, 23, 0.24);
+}
+
+/* Keep the admin top bar identical to the dashboard when an administrator
+   opens a public page (for example, a listing they are moderating). */
+header.admin-topbar {
+    background: #0f172a;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+}
+
+.navbar {
+    padding: 11px 28px;
+    gap: 18px;
+}
+
+.logo {
+    gap: 11px;
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+}
+
+.logo-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.22) 0%, rgba(37, 99, 235, 0.34) 100%);
+    border: 1px solid rgba(250, 204, 21, 0.48);
+    color: #fbbf24;
+    box-shadow: 0 6px 18px rgba(234, 179, 8, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.logo:hover .logo-badge {
+    transform: translateY(-1px) scale(1.04);
+    border-color: rgba(250, 204, 21, 0.8);
+    box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
+}
+
+.nav-links {
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.nav-links a {
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border: 1px solid transparent;
+}
+
+.nav-links a.nav-link-text {
+    color: rgba(226, 232, 240, 0.85) !important;
+}
+
+.nav-links a.nav-link-text:hover {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.nav-links a.nav-btn-solid,
+.nav-links a.nav-btn-solid.is-active {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff !important;
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    box-shadow:
+        0 4px 16px rgba(37, 99, 235, 0.45),
+        0 0 14px rgba(234, 179, 8, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.nav-links a.nav-btn-solid.is-active:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        0 6px 20px rgba(37, 99, 235, 0.55),
+        0 0 18px rgba(234, 179, 8, 0.26);
+}
+
+.nav-links a.nav-btn-outline {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f1f5f9 !important;
+}
+
+.nav-links a.nav-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(250, 204, 21, 0.5);
+    color: #ffffff !important;
+}
+
+body.page-login header,
+body.page-register header {
+    background: rgba(9, 16, 33, 0.28);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 32px rgba(2, 6, 23, 0.22);
+}
+
+body.page-login .navbar {
+    padding: 9px 28px;
+}
+
+body.page-login main,
+body.page-register main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+}
+
+/* Register page: full viewport flex container so the auth card fills available space */
+body.page-register {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+body.page-register main {
+    flex: 1;
+    padding: 12px 24px;
+    overflow: hidden;
+}
+
+.register-neon-wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.login-neon-wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+body.page-login footer,
+body.page-register footer {
+    position: relative;
+    z-index: 1;
+    background: rgba(10, 18, 36, 0.38);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(226, 232, 240, 0.78);
+}
+
+body.page-login footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 18px;
+    padding: 10px 20px;
+    font-size: 12px;
+}
+
+body.page-login footer .footer-links {
+    margin-top: 0;
+}
+
+body.page-login footer .footer-links,
+body.page-register footer .footer-links {
+    color: rgba(148, 163, 184, 0.8);
+}
+
+body.page-login footer a,
+body.page-register footer a {
+    color: #93c5fd !important;
+    transition: color 0.2s ease;
+}
+
+body.page-login footer a:hover,
+body.page-register footer a:hover {
+    color: #ffffff !important;
+}
+
+/* Full-viewport animated architectural backdrop behind transparent pages */
+.auth-ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #060b16;
+}
+
+.auth-bg-photo {
+    position: absolute;
+    inset: -6%;
+    background: url('../images/luxury_villa.jpg') center / cover no-repeat;
+    filter: saturate(1.12) contrast(1.04);
+    animation: luxAuthBackdrop 26s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.auth-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 84% 78%, rgba(234, 179, 8, 0.22) 0%, transparent 46%),
+        linear-gradient(135deg, rgba(6, 12, 26, 0.78) 0%, rgba(12, 22, 46, 0.56) 50%, rgba(6, 12, 26, 0.82) 100%);
+}
+
+.auth-bg-grid {
+    position: absolute;
+    inset: -40px;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.8) 20%, transparent 82%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.8) 20%, transparent 82%);
+    animation: luxGridDrift 22s linear infinite;
+}
+
+.auth-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    will-change: transform;
+}
+
+.auth-bg-orb--1 {
+    top: -8%;
+    left: 6%;
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.62) 0%, rgba(37, 99, 235, 0) 70%);
+    animation: luxOrbFloat1 18s ease-in-out infinite alternate;
+}
+
+.auth-bg-orb--2 {
+    right: 4%;
+    bottom: -10%;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.45) 0%, rgba(234, 179, 8, 0) 70%);
+    animation: luxOrbFloat2 21s ease-in-out infinite alternate;
+}
+
+.auth-bg-orb--3 {
+    top: 42%;
+    left: 44%;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(56, 189, 248, 0) 72%);
+    animation: luxOrbFloat3 16s ease-in-out infinite alternate;
+}
+
+.auth-bg-mote {
+    position: absolute;
+    bottom: -24px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(234, 179, 8, 0) 75%);
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.65);
+    opacity: 0;
+    animation: luxMoteRise 14s linear infinite;
+}
+
+.auth-bg-mote--1 {
+    left: 16%;
+    width: 7px;
+    height: 7px;
+    animation-duration: 15s;
+    animation-delay: 0s;
+}
+
+.auth-bg-mote--2 {
+    left: 38%;
+    width: 5px;
+    height: 5px;
+    animation-duration: 18s;
+    animation-delay: 3.5s;
+}
+
+.auth-bg-mote--3 {
+    left: 66%;
+    width: 8px;
+    height: 8px;
+    animation-duration: 16s;
+    animation-delay: 1.8s;
+}
+
+.auth-bg-mote--4 {
+    left: 85%;
+    width: 5px;
+    height: 5px;
+    animation-duration: 19s;
+    animation-delay: 5.2s;
+}
+
+@keyframes luxAuthBackdrop {
+    0% {
+        transform: scale(1.02) translate3d(0, 0, 0);
+    }
+    100% {
+        transform: scale(1.11) translate3d(-1.5%, -1%, 0);
+    }
+}
+
+@keyframes luxGridDrift {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(64px, 64px, 0);
+    }
+}
+
+@keyframes luxOrbFloat1 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(70px, 55px, 0) scale(1.16);
+    }
+}
+
+@keyframes luxOrbFloat2 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1.05);
+    }
+    100% {
+        transform: translate3d(-80px, -60px, 0) scale(0.92);
+    }
+}
+
+@keyframes luxOrbFloat3 {
+    0% {
+        transform: translate3d(-40px, 30px, 0) scale(0.9);
+    }
+    100% {
+        transform: translate3d(55px, -45px, 0) scale(1.18);
+    }
+}
+
+@keyframes luxMoteRise {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.6);
+    }
+    18% {
+        opacity: 0.75;
+    }
+    82% {
+        opacity: 0.55;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(30px, -108vh, 0) scale(1.15);
+    }
+}
+
+/* AOS should never leave content invisible if the library fails to load. */
+html:not(.aos-ready) [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* ==========================================================================
+   Shared luxury utilities
+   ========================================================================== */
+.lux-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.lux-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 14px 28px;
+    border: 1.5px solid transparent;
+    border-radius: 11px;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.lux-btn-primary {
+    background: var(--lux-blue);
+    border-color: var(--lux-blue);
+    color: #ffffff;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.32);
+}
+
+.lux-btn-primary:hover {
+    background: var(--lux-blue-dark);
+    border-color: var(--lux-blue-dark);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 20px 38px rgba(37, 99, 235, 0.4);
+}
+
+.lux-btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.lux-btn-outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.58);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.lux-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.lux-btn-arrow {
+    display: inline-block;
+    font-size: 17px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.lux-btn:hover .lux-btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Home page
+   ========================================================================== */
+.home-main {
+    flex: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Full-bleed architectural hero */
+.lux-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(590px, 78vh, 790px);
+    overflow: hidden;
+    background: var(--lux-navy);
+    color: #ffffff;
+}
+
+.lux-hero::before {
+    content: '';
+    position: absolute;
+    inset: -7%;
+    z-index: 0;
+    background: url('../images/luxury_villa.jpg') center / cover no-repeat;
+    animation: luxHeroZoom 24s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.lux-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(90deg, rgba(15, 23, 42, 0.96) 0%, rgba(15, 23, 42, 0.78) 46%, rgba(15, 23, 42, 0.38) 100%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.08) 45%, rgba(15, 23, 42, 0.44) 100%);
+}
+
+.lux-hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 120px 28px 132px;
+}
+
+.lux-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.52);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.28);
+    color: #f8fafc;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.lux-hero-star {
+    color: var(--lux-gold);
+    font-size: 15px;
+    line-height: 1;
+    text-shadow: 0 0 18px rgba(234, 179, 8, 0.55);
+}
+
+.lux-hero-title {
+    max-width: 830px;
+    margin: 26px 0 20px;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: clamp(46px, 6.2vw, 84px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.99;
+    text-wrap: balance;
+    text-shadow: 0 8px 36px rgba(0, 0, 0, 0.28);
+}
+
+.lux-hero-title span {
+    color: var(--lux-gold);
+    font-style: italic;
+    font-weight: 700;
+}
+
+.lux-hero-copy {
+    max-width: 620px;
+    margin: 0 0 34px;
+    color: rgba(248, 250, 252, 0.82);
+    font-size: 16.5px;
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+.lux-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.lux-hero-actions .lux-btn {
+    min-width: 190px;
+}
+
+/* Listings */
+.lux-listings {
+    padding: 82px 0 26px;
+    background: #f8fafc;
+}
+
+.lux-section-head {
+    max-width: 700px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.lux-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--lux-blue);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.lux-eyebrow::before,
+.lux-eyebrow::after {
+    content: '';
+    width: 26px;
+    height: 1px;
+    background: rgba(37, 99, 235, 0.35);
+}
+
+.lux-section-head h2 {
+    margin: 14px 0 10px;
+    color: var(--lux-navy);
+    font-family: var(--font-heading);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+.lux-section-head p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14.5px;
+    line-height: 1.7;
+}
+
+.lux-listings .property-grid {
+    margin-bottom: 34px;
+}
+
+.lux-listings .property-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lux-listings .property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 46px rgba(15, 23, 42, 0.13);
+}
+
+/* Empty state */
+.lux-empty-state {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 68px 32px 64px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.11), transparent 42%),
+        #ffffff;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.07);
+    text-align: center;
+}
+
+.lux-empty-state::after {
+    content: '';
+    position: absolute;
+    right: -90px;
+    bottom: -110px;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(37, 99, 235, 0.1);
+    border-radius: 50%;
+    box-shadow: 0 0 0 34px rgba(37, 99, 235, 0.025), 0 0 0 70px rgba(234, 179, 8, 0.02);
+    pointer-events: none;
+}
+
+.lux-empty-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 102px;
+    height: 102px;
+    margin: 0 auto 24px;
+    border: 1px solid rgba(234, 179, 8, 0.34);
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(37, 99, 235, 0.07));
+    box-shadow: 0 18px 38px rgba(234, 179, 8, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    font-size: 43px;
+    line-height: 1;
+    animation: luxFloatHouse 3.6s ease-in-out infinite;
+}
+
+.lux-empty-state h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 10px;
+    color: var(--lux-navy);
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.lux-empty-state p {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.lux-empty-state .lux-btn {
+    position: relative;
+    z-index: 1;
+    margin-top: 24px;
+}
+
+/* Value propositions */
+.lux-values {
+    padding: 38px 0 86px;
+    background: #f8fafc;
+}
+
+.lux-values .props-grid {
+    margin: 0;
+}
+
+.lux-values .prop-card {
+    padding: 28px 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.lux-values .prop-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(234, 179, 8, 0.36);
+    box-shadow: 0 20px 46px rgba(15, 23, 42, 0.1);
+}
+
+.lux-values .prop-icon {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(234, 179, 8, 0.13));
+    color: var(--lux-blue);
+}
+
+.lux-values .prop-text h3 {
+    color: var(--lux-navy);
+    font-family: var(--font-heading);
+    font-size: 19px;
+    letter-spacing: -0.015em;
+}
+
+.lux-values .prop-text p {
+    color: #64748b;
+    line-height: 1.65;
+}
+
+@keyframes luxHeroZoom {
+    from { transform: scale(1.01); }
+    to { transform: scale(1.09); }
+}
+
+@keyframes luxFloatHouse {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-13px) rotate(2deg); }
+}
+
+/* ==========================================================================
+   Login page — Transparent Frosted Glass & Animated Backdrop
+   ========================================================================== */
+.page-login .login-main-container {
+    flex: 1;
+    max-width: 1120px;
+    margin: 10px auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-login .login-showcase-wrapper {
+    position: relative;
+    min-height: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(15, 23, 42, 0.32) 52%,
+        rgba(15, 23, 42, 0.45) 100%
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    animation: luxGlassReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Transparent frosted showcase panel (left) */
+.page-login .login-visual-panel {
+    position: relative;
+    z-index: 1;
+    min-height: 0;
+    padding: 26px 30px;
+    justify-content: space-between;
+    gap: 14px;
+    background: linear-gradient(170deg, rgba(15, 23, 42, 0.24) 0%, rgba(15, 23, 42, 0.52) 100%);
+    background-image: linear-gradient(170deg, rgba(15, 23, 42, 0.24) 0%, rgba(15, 23, 42, 0.52) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.page-login .login-visual-panel::after {
+    content: none;
+}
+
+.page-login .login-visual-panel::before {
+    z-index: 0;
+    background:
+        radial-gradient(circle at 18% 18%, rgba(234, 179, 8, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 82% 84%, rgba(37, 99, 235, 0.18) 0%, transparent 50%);
+}
+
+.page-login .visual-top-badge {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 2;
+    padding: 8px 14px;
+    border-color: rgba(255, 255, 255, 0.26);
+    background: rgba(15, 23, 42, 0.42);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: luxStaggerUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+/* Luxury residence picture showcase expanding from badge down to Private Client Access */
+.page-login .visual-gallery-showcase {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 10px;
+    min-height: 170px;
+    animation: luxStaggerUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.page-login .visual-photo-stack {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    min-height: 0;
+}
+
+.page-login .visual-photo-card {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(15, 23, 42, 0.45);
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.page-login .visual-photo-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0) 35%, rgba(15, 23, 42, 0.82) 100%);
+    pointer-events: none;
+}
+
+.page-login .visual-photo-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.page-login .visual-photo-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(250, 204, 21, 0.55);
+    box-shadow: 0 16px 34px rgba(2, 6, 23, 0.46);
+}
+
+.page-login .visual-photo-card:hover img {
+    transform: scale(1.07);
+}
+
+.page-login .visual-photo-label {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    z-index: 2;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(15, 23, 42, 0.56);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #f8fafc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.page-login .visual-photo-card--featured .visual-photo-label {
+    border-color: rgba(250, 204, 21, 0.45);
+    color: #fef08a;
+}
+
+.page-login .visual-bottom-content {
+    position: relative;
+    z-index: 2;
+    animation: luxStaggerUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+}
+
+.page-login .visual-title {
+    max-width: 470px;
+    margin-bottom: 8px;
+    font-family: var(--font-heading);
+    font-size: clamp(27px, 2.8vw, 37px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+}
+
+.page-login .visual-title span {
+    color: var(--lux-gold);
+    font-style: italic;
+}
+
+.page-login .visual-description {
+    max-width: 440px;
+    margin-bottom: 14px;
+    color: rgba(241, 245, 249, 0.86);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.page-login .visual-quote-tag {
+    color: var(--lux-gold);
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+}
+
+.page-login .stat-glass-card {
+    padding: 9px 11px;
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.page-login .stat-glass-card:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(250, 204, 21, 0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(2, 6, 23, 0.32);
+}
+
+.page-login .stat-value {
+    font-family: var(--font-heading);
+    font-size: 17px;
+}
+
+.page-login .stat-value-gold {
+    color: var(--lux-gold);
+}
+
+/* Transparent frosted login form panel (right) */
+.page-login .login-form-panel {
+    position: relative;
+    z-index: 1;
+    padding: 24px 36px;
+    background: rgba(15, 23, 42, 0.22);
+    color: #f8fafc;
+}
+
+.page-login .login-brand-meta {
+    margin-bottom: 13px;
+    animation: luxStaggerUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.page-login .portal-tag {
+    margin-bottom: 7px;
+    padding: 4px 10px;
+    border: 1px solid rgba(147, 197, 253, 0.32);
+    background: rgba(59, 130, 246, 0.18);
+    color: #bfdbfe;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+}
+
+.page-login .login-title {
+    margin-bottom: 4px;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: clamp(25px, 2.5vw, 31px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-shadow: 0 2px 18px rgba(2, 6, 23, 0.32);
+}
+
+.page-login .login-subtitle {
+    color: rgba(226, 232, 240, 0.82);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.page-login .login-form {
+    gap: 12px;
+    animation: luxStaggerUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+/* Floating-label transparent glass fields */
+.lux-field {
+    position: relative;
+    width: 100%;
+}
+
+.lux-field .lux-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 46px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    color-scheme: dark;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    outline: none;
+    transition:
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+.lux-field .lux-input::placeholder {
+    color: rgba(226, 232, 240, 0.48);
+}
+
+.lux-field .lux-input:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.lux-field .lux-input:focus {
+    border-color: #60a5fa;
+    background: rgba(15, 23, 42, 0.5);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22), 0 0 28px rgba(59, 130, 246, 0.18);
+}
+
+.lux-field .lux-input:-webkit-autofill,
+.lux-field .lux-input:-webkit-autofill:hover,
+.lux-field .lux-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.72) inset;
+    transition: background-color 9999s ease-out 0s;
+}
+
+.lux-field .lux-field-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(226, 232, 240, 0.65);
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.lux-field:focus-within .lux-field-icon {
+    color: #93c5fd;
+    transform: translateY(-50%) scale(1.06);
+}
+
+.lux-field .lux-label {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    z-index: 3;
+    padding: 0 5px;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.76);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    transition:
+        top 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+        left 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+        font-size 0.2s ease,
+        color 0.2s ease,
+        background 0.2s ease,
+        letter-spacing 0.2s ease;
+}
+
+.lux-field.has-icon .lux-label {
+    left: 46px;
+}
+
+.lux-field .lux-input:focus + .lux-label,
+.lux-field .lux-input:not(:placeholder-shown) + .lux-label,
+.lux-field.has-value .lux-label {
+    top: -9px;
+    left: 14px;
+    padding: 2px 7px;
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.86);
+    color: #93c5fd;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.lux-field--password .lux-input {
+    padding-right: 54px;
+}
+
+.lux-eye {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.72);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lux-eye:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.lux-eye:focus-visible {
+    outline: 2px solid rgba(147, 197, 253, 0.65);
+    outline-offset: 2px;
+}
+
+.page-login .form-utility-row {
+    margin-top: -2px;
+    color: rgba(226, 232, 240, 0.84);
+    font-size: 12.5px;
+}
+
+.page-login .remember-label {
+    color: rgba(241, 245, 249, 0.88);
+}
+
+.page-login .remember-label input[type="checkbox"] {
+    accent-color: #3b82f6;
+}
+
+.page-login .forgot-link {
+    color: #93c5fd;
+}
+
+.page-login .forgot-link:hover {
+    color: #ffffff;
+}
+
+/* Alerts, OTP pending & Lockout boxes on transparent glass */
+.page-login .alert-error,
+.page-register .alert-error {
+    background: rgba(220, 38, 38, 0.22);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fee2e2;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.page-login .alert-error svg,
+.page-register .alert-error svg {
+    color: #fca5a5;
+}
+
+.page-login .alert-success,
+.page-register .alert-success {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #d1fae5;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.page-login .alert-success svg,
+.page-register .alert-success svg {
+    color: #6ee7b7;
+}
+
+.page-login .login-lockout-box {
+    background: rgba(220, 38, 38, 0.22);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fee2e2;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.page-login .login-lockout-copy {
+    color: #fecaca;
+}
+
+.page-login .login-lockout-countdown {
+    background: rgba(127, 29, 29, 0.65);
+    color: #ffffff;
+}
+
+.page-login .login-lockout-reset a {
+    color: #fca5a5;
+}
+
+.page-login .otp-pending-box {
+    background: rgba(37, 99, 235, 0.22);
+    border-color: rgba(96, 165, 250, 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.page-login .otp-pending-title {
+    color: #bfdbfe;
+}
+
+.page-login .otp-pending-copy,
+.page-login .otp-pending-copy strong {
+    color: #f8fafc;
+}
+
+.page-login .alert,
+.page-login .login-lockout-box,
+.page-login .otp-pending-box {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+/* CAPTCHA as a frosted transparent verification card */
+.page-login .letter-captcha,
+.page-register .letter-captcha {
+    margin: 2px 0 0;
+    padding: 17px 18px;
+    border: 1px solid rgba(250, 204, 21, 0.34);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.page-login .letter-captcha {
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 14px;
+}
+
+.page-login .letter-captcha-head,
+.page-register .letter-captcha-head {
+    margin-bottom: 12px;
+}
+
+.page-login .letter-captcha-head {
+    margin-bottom: 7px;
+}
+
+.page-login .letter-captcha-label,
+.page-register .letter-captcha-label {
+    color: #f8fafc;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.page-login .letter-captcha-refresh,
+.page-register .letter-captcha-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.22);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    color: #bfdbfe;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.page-login .letter-captcha-refresh::before,
+.page-register .letter-captcha-refresh::before {
+    content: '\21BB';
+    display: inline-block;
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.page-login .letter-captcha-refresh:hover,
+.page-register .letter-captcha-refresh:hover {
+    background: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+}
+
+.page-login .letter-captcha-refresh:hover::before,
+.page-register .letter-captcha-refresh:hover::before {
+    transform: rotate(180deg);
+}
+
+.page-login .letter-captcha-image-wrap,
+.page-register .letter-captcha-image-wrap {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.24);
+}
+
+.page-login .letter-captcha-image-wrap {
+    padding: 4px;
+}
+
+.page-login .letter-captcha-image {
+    width: 205px;
+}
+
+.page-login .letter-captcha-input,
+.page-register .letter-captcha-input {
+    height: 48px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.44);
+    color: #ffffff;
+}
+
+.page-login .letter-captcha-input {
+    height: 38px;
+}
+
+.page-login .letter-captcha-actions {
+    margin-top: 6px;
+}
+
+.page-login .letter-captcha-verify {
+    padding: 5px 10px;
+    font-size: 11.5px;
+}
+
+.page-login .letter-captcha-input::placeholder,
+.page-register .letter-captcha-input::placeholder {
+    color: rgba(226, 232, 240, 0.5);
+}
+
+.page-login .letter-captcha-input:focus,
+.page-register .letter-captcha-input:focus {
+    border-color: #60a5fa;
+    background: rgba(15, 23, 42, 0.62);
+}
+
+.page-login .letter-captcha-verify,
+.page-register .letter-captcha-verify {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+.page-login .letter-captcha-verify:hover,
+.page-register .letter-captcha-verify:hover {
+    background: rgba(59, 130, 246, 0.38);
+    border-color: rgba(147, 197, 253, 0.55);
+}
+
+.page-login .letter-captcha-status.is-checking,
+.page-register .letter-captcha-status.is-checking {
+    color: #cbd5e1;
+}
+
+.page-login .letter-captcha-status.is-correct,
+.page-register .letter-captcha-status.is-correct {
+    color: #6ee7b7;
+}
+
+.page-login .letter-captcha-status.is-wrong,
+.page-register .letter-captcha-status.is-wrong {
+    color: #fca5a5;
+}
+
+.page-login .letter-captcha-hint,
+.page-register .letter-captcha-hint {
+    color: rgba(226, 232, 240, 0.72);
+}
+
+.page-login .letter-captcha-hint {
+    margin-top: 4px;
+    font-size: 10.5px;
+}
+
+/* Luminous login action with animated hover sheen */
+.page-login .btn-login-cta {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 14px 30px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition:
+        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.page-login .btn-login-cta::before,
+.page-register .register-step-next::before,
+.page-register .register-step-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.24) 50%,
+        transparent 100%
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.page-login .btn-login-cta:hover::before,
+.page-register .register-step-next:hover::before,
+.page-register .register-step-submit:hover::before {
+    left: 150%;
+}
+
+.page-login .btn-login-cta:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.page-login .btn-login-cta:active {
+    transform: translateY(-1px);
+}
+
+.page-login .login-support-note {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(226, 232, 240, 0.82);
+    padding: 6px 10px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.page-login .login-support-note svg {
+    color: var(--lux-gold);
+}
+
+.page-login .form-footer-block {
+    margin-top: 12px;
+    gap: 8px;
+    animation: luxStaggerUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+.page-login .form-divider {
+    color: rgba(203, 213, 225, 0.78);
+}
+
+.page-login .form-divider::before,
+.page-login .form-divider::after {
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.page-login .btn-create-account {
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-family: var(--font-body);
+    font-size: 13px;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.page-login .btn-create-account:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(250, 204, 21, 0.48);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.page-login .back-to-home-link {
+    color: rgba(203, 213, 225, 0.78);
+}
+
+.page-login .back-to-home-link:hover {
+    color: #ffffff;
+}
+
+@keyframes luxSlowZoom {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.13); }
+}
+
+@keyframes luxGlassReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes luxStaggerUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   Register page — Transparent Frosted Glass & Animated Backdrop
+   ========================================================================== */
+.page-register .register-layout {
+    position: relative;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 0;
+    max-height: calc(100vh - 100px);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 28px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(15, 23, 42, 0.34) 52%,
+        rgba(15, 23, 42, 0.46) 100%
+    );
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+    backdrop-filter: blur(22px) saturate(145%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    animation: luxGlassReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.page-register .register-sidebar {
+    position: relative;
+    z-index: 1;
+    padding: 24px 22px;
+    overflow-y: auto;
+    background: linear-gradient(175deg, rgba(15, 23, 42, 0.34) 0%, rgba(15, 23, 42, 0.58) 100%);
+    background-image: linear-gradient(175deg, rgba(15, 23, 42, 0.34) 0%, rgba(15, 23, 42, 0.58) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.page-register .register-sidebar::after {
+    content: none;
+}
+
+.page-register .register-sidebar::before {
+    z-index: 0;
+    background:
+        radial-gradient(circle at 20% 16%, rgba(234, 179, 8, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 80% 86%, rgba(37, 99, 235, 0.18) 0%, transparent 50%);
+}
+
+.page-register .register-sidebar-content {
+    z-index: 2;
+    animation: luxStaggerUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.page-register .register-sidebar .visual-top-badge {
+    padding: 9px 15px;
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(15, 23, 42, 0.42);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.page-register .register-steps-list {
+    gap: 6px;
+    margin: 16px 0;
+}
+
+.page-register .register-step-item {
+    padding: 10px 11px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    transition:
+        opacity 0.25s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.25s ease;
+}
+
+.page-register .register-step-item .step-num-bubble {
+    width: 30px;
+    height: 30px;
+    border-color: rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--lux-gold);
+    font-size: 12.5px;
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.page-register .step-text h4 {
+    margin-bottom: 2px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #f8fafc;
+}
+
+.page-register .step-text p {
+    color: rgba(203, 213, 225, 0.78);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.page-register .register-step-item.is-active {
+    border-color: rgba(234, 179, 8, 0.42);
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.24), rgba(234, 179, 8, 0.08));
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    transform: translateX(3px);
+    animation: luxStepPulse 2.8s ease-in-out infinite;
+}
+
+.page-register .register-step-item.is-active .step-num-bubble {
+    border-color: var(--lux-gold);
+    background: var(--lux-gold);
+    color: var(--lux-navy);
+    box-shadow: 0 0 0 5px rgba(234, 179, 8, 0.18), 0 0 20px rgba(234, 179, 8, 0.32);
+}
+
+.page-register .register-step-item.is-active .step-text h4 {
+    color: #fef9c3;
+}
+
+.page-register .register-step-item.is-active .step-text p {
+    color: rgba(254, 249, 195, 0.78);
+}
+
+.page-register .register-step-item.is-complete .step-num-bubble {
+    border-color: rgba(16, 185, 129, 0.9);
+    background: rgba(16, 185, 129, 0.9);
+    color: #ffffff;
+}
+
+.page-register .register-step-item.is-complete .step-text h4 {
+    color: #d1fae5;
+}
+
+/* Transparent frosted register main form card */
+.page-register .register-main-card {
+    position: relative;
+    z-index: 1;
+    padding: 26px 36px;
+    overflow-y: auto;
+    max-height: calc(100vh - 100px);
+    background: rgba(15, 23, 42, 0.22);
+    color: #f8fafc;
+}
+
+.page-register .login-brand-meta {
+    margin-bottom: 14px;
+    animation: luxStaggerUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.page-register .portal-tag {
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border: 1px solid rgba(147, 197, 253, 0.32);
+    background: rgba(59, 130, 246, 0.18);
+    color: #bfdbfe;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+}
+
+.page-register .login-title {
+    margin-bottom: 5px;
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-shadow: 0 2px 18px rgba(2, 6, 23, 0.32);
+}
+
+.page-register .login-subtitle {
+    color: rgba(226, 232, 240, 0.82);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.page-register .register-step-panel {
+    opacity: 0.28;
+    transition: opacity 0.38s ease;
+}
+
+.page-register .register-step-panel.is-active {
+    opacity: 1;
+}
+
+.page-register .form-section-header {
+    margin: 22px 0 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.page-register .form-section-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(250, 204, 21, 0.32);
+    background: rgba(234, 179, 8, 0.16);
+    color: #fde047;
+}
+
+.page-register .form-section-title {
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.page-register .form-row {
+    gap: 16px;
+}
+
+.page-register .form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.page-register .form-group:not(.privacy-consent) > label {
+    position: absolute;
+    top: 23px;
+    left: 14px;
+    z-index: 3;
+    max-width: calc(100% - 30px);
+    margin: 0;
+    padding: 0 5px;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.78);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition:
+        top 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+        left 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+        font-size 0.2s ease,
+        color 0.2s ease,
+        background 0.2s ease,
+        letter-spacing 0.2s ease;
+}
+
+.page-register .form-group:not(.privacy-consent) > label .label-optional {
+    color: rgba(203, 213, 225, 0.72);
+    font-size: 10px;
+    letter-spacing: 0;
+}
+
+.page-register .form-group:not(.privacy-consent) > label .label-required {
+    color: #fca5a5;
+}
+
+.page-register .form-group input:not([type="hidden"]):not([type="checkbox"]),
+.page-register .form-group select {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    color-scheme: dark;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+.page-register .form-group select option {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+.page-register .form-group--readonly input[readonly] {
+    background: rgba(255, 255, 255, 0.04);
+    border-style: dashed;
+    color: rgba(226, 232, 240, 0.88);
+}
+
+.page-register .form-group input:not([type="hidden"]):not([type="checkbox"]):hover,
+.page-register .form-group select:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.13);
+}
+
+.page-register .form-group input:not([type="hidden"]):not([type="checkbox"]):focus,
+.page-register .form-group select:focus {
+    border-color: #60a5fa;
+    background: rgba(15, 23, 42, 0.52);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22), 0 0 24px rgba(59, 130, 246, 0.16);
+}
+
+.page-register .form-group input:-webkit-autofill,
+.page-register .form-group input:-webkit-autofill:hover,
+.page-register .form-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #ffffff;
+    box-shadow: 0 0 0 1000px rgba(15, 23, 42, 0.72) inset;
+    transition: background-color 9999s ease-out 0s;
+}
+
+.page-register .form-group input.is-invalid,
+.page-register .form-group select.is-invalid {
+    border-color: rgba(248, 113, 113, 0.85);
+    background: rgba(220, 38, 38, 0.18);
+}
+
+.page-register .form-group input::placeholder {
+    color: rgba(226, 232, 240, 0.48);
+    opacity: 0;
+    font-weight: 400;
+    transition: opacity 0.15s ease;
+}
+
+.page-register .form-group input:focus::placeholder {
+    opacity: 1;
+}
+
+.page-register .form-group--select:not(.privacy-consent) > label,
+.page-register .form-group--date:not(.privacy-consent) > label,
+.page-register .form-group--readonly:not(.privacy-consent) > label,
+.page-register .form-group:focus-within > label,
+.page-register .form-group.has-value > label {
+    top: -8px;
+    left: 12px;
+    padding: 2px 7px;
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.86);
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-register .form-group--phone:not(.privacy-consent) > label {
+    top: 23px;
+    left: 82px;
+    border: none;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.78);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.page-register .form-group--phone:focus-within > label,
+.page-register .form-group--phone.has-value > label {
+    top: -8px;
+    left: 12px;
+    padding: 2px 7px;
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.86);
+    color: #93c5fd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.page-register .phone-input-group {
+    align-items: stretch;
+}
+
+.page-register .phone-country-code {
+    min-width: 70px;
+    padding: 4px 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    background: rgba(37, 99, 235, 0.24);
+    color: #bfdbfe;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.page-register .phone-input-group input {
+    height: 46px;
+    border-radius: 0 10px 10px 0;
+}
+
+.page-register .form-group--phone:focus-within .phone-country-code {
+    border-color: #60a5fa;
+    background: rgba(37, 99, 235, 0.36);
+}
+
+.page-register .form-group--phone .phone-code {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.page-register .form-group--phone .phone-code-label {
+    font-size: 6px;
+    letter-spacing: 0.05em;
+    color: #bfdbfe;
+}
+
+.page-register .field-error {
+    margin-top: 6px;
+    color: #fca5a5;
+}
+
+.page-register .password-strength {
+    margin-top: 9px;
+}
+
+.page-register .password-strength-track {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.page-register .password-strength-text,
+.page-register .password-match-text {
+    color: rgba(226, 232, 240, 0.78);
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    line-height: 1.45;
+}
+
+.page-register .register-step-error {
+    border-color: rgba(248, 113, 113, 0.45);
+    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.22);
+    color: #fee2e2;
+}
+
+.page-register .register-step-nav {
+    margin-top: 24px;
+    gap: 12px;
+}
+
+.page-register .register-step-next,
+.page-register .register-step-submit {
+    position: relative;
+    overflow: hidden;
+    min-height: 50px;
+    padding: 13px 26px;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    border-radius: 11px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 700;
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition:
+        transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.page-register .register-step-next:hover,
+.page-register .register-step-submit:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 36px rgba(37, 99, 235, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.page-register .register-step-next:active,
+.page-register .register-step-submit:active {
+    transform: translateY(-1px);
+}
+
+.page-register .register-step-submit:disabled,
+.page-register .register-step-submit[disabled] {
+    opacity: 0.52;
+    box-shadow: none;
+    transform: none;
+    filter: grayscale(0.3);
+}
+
+.page-register .register-step-back {
+    min-height: 50px;
+    padding: 13px 24px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.page-register .register-step-back:hover {
+    border-color: rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(2, 6, 23, 0.22);
+}
+
+.page-register .privacy-consent {
+    margin-bottom: 18px;
+}
+
+.page-register .privacy-consent-note {
+    border: 1px solid rgba(250, 204, 21, 0.32);
+    border-radius: 12px;
+    background: rgba(234, 179, 8, 0.12);
+    color: #f1f5f9;
+    padding: 12px 14px;
+}
+
+.page-register .privacy-consent-note.is-agreed {
+    border-color: rgba(52, 211, 153, 0.4);
+    background: rgba(16, 185, 129, 0.16);
+    color: #a7f3d0;
+}
+
+.page-register .privacy-consent-note svg {
+    color: #fde047;
+}
+
+.page-register .privacy-consent-note.is-agreed svg {
+    color: #6ee7b7;
+}
+
+.page-register .privacy-consent-review {
+    color: #93c5fd;
+}
+
+.page-register .privacy-consent-review:hover {
+    color: #ffffff;
+}
+
+.page-register .register-otp-note {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: rgba(226, 232, 240, 0.8);
+}
+
+.page-register .register-login-redirect {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: rgba(226, 232, 240, 0.8);
+}
+
+.page-register .register-login-redirect a {
+    color: #93c5fd;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.page-register .register-login-redirect a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.page-register .privacy-banner {
+    background: rgba(10, 18, 36, 0.78);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+@keyframes luxStepPulse {
+    0%, 100% {
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18), 0 0 0 0 rgba(234, 179, 8, 0);
+    }
+    50% {
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18), 0 0 24px 2px rgba(234, 179, 8, 0.2);
+    }
+}
+
+/* ==========================================================================
+   Responsive refinements
+   ========================================================================== */
+@media (max-width: 1080px) {
+    .page-register .register-layout {
+        grid-template-columns: 320px minmax(0, 1fr);
+    }
+
+    .page-register .register-main-card {
+        padding: 36px 32px;
+    }
+
+    .page-login .login-form-panel {
+        padding: 20px 28px;
+    }
+}
+
+@media (max-height: 760px) and (min-width: 981px) {
+    body.page-login .navbar {
+        padding: 8px 28px;
+    }
+
+    body.page-login footer {
+        padding: 8px 20px;
+    }
+
+    .page-login .login-main-container {
+        margin: 6px auto;
+    }
+
+    .page-login .login-visual-panel {
+        padding: 18px 28px;
+        gap: 10px;
+    }
+
+    .page-login .visual-gallery-showcase {
+        min-height: 130px;
+        height: auto;
+    }
+
+    .page-login .visual-description {
+        margin-bottom: 10px;
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
+    .page-login .login-form-panel {
+        padding: 18px 32px;
+    }
+
+    .page-login .login-brand-meta {
+        margin-bottom: 10px;
+    }
+
+    .page-login .login-title {
+        font-size: 26px;
+    }
+
+    .page-login .login-form {
+        gap: 9px;
+    }
+
+    .page-login .lux-field .lux-input {
+        height: 42px;
+    }
+
+    .page-login .letter-captcha {
+        padding: 9px 12px;
+    }
+
+    .page-login .letter-captcha-image {
+        width: 180px;
+    }
+
+    .page-login .btn-login-cta {
+        min-height: 40px;
+        padding: 9px 18px;
+    }
+
+    .page-login .form-footer-block {
+        margin-top: 9px;
+        gap: 6px;
+    }
+
+    /* ---- Register: compact for shorter viewports ---- */
+    body.page-register .navbar {
+        padding: 8px 28px;
+    }
+
+    body.page-register footer {
+        padding: 8px 20px;
+    }
+
+    .page-register .register-layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+        max-height: calc(100vh - 90px);
+    }
+
+    .page-register .register-sidebar {
+        padding: 16px 14px;
+    }
+
+    .page-register .register-sidebar .visual-top-badge {
+        padding: 6px 10px;
+        font-size: 10px;
+    }
+
+    .page-register .register-steps-list {
+        gap: 4px;
+        margin: 10px 0;
+    }
+
+    .page-register .register-step-item {
+        padding: 7px 9px;
+    }
+
+    .page-register .step-num-bubble {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 11px !important;
+    }
+
+    .page-register .step-text h4 {
+        font-size: 11px;
+    }
+
+    .page-register .step-text p {
+        display: none;
+    }
+
+    .page-register .register-main-card {
+        padding: 16px 24px;
+        max-height: calc(100vh - 90px);
+    }
+
+    .page-register .login-brand-meta {
+        margin-bottom: 8px;
+    }
+
+    .page-register .login-title {
+        font-size: 22px;
+    }
+
+    .page-register .login-subtitle {
+        font-size: 11.5px;
+        margin-bottom: 0;
+    }
+
+    .page-register .form-section-header {
+        margin-bottom: 8px;
+    }
+
+    .page-register .form-row {
+        gap: 10px;
+    }
+
+    .page-register .form-group {
+        margin-bottom: 6px;
+    }
+
+    .page-register .lux-field .lux-input,
+    .page-register .form-group input,
+    .page-register .form-group select {
+        height: 38px;
+        font-size: 13px;
+    }
+
+    .page-register .register-step-nav {
+        margin-top: 8px;
+        gap: 8px;
+    }
+
+    .page-register .register-step-next,
+    .page-register .register-step-submit {
+        min-height: 38px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 980px) {
+    .page-login .login-main-container {
+        max-width: 760px;
+        align-items: flex-start;
+    }
+
+    .page-login .login-showcase-wrapper,
+    .page-register .register-layout {
+        min-height: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .page-login .login-visual-panel {
+        min-height: 0;
+        padding: 28px 28px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .page-login .visual-gallery-showcase {
+        flex: none;
+        height: 220px;
+    }
+
+    .page-login .login-form-panel {
+        padding: 28px 28px;
+    }
+
+    .page-register .register-sidebar {
+        padding: 30px 26px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .page-register .register-steps-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 22px 0 8px;
+    }
+
+    .page-register .register-step-item {
+        min-height: 62px;
+    }
+
+    .page-register .register-main-card {
+        padding: 34px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .lux-hero {
+        min-height: 620px;
+    }
+
+    .lux-hero-inner {
+        padding: 88px 22px 100px;
+    }
+
+    .lux-hero-title {
+        font-size: clamp(40px, 10vw, 58px);
+        line-height: 1.02;
+    }
+
+    .lux-hero-copy {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    .lux-hero-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lux-hero-actions .lux-btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .lux-listings {
+        padding: 60px 0 20px;
+    }
+
+    .lux-section-head {
+        margin-bottom: 32px;
+    }
+
+    .lux-section-head h2 {
+        font-size: clamp(30px, 7vw, 38px);
+    }
+
+    .lux-empty-state {
+        padding: 54px 22px 50px;
+    }
+
+    .lux-empty-icon {
+        width: 88px;
+        height: 88px;
+        font-size: 37px;
+    }
+
+    .lux-values {
+        padding: 28px 0 62px;
+    }
+
+    .page-login .login-main-container {
+        margin: 16px auto 26px;
+        padding: 0 14px;
+    }
+
+    .page-login .login-visual-panel {
+        min-height: 0;
+        padding: 24px 24px;
+    }
+
+    .page-login .visual-description {
+        display: none;
+    }
+
+    .page-login .visual-title {
+        font-size: 30px;
+    }
+
+    .page-login .login-form-panel {
+        padding: 32px 24px;
+    }
+
+    .page-register .register-sidebar {
+        padding: 26px 22px;
+    }
+
+    .page-register .register-steps-list {
+        grid-template-columns: 1fr;
+    }
+
+    .page-register .register-step-item {
+        min-height: 0;
+    }
+
+    .page-register .register-main-card {
+        padding: 30px 22px;
+    }
+
+    .page-register .register-main-card .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    body.page-home .navbar,
+    body.page-login .navbar,
+    body.page-register .navbar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    body.page-home .logo,
+    body.page-login .logo,
+    body.page-register .logo {
+        font-size: 19px;
+    }
+
+    body.page-home .logo-badge,
+    body.page-login .logo-badge,
+    body.page-register .logo-badge {
+        width: 32px;
+        height: 32px;
+    }
+
+    body.page-home .nav-links,
+    body.page-login .nav-links,
+    body.page-register .nav-links,
+    .nav-links {
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: center;
+        gap: 4px;
+        border-radius: 18px;
+        padding: 4px;
+    }
+
+    body.page-home .nav-links a,
+    body.page-login .nav-links a,
+    body.page-register .nav-links a,
+    .nav-links a {
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 640px) {
+    body.page-forgot .navbar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 14px;
+    }
+
+    body.page-forgot .logo {
+        font-size: 19px;
+    }
+
+    body.page-forgot .logo-badge {
+        width: 32px;
+        height: 32px;
+    }
+
+    body.page-forgot .nav-links {
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: center;
+        gap: 4px;
+        border-radius: 18px;
+        padding: 4px;
+    }
+
+    body.page-forgot .nav-links a {
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 560px) {
+    .lux-container {
+        padding: 0 16px;
+    }
+
+    .lux-hero {
+        min-height: 570px;
+    }
+
+    .lux-hero-inner {
+        padding: 72px 18px 86px;
+    }
+
+    .lux-hero-badge {
+        padding: 8px 14px;
+        font-size: 9.5px;
+        letter-spacing: 0.12em;
+    }
+
+    .lux-hero-title {
+        margin-top: 20px;
+        font-size: clamp(36px, 11vw, 48px);
+    }
+
+    .lux-hero-copy {
+        margin-bottom: 26px;
+        font-size: 14px;
+    }
+
+    .lux-btn {
+        min-height: 49px;
+        padding: 13px 20px;
+        font-size: 13.5px;
+    }
+
+    .lux-section-head h2 {
+        font-size: 31px;
+    }
+
+    .lux-section-head p {
+        font-size: 13.5px;
+    }
+
+    .lux-empty-state {
+        border-radius: 20px;
+        padding: 46px 18px 44px;
+    }
+
+    .lux-empty-icon {
+        width: 78px;
+        height: 78px;
+        margin-bottom: 20px;
+        font-size: 33px;
+    }
+
+    .lux-empty-state h3 {
+        font-size: 26px;
+    }
+
+    .page-login .login-visual-panel {
+        min-height: 0;
+        padding: 22px 20px;
+        gap: 14px;
+    }
+
+    .page-login .visual-gallery-showcase {
+        height: 176px;
+    }
+
+    .page-login .visual-title {
+        font-size: 27px;
+    }
+
+    .page-login .visual-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-login .stat-glass-card:last-child {
+        display: none;
+    }
+
+    .page-login .login-form-panel {
+        padding: 28px 18px;
+    }
+
+    .page-login .login-title,
+    .page-register .login-title {
+        font-size: 29px;
+    }
+
+    .page-login .letter-captcha,
+    .page-register .letter-captcha {
+        padding: 14px;
+    }
+
+    .page-login .letter-captcha-row,
+    .page-register .letter-captcha-row {
+        align-items: stretch;
+    }
+
+    .page-login .letter-captcha-image-wrap,
+    .page-login .letter-captcha-input-wrap,
+    .page-register .letter-captcha-image-wrap,
+    .page-register .letter-captcha-input-wrap {
+        flex-basis: 100%;
+    }
+
+    .page-register .register-sidebar {
+        padding: 22px 18px;
+    }
+
+    .page-register .register-steps-list {
+        margin: 18px 0 6px;
+    }
+
+    .page-register .register-step-item {
+        padding: 9px 10px;
+    }
+
+    .page-register .step-text p {
+        display: none;
+    }
+
+    .page-register .register-main-card {
+        padding: 26px 17px;
+    }
+
+    .page-register .form-section-title {
+        font-size: 18px;
+    }
+
+    .page-register .form-group:not(.privacy-consent) > label {
+        font-size: 12.5px;
+    }
+
+    .page-register .register-step-nav {
+        flex-direction: column-reverse;
+    }
+
+    .page-register .register-step-nav .btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lux-hero::before,
+    .lux-empty-icon,
+    .auth-bg-photo,
+    .auth-bg-grid,
+    .auth-bg-orb,
+    .auth-bg-mote,
+    .page-login .login-showcase-wrapper,
+    .page-login .login-showcase-wrapper::after,
+    .page-login .visual-top-badge,
+    .page-login .visual-gallery-showcase,
+    .page-login .visual-bottom-content,
+    .page-login .login-brand-meta,
+    .page-login .login-form,
+    .page-login .form-footer-block,
+    .page-register .register-layout,
+    .page-register .register-layout::after,
+    .page-register .register-sidebar-content,
+    .page-register .login-brand-meta,
+    .page-register .register-step-item.is-active {
+        animation: none !important;
+    }
+
+    .lux-btn,
+    .lux-btn-arrow,
+    .logo-badge,
+    .lux-field .lux-label,
+    .lux-field .lux-input,
+    .page-login .visual-photo-card,
+    .page-login .visual-photo-card img,
+    .page-login .btn-login-cta,
+    .page-login .btn-login-cta::before,
+    .page-register .register-step-panel,
+    .page-register .register-step-next,
+    .page-register .register-step-next::before,
+    .page-register .register-step-submit,
+    .page-register .register-step-submit::before {
+        transition: none !important;
+    }
+
+    html.aos-ready [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ==========================================================================
+   Register — password visibility toggle
+   ========================================================================== */
+.page-register .password-field {
+    position: relative;
+}
+
+.page-register .form-group .password-field input {
+    padding-right: 46px;
+}
+
+.page-register .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(226, 232, 240, 0.7);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.page-register .password-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.page-register .password-toggle:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 1px;
+}
+
+.page-register .password-toggle svg {
+    display: block;
+}
+
+.page-register .password-toggle .icon-eye-off {
+    display: none;
+}
+
+.page-register .password-toggle.is-visible .icon-eye {
+    display: none;
+}
+
+.page-register .password-toggle.is-visible .icon-eye-off {
+    display: block;
+}
+
+/* ==========================================================================
+   Auth pages — fit the whole page inside one viewport
+   ========================================================================== */
+body.page-login {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+body.page-login main {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 8px 24px;
+    overflow: hidden;
+}
+
+body.page-login > header,
+body.page-login > footer,
+body.page-register > header,
+body.page-register > footer {
+    flex: 0 0 auto;
+}
+
+.page-login .login-main-container {
+    flex: 1 1 auto;
+    align-items: stretch;
+    justify-content: stretch;
+    width: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.page-login .login-neon-wrap {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    max-width: 1140px;
+}
+
+.page-login .login-showcase-wrapper {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+}
+
+.page-login .login-visual-panel {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.page-login .login-form-panel {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* Center the form content without clipping when it has to scroll. */
+.page-login .login-brand-meta {
+    margin-top: auto;
+}
+
+.page-login .form-footer-block {
+    margin-bottom: auto;
+}
+
+body.page-register {
+    height: 100vh;
+    height: 100dvh;
+}
+
+.page-register .register-layout {
+    max-height: 100%;
+}
+
+.page-register .register-main-card {
+    max-height: 100%;
+}
+
+/* ---- Short windows: compress the login card ---- */
+@media (max-height: 820px) {
+    body.page-login main {
+        padding: 6px 20px;
+    }
+
+    .page-login .login-form-panel {
+        padding: 14px 26px;
+    }
+
+    .page-login .login-brand-meta {
+        margin-bottom: 8px;
+    }
+
+    .page-login .login-title {
+        font-size: 24px;
+    }
+
+    .page-login .login-subtitle {
+        font-size: 11.5px;
+        line-height: 1.35;
+    }
+
+    .page-login .login-form {
+        gap: 8px;
+    }
+
+    .page-login .lux-field .lux-input {
+        height: 40px;
+    }
+
+    .page-login .letter-captcha {
+        padding: 9px 11px;
+    }
+
+    .page-login .letter-captcha-image {
+        width: 190px;
+    }
+
+    .page-login .btn-login-cta {
+        min-height: 38px;
+        padding: 8px 16px;
+    }
+
+    .page-login .login-support-note {
+        font-size: 10.5px;
+        line-height: 1.4;
+    }
+
+    .page-login .form-footer-block {
+        margin-top: 8px;
+        gap: 4px;
+    }
+
+    .page-login .visual-description {
+        margin-bottom: 8px;
+        font-size: 12px;
+    }
+
+    .page-login .stat-glass-card {
+        padding: 8px 10px;
+    }
+}
+
+/* ---- Very short windows: drop secondary copy ---- */
+@media (max-height: 720px) {
+    .page-login .login-subtitle {
+        display: none;
+    }
+
+    .page-login .login-visual-panel {
+        padding: 14px 22px;
+    }
+
+    .page-login .visual-title {
+        font-size: 25px;
+    }
+
+    .page-login .visual-gallery-showcase {
+        min-height: 105px;
+    }
+
+    .page-login .visual-stats-grid {
+        display: none;
+    }
+
+    .page-login .letter-captcha-image {
+        width: 160px;
+    }
+
+    .page-login .login-form-panel {
+        padding: 12px 24px;
+    }
+
+    .page-register .form-section-header {
+        margin: 10px 0;
+    }
+
+    .page-register .form-group {
+        margin-bottom: 12px;
+    }
+}
+
+/* ---- Extremely short windows: form-only layout ---- */
+@media (max-height: 620px) and (min-width: 981px) {
+    .page-login .login-visual-panel {
+        display: none;
+    }
+
+    .page-login .login-showcase-wrapper {
+        grid-template-columns: minmax(0, 560px);
+        justify-content: center;
+    }
+
+    .page-login .login-support-note {
+        display: none;
+    }
+
+    .page-login .login-form {
+        gap: 7px;
+    }
+
+    .page-login .letter-captcha-image {
+        width: 140px;
+    }
+}
+
+/* ---- Narrow screens: single column, no oversized hero ---- */
+@media (max-width: 980px) {
+    .page-login .login-showcase-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-login .login-visual-panel {
+        display: none;
+    }
+
+    .page-login .login-main-container {
+        align-items: stretch;
+    }
+
+    .page-login .login-form-panel {
+        padding: 20px 22px;
+    }
+
+    .page-register .register-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    /* Compact horizontal step strip instead of the tall sidebar */
+    .page-register .register-sidebar {
+        padding: 10px 12px;
+        overflow: visible;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .page-register .register-sidebar .visual-top-badge {
+        display: none;
+    }
+
+    .page-register .register-steps-list {
+        display: flex;
+        flex-direction: row;
+        gap: 6px;
+        margin: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .page-register .register-steps-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .page-register .register-step-item {
+        flex: 0 0 auto;
+        min-height: 0;
+        padding: 4px 6px;
+    }
+
+    .page-register .register-step-item .step-text {
+        display: none;
+    }
+
+    .page-register .register-main-card {
+        padding: 18px 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    body.page-login main {
+        padding: 4px 10px;
+    }
+
+    .page-login .login-form-panel {
+        padding: 16px 16px;
+    }
+
+    .page-login .login-title {
+        font-size: 22px;
+    }
+
+    .page-login .login-subtitle {
+        font-size: 11px;
+    }
+
+    .page-login .letter-captcha {
+        margin: 8px 0 0;
+        padding: 8px 10px;
+    }
+
+    .page-login .letter-captcha-head {
+        margin-bottom: 6px;
+    }
+
+    .page-login .letter-captcha-label {
+        font-size: 11.5px;
+    }
+
+    .page-login .letter-captcha-row {
+        gap: 8px;
+    }
+
+    .page-login .letter-captcha-image {
+        width: 150px;
+    }
+
+    .page-login .letter-captcha-input {
+        height: 40px;
+    }
+
+    .page-login .letter-captcha-actions {
+        margin-top: 6px;
+    }
+
+    .page-login .letter-captcha-hint {
+        display: none;
+    }
+
+    .page-register .register-main-card {
+        padding: 14px 12px;
+    }
+}
+
+@media (max-width: 640px) and (max-height: 720px) {
+    .page-login .login-subtitle {
+        display: none;
+    }
+
+    .page-login .login-brand-meta {
+        margin-bottom: 6px;
+    }
+
+    .page-login .login-form {
+        gap: 8px;
+    }
+
+    .page-login .login-support-note {
+        display: none;
+    }
+}
+
+/* ---- Phones: compact side-by-side CAPTCHA ---- */
+@media (max-width: 640px) {
+    .page-login .letter-captcha-row {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .page-login .letter-captcha-image-wrap {
+        flex: 0 0 auto;
+        width: 140px;
+        padding: 4px;
+    }
+
+    .page-login .letter-captcha-image {
+        width: 100%;
+        max-width: 132px;
+    }
+
+    .page-login .letter-captcha-input-wrap {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .page-login .letter-captcha-input {
+        height: 38px;
+    }
+
+    .page-login .letter-captcha-head {
+        margin-bottom: 6px;
+    }
+
+    .page-login .letter-captcha-label {
+        font-size: 11px;
+    }
+
+    .page-login .letter-captcha-refresh {
+        font-size: 11px;
+    }
+
+    .page-login .letter-captcha-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-top: 6px;
+    }
+
+    .page-login .letter-captcha-verify {
+        width: 100%;
+        padding: 8px 6px;
+        font-size: 11.5px;
+    }
+}
+
+/* Register card must never push past the viewport. */
+.page-register .register-layout {
+    margin: 0 auto;
+}
+
+@media (max-width: 980px) {
+    .page-register .register-layout {
+        max-height: 100%;
+        min-height: 0;
+    }
+
+    .page-register .register-main-card {
+        min-height: 0;
+    }
+}
+
+/* ==========================================================================
+   Small screens / short windows — let the page scroll naturally
+   instead of clipping content
+   ========================================================================== */
+@media (max-width: 980px), (max-height: 700px) {
+    body.page-login,
+    body.page-register {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.page-login main,
+    body.page-register main {
+        flex: 1 0 auto;
+        overflow: visible;
+    }
+
+    .page-login .login-neon-wrap {
+        display: block;
+        flex: 0 0 auto;
+    }
+
+    .page-login .login-showcase-wrapper,
+    .page-register .register-layout {
+        height: auto;
+        max-height: none;
+    }
+
+    .page-login .login-form-panel,
+    .page-register .register-main-card {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .page-login .login-visual-panel {
+        min-height: 0;
+    }
+}
+
+/* ==========================================================================
+   Forgot password — standard, plain recovery form (no showcase design)
+   ========================================================================== */
+body.page-forgot {
+    overflow-x: hidden;
+}
+
+.page-forgot main.login-main-container {
+    flex: 1;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px 48px;
+}
+
+.page-forgot .forgot-standard {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.page-forgot .forgot-standard-card {
+    padding: 28px 28px 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: none;
+}
+
+.page-forgot .forgot-standard-title {
+    margin: 0 0 6px;
+    color: #0f172a;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.page-forgot .forgot-standard-subtitle {
+    margin: 0 0 20px;
+    color: #475569;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.page-forgot .forgot-standard-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.page-forgot .forgot-field > label {
+    display: block;
+    margin-bottom: 6px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.page-forgot .forgot-field .form-input {
+    width: 100%;
+    height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.page-forgot .forgot-field .form-input:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.page-forgot .forgot-options {
+    display: grid;
+    gap: 8px;
+}
+
+.page-forgot .forgot-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.page-forgot .forgot-option:hover {
+    background: #f8fafc;
+}
+
+.page-forgot .forgot-option input {
+    margin-top: 2px;
+}
+
+.page-forgot .forgot-hint {
+    margin: 0;
+    color: #64748b;
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.page-forgot .forgot-submit {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.page-forgot .forgot-submit:hover {
+    background: #1d4ed8;
+}
+
+.page-forgot .forgot-alt {
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.page-forgot .forgot-alt a,
+.page-forgot .forgot-back a {
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.page-forgot .forgot-back {
+    margin: 20px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 13px;
+}
+
+.page-forgot .alert {
+    border-radius: 6px;
+}
+
+/* Keep the CAPTCHA functional but visually plain. */
+.page-forgot .letter-captcha {
+    margin: 0;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.page-forgot .letter-captcha-image-wrap {
+    padding: 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    box-shadow: none;
+}
+
+.page-forgot .letter-captcha-verify {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #0f172a;
+    box-shadow: none;
+}
+
+.page-forgot .letter-captcha-verify:hover {
+    background: #cbd5e1;
+}
+
+.page-forgot .letter-captcha-image {
+    width: 200px;
+}
+
+.page-forgot .letter-captcha-input {
+    width: 100%;
+}
+
+@media (max-width: 520px) {
+    .page-forgot main.login-main-container {
+        padding: 18px 12px 32px;
+    }
+
+    .page-forgot .forgot-standard-card {
+        padding: 20px 16px 18px;
+    }
+
+    .page-forgot .forgot-standard-title {
+        font-size: 21px;
+    }
+
+    .page-forgot .letter-captcha-image {
+        width: 170px;
+    }
+}

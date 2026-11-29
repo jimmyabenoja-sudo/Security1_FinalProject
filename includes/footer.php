@@ -157,5 +157,8 @@
         </script>
         <script src="js/session-timeout.js?v=<?php echo filemtime(__DIR__ . '/../js/session-timeout.js'); ?>"></script>
     <?php endif; ?>
+
+    <script src="assets/vendor/aos/aos.js?v=<?php echo filemtime(__DIR__ . '/../assets/vendor/aos/aos.js'); ?>"></script>
+    <script src="assets/js/luxury.js?v=<?php echo filemtime(__DIR__ . '/../assets/js/luxury.js'); ?>"></script>
 </body>
 </html>
