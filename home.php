@@ -17,7 +17,7 @@ $username = $is_logged_in ? $_SESSION['username'] : 'Guest';
 $user_id = $is_logged_in ? $_SESSION['user_id'] : '';
 
 $seller_stats = ['total' => 0, 'available' => 0, 'sold' => 0];
-$latest_listings = [];
+$seller_listings = [];
 $guest_listings = [];
 
 if ($is_logged_in) {
@@ -36,9 +36,9 @@ if ($is_logged_in) {
         ];
     }
 
-    $stmt = $conn->prepare('SELECT * FROM properties WHERE seller_id = ? ORDER BY created_at DESC, id DESC LIMIT 3');
+    $stmt = $conn->prepare('SELECT * FROM properties WHERE seller_id = ? ORDER BY created_at DESC, id DESC');
     $stmt->execute([$user_id]);
-    $latest_listings = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $seller_listings = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } else {
     // Guests only see available listings owned by registered seller accounts.
     $stmt = $conn->query("SELECT p.* FROM properties p
@@ -115,11 +115,11 @@ if ($is_logged_in) {
     <!-- Seller Home Listings -->
     <div class="section-headline">
         <span class="badge-pill">My Portfolio</span>
-        <h2>My Latest Listings</h2>
-        <p>Your three most recent listings. Manage everything from My Listings.</p>
+        <h2>My Listings</h2>
+        <p>All <?php echo count($seller_listings); ?> listing<?php echo count($seller_listings) === 1 ? '' : 's'; ?> you have posted, newest first. Use Manage to edit a listing.</p>
     </div>
 
-    <?php if (count($latest_listings) === 0): ?>
+    <?php if (count($seller_listings) === 0): ?>
         <div style="background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 48px; text-align: center; color: #64748b; margin-bottom: 30px;">
             <div style="font-size: 34px; margin-bottom: 8px; color: #cbd5e1;">&#127968;</div>
             <p style="font-size: 16px; font-weight: 600; margin-bottom: 6px; color: #334155;">No listings yet.</p>
@@ -128,7 +128,7 @@ if ($is_logged_in) {
         </div>
     <?php else: ?>
         <div class="property-grid">
-            <?php foreach ($latest_listings as $p): ?>
+            <?php foreach ($seller_listings as $p): ?>
                 <?php $status_badge = property_status_badge($p['status']); ?>
                 <div class="property-card">
                     <div class="property-img-wrapper">
@@ -178,7 +178,7 @@ if ($is_logged_in) {
         </div>
 
         <div style="margin-top: 20px; text-align: center;">
-            <a href="seller_listings.php" class="btn btn-secondary" style="padding: 10px 24px;">View All My Listings</a>
+            <a href="seller_listings.php" class="btn btn-secondary" style="padding: 10px 24px;">Manage All My Listings</a>
         </div>
     <?php endif; ?>
 <?php else: ?>
