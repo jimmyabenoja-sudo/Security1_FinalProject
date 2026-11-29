@@ -103,7 +103,7 @@ include 'includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form action="change_password_process.php" method="POST" class="login-form" id="changePassForm">
+        <form action="change_password_process.php" method="POST" class="login-form" id="changePassForm" autocomplete="off">
             <?php if (!$reset_mode): ?>
                 <!-- Current Password -->
                 <div class="form-field-group">
@@ -115,7 +115,7 @@ include 'includes/header.php';
                                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                             </svg>
                         </span>
-                        <input type="password" id="current_password" name="current_password" class="form-input" placeholder="Enter current password" required autocomplete="current-password">
+                        <input type="password" id="current_password" name="current_password" class="form-input" placeholder="Enter current password" required autocomplete="off">
                         <button type="button" class="btn-toggle-visibility" onclick="togglePass('current_password', this)" aria-label="Toggle password">
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -136,7 +136,7 @@ include 'includes/header.php';
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
                     </span>
-                    <input type="password" id="new_password" name="new_password" class="form-input" placeholder="Create new password" minlength="8" maxlength="64" required autocomplete="new-password">
+                    <input type="password" id="new_password" name="new_password" class="form-input" placeholder="Create new password" minlength="8" maxlength="64" required autocomplete="off">
                     <button type="button" class="btn-toggle-visibility" onclick="togglePass('new_password', this)" aria-label="Toggle password">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
@@ -164,7 +164,7 @@ include 'includes/header.php';
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                         </svg>
                     </span>
-                    <input type="password" id="re_new_password" name="re_new_password" class="form-input" placeholder="Confirm new password" minlength="8" maxlength="64" required autocomplete="new-password">
+                    <input type="password" id="re_new_password" name="re_new_password" class="form-input" placeholder="Confirm new password" minlength="8" maxlength="64" required autocomplete="off">
                     <button type="button" class="btn-toggle-visibility" onclick="togglePass('re_new_password', this)" aria-label="Toggle password">
                         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>

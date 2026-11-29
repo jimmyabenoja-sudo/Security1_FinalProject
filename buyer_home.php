@@ -157,11 +157,11 @@ if ($availability === 'all') {
 </div>
 
 <form action="buyer_home.php" method="GET"
-      style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px 22px; margin-bottom: 30px; box-shadow: var(--shadow-sm);">
+      style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px 22px; margin-bottom: 30px; box-shadow: var(--shadow-sm);" autocomplete="off">
     <div class="form-row">
         <div class="form-group" style="flex: 2;">
             <label for="q">Search</label>
-            <input type="text" id="q" name="q" value="<?php echo htmlspecialchars($q); ?>" placeholder="Title, address, or city">
+            <input type="text" id="q" name="q" value="<?php echo htmlspecialchars($q); ?>" placeholder="Title, address, or city" autocomplete="off">
         </div>
         <div class="form-group">
             <label for="city">City</label>
@@ -199,9 +199,9 @@ if ($availability === 'all') {
         <div class="form-group" style="flex: 1.6;">
             <label for="min_price">Price Range (&#8369;)</label>
             <div style="display: flex; align-items: center; gap: 8px;">
-                <input type="number" id="min_price" name="min_price" min="0" step="any" inputmode="decimal" value="<?php echo htmlspecialchars(price_input_value($min_price)); ?>" placeholder="Min" style="flex: 1; min-width: 0;">
+                <input type="number" id="min_price" name="min_price" min="0" step="any" inputmode="decimal" value="<?php echo htmlspecialchars(price_input_value($min_price)); ?>" placeholder="Min" style="flex: 1; min-width: 0;" autocomplete="off">
                 <span style="color: #94a3b8; font-size: 12.5px; font-weight: 600;">to</span>
-                <input type="number" id="max_price" name="max_price" min="0" step="any" inputmode="decimal" value="<?php echo htmlspecialchars(price_input_value($max_price)); ?>" placeholder="Max" style="flex: 1; min-width: 0;">
+                <input type="number" id="max_price" name="max_price" min="0" step="any" inputmode="decimal" value="<?php echo htmlspecialchars(price_input_value($max_price)); ?>" placeholder="Max" style="flex: 1; min-width: 0;" autocomplete="off">
             </div>
         </div>
         <div class="form-group">
@@ -300,7 +300,7 @@ if ($availability === 'all') {
                     </div>
                     <div class="property-footer-row">
                         <div class="property-price"><?php echo buyer_price($p['price'], $p['listing_type']); ?></div>
-                        <form action="favorite_toggle.php" method="POST" style="margin: 0;">
+                        <form action="favorite_toggle.php" method="POST" style="margin: 0;" autocomplete="off">
                             <input type="hidden" name="property_id" value="<?php echo (int) $p['id']; ?>">
                             <input type="hidden" name="back" value="buyer_home.php">
                             <?php if (isset($favorites[(int) $p['id']])): ?>
