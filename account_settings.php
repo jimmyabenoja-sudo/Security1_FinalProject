@@ -10,7 +10,7 @@ if (!isset($_SESSION['user_id'])) {
 
 $member_id = $_SESSION['user_id'];
 $is_buyer = (($_SESSION['account_type'] ?? '') === 'buyer');
-$dashboard = $is_buyer ? 'buyer_home.php' : 'home.php';
+$dashboard = $is_buyer ? 'buyer_dashboard.php' : 'seller_dashboard.php';
 
 $stmt = $conn->prepare('SELECT * FROM users WHERE id_number = ?');
 $stmt->execute([$member_id]);
@@ -90,20 +90,20 @@ include 'includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form action="account_settings_process.php" method="POST">
+        <form action="account_settings_process.php" method="POST" autocomplete="off">
             <div class="section-title">Account</div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" id="username" value="<?php echo htmlspecialchars($user['username']); ?>" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;">
+                    <input type="text" id="username" value="<?php echo htmlspecialchars($user['username']); ?>" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;" autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="account_type">Account Type</label>
-                    <input type="text" id="account_type" value="<?php echo htmlspecialchars(ucfirst($user['account_type'])); ?>" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;">
+                    <input type="text" id="account_type" value="<?php echo htmlspecialchars(ucfirst($user['account_type'])); ?>" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;" autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="id_number">Member ID</label>
-                    <input type="text" id="id_number" value="<?php echo htmlspecialchars($user['id_number']); ?>" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;">
+                    <input type="text" id="id_number" value="<?php echo htmlspecialchars($user['id_number']); ?>" readonly style="background: #f1f5f9; color: #64748b; cursor: not-allowed;" autocomplete="off">
                 </div>
             </div>
 
@@ -111,22 +111,22 @@ include 'includes/header.php';
             <div class="form-row">
                 <div class="form-group">
                     <label for="first_name">First Name</label>
-                    <input type="text" id="first_name" name="first_name" maxlength="50" value="<?php echo htmlspecialchars($user['first_name']); ?>" required>
+                    <input type="text" id="first_name" name="first_name" maxlength="50" value="<?php echo htmlspecialchars($user['first_name']); ?>" required autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="middle_name">Middle Name</label>
-                    <input type="text" id="middle_name" name="middle_name" maxlength="50" value="<?php echo htmlspecialchars($user['middle_name']); ?>">
+                    <input type="text" id="middle_name" name="middle_name" maxlength="50" value="<?php echo htmlspecialchars($user['middle_name']); ?>" autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="last_name">Last Name</label>
-                    <input type="text" id="last_name" name="last_name" maxlength="50" value="<?php echo htmlspecialchars($user['last_name']); ?>" required>
+                    <input type="text" id="last_name" name="last_name" maxlength="50" value="<?php echo htmlspecialchars($user['last_name']); ?>" required autocomplete="off">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="name_extension">Name Extension</label>
-                    <input type="text" id="name_extension" name="name_extension" maxlength="10" value="<?php echo htmlspecialchars($user['name_extension']); ?>" placeholder="Jr., Sr., III">
+                    <input type="text" id="name_extension" name="name_extension" maxlength="10" value="<?php echo htmlspecialchars($user['name_extension']); ?>" placeholder="Jr., Sr., III" autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="gender">Gender</label>
@@ -138,7 +138,7 @@ include 'includes/header.php';
                 </div>
                 <div class="form-group">
                     <label for="birthdate">Birthdate</label>
-                    <input type="date" id="birthdate" name="birthdate" value="<?php echo htmlspecialchars($user['birthdate']); ?>" required>
+                    <input type="date" id="birthdate" name="birthdate" value="<?php echo htmlspecialchars($user['birthdate']); ?>" required autocomplete="off">
                 </div>
             </div>
 
@@ -146,11 +146,11 @@ include 'includes/header.php';
             <div class="form-row">
                 <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" maxlength="100" value="<?php echo htmlspecialchars($user['email']); ?>" required>
+                    <input type="email" id="email" name="email" maxlength="100" value="<?php echo htmlspecialchars($user['email']); ?>" required autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="contact_number">Contact Number</label>
-                    <input type="text" id="contact_number" name="contact_number" maxlength="15" value="<?php echo htmlspecialchars($user['contact_number']); ?>" required>
+                    <input type="text" id="contact_number" name="contact_number" maxlength="15" value="<?php echo htmlspecialchars($user['contact_number']); ?>" required autocomplete="off">
                 </div>
             </div>
 
@@ -158,33 +158,33 @@ include 'includes/header.php';
             <div class="form-row">
                 <div class="form-group">
                     <label for="purok_street">Purok / Street</label>
-                    <input type="text" id="purok_street" name="purok_street" maxlength="100" value="<?php echo htmlspecialchars($user['purok_street']); ?>" required>
+                    <input type="text" id="purok_street" name="purok_street" maxlength="100" value="<?php echo htmlspecialchars($user['purok_street']); ?>" required autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="barangay">Barangay</label>
-                    <input type="text" id="barangay" name="barangay" maxlength="100" value="<?php echo htmlspecialchars($user['barangay']); ?>" required>
+                    <input type="text" id="barangay" name="barangay" maxlength="100" value="<?php echo htmlspecialchars($user['barangay']); ?>" required autocomplete="off">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="municipal_city">Municipal / City</label>
-                    <input type="text" id="municipal_city" name="municipal_city" maxlength="100" value="<?php echo htmlspecialchars($user['municipal_city']); ?>" required>
+                    <input type="text" id="municipal_city" name="municipal_city" maxlength="100" value="<?php echo htmlspecialchars($user['municipal_city']); ?>" required autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="province">Province</label>
-                    <input type="text" id="province" name="province" maxlength="100" value="<?php echo htmlspecialchars($user['province']); ?>" required>
+                    <input type="text" id="province" name="province" maxlength="100" value="<?php echo htmlspecialchars($user['province']); ?>" required autocomplete="off">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="country">Country</label>
-                    <input type="text" id="country" name="country" maxlength="100" value="<?php echo htmlspecialchars($user['country']); ?>" required>
+                    <input type="text" id="country" name="country" maxlength="100" value="<?php echo htmlspecialchars($user['country']); ?>" required autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="zip_code">ZIP Code</label>
-                    <input type="text" id="zip_code" name="zip_code" maxlength="4" value="<?php echo htmlspecialchars($user['zip_code']); ?>" required>
+                    <input type="text" id="zip_code" name="zip_code" maxlength="4" value="<?php echo htmlspecialchars($user['zip_code']); ?>" required autocomplete="off">
                 </div>
             </div>
 

@@ -122,9 +122,9 @@ if ($purpose === 'login') {
     if ($is_admin) {
         header('Location: admin_dashboard.php');
     } elseif ($_SESSION['account_type'] === 'buyer') {
-        header('Location: buyer_home.php');
+        header('Location: buyer_dashboard.php');
     } else {
-        header('Location: home.php');
+        header('Location: seller_dashboard.php');
     }
     exit();
 }
