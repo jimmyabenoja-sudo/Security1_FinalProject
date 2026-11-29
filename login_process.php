@@ -110,7 +110,10 @@ if (!$password_valid) {
         'lock_seconds' => $failure['lock_seconds'],
     ], is_array($user) ? $user['id_number'] : null, $username);
 
-    login_fail($failure['locked'] ? '' : $generic_error);
+    login_fail(
+        $failure['locked'] ? '' : $generic_error,
+        $failure['locked'] ? [] : ['attempts_left' => (int) ($failure['attempts_left'] ?? 0)]
+    );
 }
 
 if ($user && password_verify($password, $user['password'])) {
@@ -188,4 +191,7 @@ activity_log($conn, $failure_action, [
     'lock_seconds' => $failure['lock_seconds'],
 ], is_array($user) ? $user['id_number'] : null, $username);
 
-login_fail($failure['locked'] ? '' : $generic_error);
+login_fail(
+    $failure['locked'] ? '' : $generic_error,
+    $failure['locked'] ? [] : ['attempts_left' => (int) ($failure['attempts_left'] ?? 0)]
+);

@@ -130,6 +130,7 @@ function login_record_failure(PDO $conn, $username, $attempt, $d1_seconds, $user
             'locked' => true,
             'failures' => $failures,
             'lock_seconds' => $lock_seconds,
+            'attempts_left' => 0,
         ];
     }
 
@@ -150,9 +151,12 @@ function login_record_failure(PDO $conn, $username, $attempt, $d1_seconds, $user
 
     unset($_SESSION['login_lockout']);
 
+    // Locks fall on every third consecutive failure, so the attempts left
+    // before the next lock are the remainder of that three-step cycle.
     return [
         'locked' => false,
         'failures' => $failures,
         'lock_seconds' => 0,
+        'attempts_left' => max(0, 3 - ($failures % 3)),
     ];
 }

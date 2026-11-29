@@ -1,6 +1,7 @@
 <?php
 $page_title = 'Sign In';
 $container_class = 'login-main-container';
+$body_class = 'page-login';
 include 'config/db.php';
 require_once 'includes/otp.php';
 require_once 'includes/captcha.php';
@@ -36,16 +37,51 @@ if (is_array($login_lockout)) {
     }
 }
 
+// Attempts left before the next temporary lock, set by login_process.php on a
+// wrong password.
+$failed_attempts_left = isset($_GET['attempts_left']) ? max(0, (int) $_GET['attempts_left']) : 0;
+
 include 'includes/header.php';
 ?>
 
-<div class="login-showcase-wrapper">
+<div class="auth-ambient-bg" aria-hidden="true">
+    <div class="auth-bg-photo"></div>
+    <div class="auth-bg-scrim"></div>
+    <div class="auth-bg-grid"></div>
+    <span class="auth-bg-orb auth-bg-orb--1"></span>
+    <span class="auth-bg-orb auth-bg-orb--2"></span>
+    <span class="auth-bg-orb auth-bg-orb--3"></span>
+    <span class="auth-bg-mote auth-bg-mote--1"></span>
+    <span class="auth-bg-mote auth-bg-mote--2"></span>
+    <span class="auth-bg-mote auth-bg-mote--3"></span>
+    <span class="auth-bg-mote auth-bg-mote--4"></span>
+</div>
+
+<div class="login-neon-wrap">
+<div class="login-showcase-wrapper" data-aos="fade-up">
     <!-- Left Panel: Luxury Real Estate Visual Showcase -->
     <div class="login-visual-panel">
         <div class="visual-top-badge">
             <span class="badge-dot"></span>
             <span class="badge-gold-star">&#9733;</span>
-            <span>Premier Real Estate Portfolio</span>
+            <span>Curated Luxury Living</span>
+        </div>
+
+        <div class="visual-gallery-showcase">
+            <div class="visual-photo-card visual-photo-card--featured">
+                <img src="assets/images/luxury_villa.jpg" alt="Coastal Luxury Villa">
+                <span class="visual-photo-label">Coastal Villa</span>
+            </div>
+            <div class="visual-photo-stack">
+                <div class="visual-photo-card">
+                    <img src="assets/images/penthouse.jpg" alt="Modern Sky Penthouse">
+                    <span class="visual-photo-label">Sky Penthouse</span>
+                </div>
+                <div class="visual-photo-card">
+                    <img src="assets/images/mansion.jpg" alt="Private Estate Mansion">
+                    <span class="visual-photo-label">Private Mansion</span>
+                </div>
+            </div>
         </div>
 
         <div class="visual-bottom-content">
@@ -53,9 +89,9 @@ include 'includes/header.php';
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
-                Curated Luxury Living
+                Private Client Access
             </div>
-            <h2 class="visual-title">Find Your Sanctuary in <span>Architectural Elegance</span></h2>
+            <h2 class="visual-title">Premier Real Estate <span>Portfolio</span></h2>
             <p class="visual-description">
                 Access bespoke coastal villas, modern private estates, and verified residential listings tailored for discerning clients.
             </p>
@@ -87,8 +123,8 @@ include 'includes/header.php';
                 </svg>
                 Secure Client Portal
             </div>
-            <h1 class="login-title">Login Page</h1>
-            <p class="login-subtitle">Enter your credentials. We will email a 6-digit code to finish signing in.</p>
+            <h1 class="login-title">Welcome Back</h1>
+            <p class="login-subtitle">Sign in to your private real estate portfolio. We will email a 6-digit code to finish signing in.</p>
         </div>
 
         <!-- Alert messages -->
@@ -109,7 +145,16 @@ include 'includes/header.php';
                     <line x1="12" y1="8" x2="12" y2="12"></line>
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
-                <span><?php echo htmlspecialchars($_GET['error']); ?></span>
+                <span>
+                    <?php echo htmlspecialchars($_GET['error']); ?>
+                    <?php if ($failed_attempts_left > 0): ?>
+                        <span class="alert-attempts">
+                            <?php echo (int) $failed_attempts_left; ?>
+                            <?php echo $failed_attempts_left === 1 ? 'attempt' : 'attempts'; ?>
+                            left before a temporary lock.
+                        </span>
+                    <?php endif; ?>
+                </span>
             </div>
         <?php endif; ?>
 
@@ -151,72 +196,67 @@ include 'includes/header.php';
             </div>
         <?php endif; ?>
 
-        <form action="login_process.php" method="POST" class="login-form" id="loginForm">
+        <form action="login_process.php" method="POST" class="login-form" id="loginForm" autocomplete="off">
             <!-- Username Input -->
-            <div class="form-field-group">
-                <label for="username">Username</label>
-                <div class="input-with-icon">
-                    <span class="field-icon">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                    </span>
-                    <input 
-                        type="text" 
-                        id="username" 
-                        name="username" 
-                        class="form-input" 
-                        placeholder="e.g. juan_dela"
-                        pattern="[A-Za-z][A-Za-z0-9_]{0,49}"
-                        maxlength="50"
-                        title="1-50 characters, starts with a letter"
-                        value="<?php echo htmlspecialchars($lockout_username); ?>"
-                        required 
-                        autofocus 
-                        autocomplete="username"
-                    >
-                </div>
+            <div class="lux-field lux-field--icon has-icon">
+                <span class="lux-field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </span>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="lux-input"
+                    placeholder=" "
+                    pattern="[A-Za-z][A-Za-z0-9_]{0,49}"
+                    maxlength="50"
+                    title="1-50 characters, starts with a letter"
+                    value="<?php echo htmlspecialchars($lockout_username); ?>"
+                    required
+                    autofocus
+                    autocomplete="off"
+                >
+                <label for="username" class="lux-label">Username</label>
             </div>
 
             <!-- Password Input -->
-            <div class="form-field-group">
-                <div class="password-label-row">
-                    <label for="password">Password</label>
-                    <button type="button" class="show-password-toggle" id="togglePasswordText" aria-controls="password" aria-pressed="false">Show Password</button>
-                </div>
-                <div class="input-with-icon">
-                    <span class="field-icon">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                        </svg>
-                    </span>
-                    <input 
-                        type="password" 
-                        id="password" 
-                        name="password" 
-                        class="form-input" 
-                        placeholder="Enter your password" 
-                        minlength="1"
-                        maxlength="64"
-                        title="Enter your password"
-                        required 
-                        autocomplete="current-password"
-                    >
-                    <button 
-                        type="button" 
-                        id="togglePassword" 
-                        class="btn-toggle-visibility" 
-                        aria-label="Toggle password visibility"
-                        title="Show or hide password"
-                    >
-                        <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                            <circle cx="12" cy="12" r="3"></circle>
-                        </svg>
-                    </button>
-                </div>
+            <div class="lux-field lux-field--icon lux-field--password has-icon">
+                <span class="lux-field-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </span>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="lux-input"
+                    placeholder=" "
+                    minlength="1"
+                    maxlength="64"
+                    title="Enter your password"
+                    required
+                    autocomplete="off"
+                >
+                <label for="password" class="lux-label">Password</label>
+                <button
+                    type="button"
+                    id="togglePassword"
+                    class="lux-eye"
+                    aria-label="Show password"
+                    aria-controls="password"
+                    aria-pressed="false"
+                    title="Show password"
+                >
+                    <svg id="eyeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
             </div>
 
             <!-- Remember & Forgot Password -->
@@ -232,7 +272,7 @@ include 'includes/header.php';
 
             <!-- Submit Button -->
             <button type="submit" class="btn-login-cta" id="loginSubmitBtn" <?php echo $is_login_locked ? 'disabled' : ''; ?>>
-                <span>Sign In to RealEstate</span>
+                <span>Sign in to RealEstate</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
                     <polyline points="12 5 19 12 12 19"></polyline>
@@ -244,7 +284,7 @@ include 'includes/header.php';
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 </svg>
-                <span>Password protection plus a one-time email code keeps every account secure, including administrators.</span>
+                <span>Password protection plus a one-time email verification code keeps your account secure.</span>
             </div>
         </form>
 
@@ -282,6 +322,7 @@ include 'includes/header.php';
         </div>
     </div>
 </div>
+</div><!-- /.login-neon-wrap -->
 
 <script>
     // Password visibility toggle (eye icon and visible text control)
@@ -306,6 +347,7 @@ include 'includes/header.php';
             if (togglePasswordBtn) {
                 togglePasswordBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
                 togglePasswordBtn.setAttribute('title', show ? 'Hide password' : 'Show password');
+                togglePasswordBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
             }
 
             if (eyeIcon) {
@@ -354,6 +396,32 @@ include 'includes/header.php';
             document.getElementById('navLogoLink')
         ];
 
+        // While the lockout countdown is running, keep the user on this page.
+        // A Back press fires popstate; pushing the same state again cancels the
+        // navigation, so the temporary lock cannot be skipped with the browser
+        // Back button. The guard is removed as soon as the countdown ends.
+        const lockoutGuardState = { realestateLockoutGuard: true };
+
+        try {
+            history.pushState(lockoutGuardState, '', location.href);
+        } catch (e) {
+            // History state is unavailable in some embedded contexts.
+        }
+
+        function guardLockoutBack() {
+            if (remaining <= 0) {
+                return;
+            }
+
+            try {
+                history.pushState(lockoutGuardState, '', location.href);
+            } catch (e) {
+                // Ignore: the countdown still finishes normally.
+            }
+        }
+
+        window.addEventListener('popstate', guardLockoutBack);
+
         function formatSeconds(total) {
             total = Math.max(0, Math.floor(total));
             const minutes = Math.floor(total / 60);
@@ -388,6 +456,7 @@ include 'includes/header.php';
 
         function tick() {
             if (remaining <= 0) {
+                window.removeEventListener('popstate', guardLockoutBack);
                 if (countdown) {
                     countdown.textContent = '0:00';
                 }

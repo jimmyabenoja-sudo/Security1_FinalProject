@@ -1,6 +1,7 @@
 <?php
 $page_title = 'Reset Password';
 $container_class = 'login-main-container';
+$body_class = 'page-forgot';
 include 'config/db.php';
 require_once 'includes/otp.php';
 require_once 'includes/captcha.php';
@@ -50,82 +51,25 @@ $success = trim((string) ($_GET['success'] ?? ''));
 include 'includes/header.php';
 ?>
 
-<div class="login-showcase-wrapper">
-    <!-- Left Panel: Recovery Visual Showcase -->
-    <div class="login-visual-panel" style="background-image: url('assets/images/mansion.jpg');">
-        <div class="visual-top-badge">
-            <span class="badge-dot"></span>
-            <span class="badge-gold-star">&#9733;</span>
-            <span>Identity Security & Recovery</span>
-        </div>
-
-        <div class="visual-bottom-content">
-            <div class="visual-quote-tag">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-                Secure Client Portal
-            </div>
-            <h2 class="visual-title">Safeguarding Your <span>Estate Assets</span></h2>
-            <p class="visual-description">
-                Our multi-step recovery verifies your identity with a security question, then a 6-digit email code, before opening the password change step.
-            </p>
-
-            <div class="visual-stats-grid">
-                <div class="stat-glass-card">
-                    <div class="stat-value">256<span class="stat-value-gold">-Bit</span></div>
-                    <div class="stat-label">Encryption</div>
-                </div>
-                <div class="stat-glass-card">
-                    <div class="stat-value">3-Tier<span class="stat-value-gold">&#9733;</span></div>
-                    <div class="stat-label">Auth Verification</div>
-                </div>
-                <div class="stat-glass-card">
-                    <div class="stat-value">Instant<span class="stat-value-gold">✓</span></div>
-                    <div class="stat-label">Password Sync</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Right Panel: Password Recovery Form -->
-    <div class="login-form-panel">
-        <div class="login-brand-meta">
-            <div class="portal-tag">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-                Account Recovery
-            </div>
-            <h1 class="login-title"><?php echo $reset ? 'Choose Your Security Question' : 'Reset Password'; ?></h1>
-            <p class="login-subtitle">
-                <?php if ($reset): ?>
-                    Select one of your registered security questions, then enter your answer twice.
-                <?php else: ?>
-                    Enter your username and solve the CAPTCHA to begin the recovery process.
-                <?php endif; ?>
-            </p>
-        </div>
+<div class="forgot-standard">
+    <div class="forgot-standard-card">
+        <h1 class="forgot-standard-title"><?php echo $reset ? 'Choose Your Security Question' : 'Reset Password'; ?></h1>
+        <p class="forgot-standard-subtitle">
+            <?php if ($reset): ?>
+                Select one of your registered security questions, then enter your answer twice.
+            <?php else: ?>
+                Enter your username and solve the CAPTCHA to begin the recovery process.
+            <?php endif; ?>
+        </p>
 
         <?php if ($error !== ''): ?>
             <div class="alert alert-error" role="alert" style="margin-bottom: 14px;">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
                 <span><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></span>
             </div>
         <?php endif; ?>
 
         <?php if ($success !== ''): ?>
             <div class="alert alert-success" role="alert" style="margin-bottom: 14px;">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                </svg>
                 <span><?php echo htmlspecialchars($success, ENT_QUOTES, 'UTF-8'); ?></span>
             </div>
         <?php endif; ?>
@@ -133,10 +77,6 @@ include 'includes/header.php';
         <?php if ($is_locked): ?>
             <div class="login-lockout-box" id="resetLockoutBox" data-seconds-left="<?php echo (int) $lockout_seconds_left; ?>">
                 <div class="login-lockout-title">
-                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
                     <span>Too many failed recovery attempts</span>
                 </div>
                 <p class="login-lockout-copy">
@@ -151,48 +91,33 @@ include 'includes/header.php';
             </div>
         <?php elseif ($reset): ?>
             <div id="recovery_client_error" class="alert alert-error" role="alert" style="display:none; margin-bottom:14px;">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                </svg>
                 <span id="recovery_client_error_text"></span>
             </div>
 
-            <form action="forgot_password_process.php" method="POST" class="login-form" id="recoveryQuestionForm">
+            <form action="forgot_password_process.php" method="POST" class="forgot-standard-form" id="recoveryQuestionForm" autocomplete="off">
                 <input type="hidden" name="action" value="answer">
                 <input type="hidden" name="flow_token" value="<?php echo htmlspecialchars($reset['flow_token'], ENT_QUOTES, 'UTF-8'); ?>">
 
-                <div class="form-field-group">
-                    <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:6px;">
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--brand-blue);">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                        Choose the following question
-                    </div>
-
-                    <div style="display:grid; gap:8px;">
+                <div class="forgot-field">
+                    <label>Security question</label>
+                    <div class="forgot-options">
                         <?php foreach ($reset['questions'] as $index => $question): ?>
-                            <label class="auth-question-group" style="display:flex; align-items:flex-start; gap:10px; padding:12px; margin:0; cursor:pointer;">
+                            <label class="forgot-option">
                                 <input
                                     type="radio"
                                     name="question_index"
                                     value="<?php echo (int) ($index + 1); ?>"
                                     required
                                     <?php echo $index === 0 ? 'checked' : ''; ?>
-                                    style="margin-top:3px; flex:0 0 auto;"
                                 >
-                                <span style="font-size:12.5px; font-weight:700; color:var(--brand-blue); line-height:1.5;">
-                                    Q<?php echo (int) ($index + 1); ?>:
-                                    <span style="color:var(--primary);"><?php echo htmlspecialchars($question, ENT_QUOTES, 'UTF-8'); ?></span>
-                                </span>
+                                <span><?php echo htmlspecialchars($question, ENT_QUOTES, 'UTF-8'); ?></span>
                             </label>
                         <?php endforeach; ?>
                     </div>
                 </div>
 
-                <div class="form-field-group">
-                    <label for="answer">Your Answer</label>
+                <div class="forgot-field">
+                    <label for="answer">Your answer</label>
                     <input
                         type="text"
                         id="answer"
@@ -206,8 +131,8 @@ include 'includes/header.php';
                     >
                 </div>
 
-                <div class="form-field-group">
-                    <label for="reanswer">Re-enter Answer</label>
+                <div class="forgot-field">
+                    <label for="reanswer">Re-enter answer</label>
                     <input
                         type="text"
                         id="reanswer"
@@ -221,81 +146,43 @@ include 'includes/header.php';
                     >
                 </div>
 
-                <div class="login-support-note" style="margin-bottom:14px;">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    </svg>
-                    <span>Both answers must match. A correct answer sends a 6-digit reset code to the account email.</span>
-                </div>
+                <p class="forgot-hint">Both answers must match. A correct answer sends a 6-digit reset code to the account email.</p>
 
-                <button type="submit" class="btn-login-cta">
-                    <span>Verify Answer & Send Code</span>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
+                <button type="submit" class="btn btn-primary forgot-submit">Verify Answer &amp; Send Code</button>
 
-                <p style="margin:14px 0 0; text-align:center; font-size:13px;">
-                    <a href="forgot_password.php?restart=1" style="color:var(--brand-blue); font-weight:600;">Start over</a>
-                </p>
+                <p class="forgot-alt"><a href="forgot_password.php?restart=1">Start over</a></p>
             </form>
         <?php else: ?>
-            <form action="forgot_password_process.php" method="POST" class="login-form" id="forgotIdentifyForm">
+            <form action="forgot_password_process.php" method="POST" class="forgot-standard-form" id="forgotIdentifyForm" autocomplete="off">
                 <input type="hidden" name="action" value="identify">
 
-                <div class="form-field-group">
+                <div class="forgot-field">
                     <label for="username">Username</label>
-                    <div class="input-with-icon">
-                        <span class="field-icon">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg>
-                        </span>
-                        <input
-                            type="text"
-                            id="username"
-                            name="username"
-                            class="form-input"
-                            placeholder="e.g. juan_dela"
-                            pattern="[A-Za-z][A-Za-z0-9_]{5,17}"
-                            maxlength="18"
-                            title="6-18 characters, starts with a letter"
-                            required
-                            autofocus
-                            autocomplete="username"
-                        >
-                    </div>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-input"
+                        placeholder="Enter your username"
+                        pattern="[A-Za-z][A-Za-z0-9_]{5,17}"
+                        maxlength="18"
+                        title="6-18 characters, starts with a letter"
+                        required
+                        autofocus
+                        autocomplete="off"
+                    >
                 </div>
 
                 <?php echo captcha_widget(); ?>
 
-                <button type="submit" class="btn-login-cta" style="margin-top:10px;">
-                    <span>Continue</span>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </button>
+                <button type="submit" class="btn btn-primary forgot-submit">Continue</button>
             </form>
         <?php endif; ?>
 
-        <div class="form-footer-block">
-            <div class="form-divider">
-                <span>Remember your password?</span>
-            </div>
-            <a href="login.php" class="btn-create-account">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-                    <polyline points="10 17 15 12 10 7"></polyline>
-                    <line x1="15" y1="12" x2="3" y2="12"></line>
-                </svg>
-                <span>Back to Sign In</span>
-            </a>
-        </div>
+        <p class="forgot-back"><a href="login.php">Back to Sign In</a></p>
     </div>
 </div>
+
 
 <script>
 (function () {

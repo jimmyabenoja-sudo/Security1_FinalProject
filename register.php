@@ -1,9 +1,24 @@
 <?php
 $page_title = 'Create Account';
 $container_class = 'wide-container';
+$body_class = 'page-register';
 include 'config/db.php';
 require_once 'includes/captcha.php';
 include 'includes/header.php';
+?>
+<div class="auth-ambient-bg" aria-hidden="true">
+    <div class="auth-bg-photo"></div>
+    <div class="auth-bg-scrim"></div>
+    <div class="auth-bg-grid"></div>
+    <span class="auth-bg-orb auth-bg-orb--1"></span>
+    <span class="auth-bg-orb auth-bg-orb--2"></span>
+    <span class="auth-bg-orb auth-bg-orb--3"></span>
+    <span class="auth-bg-mote auth-bg-mote--1"></span>
+    <span class="auth-bg-mote auth-bg-mote--2"></span>
+    <span class="auth-bg-mote auth-bg-mote--3"></span>
+    <span class="auth-bg-mote auth-bg-mote--4"></span>
+</div>
+<?php
 
 $questions = [
     "What is your mother's maiden name?",
@@ -21,7 +36,8 @@ $questions = [
 $old = $_SESSION['register_old'] ?? [];
 unset($_SESSION['register_old']);
 ?>
-<div class="register-layout">
+<div class="register-neon-wrap">
+<div class="register-layout" data-aos="fade-up">
     <!-- Left Panel: Visual & Steps -->
     <aside class="register-sidebar">
         <div class="register-sidebar-content">
@@ -97,7 +113,7 @@ unset($_SESSION['register_old']);
             </div>
         <?php endif; ?>
 
-        <form action="register_process.php" method="POST" id="registerForm">
+        <form action="register_process.php" method="POST" id="registerForm" autocomplete="off">
 
             <noscript>
                 <style>
@@ -126,7 +142,7 @@ unset($_SESSION['register_old']);
             </div>
 
             <div class="form-row">
-                <div class="form-group">
+                <div class="form-group form-group--select">
                     <label for="account_type">Register As <span class="label-required" aria-hidden="true">*</span></label>
                     <select id="account_type" name="account_type" required>
                         <option value="">Select account type</option>
@@ -138,15 +154,28 @@ unset($_SESSION['register_old']);
                     <label for="username">Username <span class="label-required" aria-hidden="true">*</span></label>
                     <input type="text" id="username" name="username" placeholder="e.g. juan_dela"
                            pattern="[A-Za-z][A-Za-z0-9_]{5,17}" maxlength="18"
-                           title="6-18 characters, starts with a letter" required>
+                           title="6-18 characters, starts with a letter" required autocomplete="off">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="password">Password <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="password" id="password" name="password" placeholder="e.g. Juan@12345"
-                           minlength="8" required autocomplete="new-password">
+                    <div class="password-field">
+                        <input type="password" id="password" name="password"
+                               minlength="8" required autocomplete="off">
+                        <button type="button" class="password-toggle" data-password-toggle data-target="password"
+                                aria-label="Show password" aria-pressed="false" title="Show password">
+                            <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
                     <div class="password-strength" id="passwordStrength">
                         <div class="password-strength-track">
                             <div class="password-strength-fill" id="passwordStrengthFill"></div>
@@ -158,8 +187,21 @@ unset($_SESSION['register_old']);
                 </div>
                 <div class="form-group">
                     <label for="confirm_password">Re-enter Password <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="password" id="confirm_password" name="confirm_password" placeholder="e.g. Juan@12345"
-                           minlength="8" required autocomplete="new-password">
+                    <div class="password-field">
+                        <input type="password" id="confirm_password" name="confirm_password"
+                               minlength="8" required autocomplete="off">
+                        <button type="button" class="password-toggle" data-password-toggle data-target="confirm_password"
+                                aria-label="Show password" aria-pressed="false" title="Show password">
+                            <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                            <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                        </button>
+                    </div>
                     <div class="password-match-text" id="passwordMatchText" role="status" aria-live="polite"></div>
                 </div>
             </div>
@@ -184,26 +226,26 @@ unset($_SESSION['register_old']);
                     <label for="first_name">First Name <span class="label-required" aria-hidden="true">*</span></label>
                     <input type="text" id="first_name" name="first_name" placeholder="e.g. Juan" maxlength="50"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
-                           required>
+                           required autocomplete="off">
                     <div class="field-error" id="first_name_error" role="alert"></div>
                 </div>
                 <div class="form-group">
                     <label for="middle_name">Middle Name <span class="label-optional">(optional)</span></label>
                     <input type="text" id="middle_name" name="middle_name" placeholder="e.g. Santos" maxlength="50"
-                           title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS.">
+                           title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS." autocomplete="off">
                     <div class="field-error" id="middle_name_error" role="alert"></div>
                 </div>
                 <div class="form-group">
                     <label for="last_name">Last Name <span class="label-required" aria-hidden="true">*</span></label>
                     <input type="text" id="last_name" name="last_name" placeholder="e.g. Dela Cruz" maxlength="50"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
-                           required>
+                           required autocomplete="off">
                     <div class="field-error" id="last_name_error" role="alert"></div>
                 </div>
             </div>
 
             <div class="form-row">
-                <div class="form-group">
+                <div class="form-group form-group--select">
                     <label for="name_extension">Name Extension <span class="label-optional">(optional)</span></label>
                     <select id="name_extension" name="name_extension">
                         <option value="">None</option>
@@ -214,7 +256,7 @@ unset($_SESSION['register_old']);
                         <option value="IV">IV</option>
                     </select>
                 </div>
-                <div class="form-group">
+                <div class="form-group form-group--select">
                     <label for="gender">Gender <span class="label-required" aria-hidden="true">*</span></label>
                     <select id="gender" name="gender" required>
                         <option value="">Select gender</option>
@@ -226,13 +268,13 @@ unset($_SESSION['register_old']);
             </div>
 
             <div class="form-row">
-                <div class="form-group">
+                <div class="form-group form-group--date">
                     <label for="birthdate">Birthdate <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="date" id="birthdate" name="birthdate" required>
+                    <input type="date" id="birthdate" name="birthdate" required autocomplete="off">
                 </div>
-                <div class="form-group">
+                <div class="form-group form-group--readonly">
                     <label for="age">Age <span class="label-optional">(auto-computed)</span></label>
-                    <input type="number" id="age" name="age" placeholder="Auto-computed" readonly>
+                    <input type="number" id="age" name="age" placeholder="Auto-computed" readonly autocomplete="off">
                 </div>
             </div>
 
@@ -254,11 +296,11 @@ unset($_SESSION['register_old']);
             <div class="form-row">
                 <div class="form-group">
                     <label for="purok_street">Purok / Street <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="purok_street" name="purok_street" placeholder="e.g. Purok 2, Mabini St." maxlength="100" required>
+                    <input type="text" id="purok_street" name="purok_street" placeholder="e.g. Purok 2, Mabini St." maxlength="100" required autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="barangay">Barangay <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="barangay" name="barangay" placeholder="e.g. Poblacion" maxlength="100" required>
+                    <input type="text" id="barangay" name="barangay" placeholder="e.g. Poblacion" maxlength="100" required autocomplete="off">
                 </div>
             </div>
 
@@ -267,14 +309,14 @@ unset($_SESSION['register_old']);
                     <label for="municipal_city">Municipality / City <span class="label-required" aria-hidden="true">*</span></label>
                     <input type="text" id="municipal_city" name="municipal_city" placeholder="e.g. Cagayan de Oro" maxlength="100"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
-                           required>
+                           required autocomplete="off">
                     <div class="field-error" id="municipal_city_error" role="alert"></div>
                 </div>
                 <div class="form-group">
                     <label for="province">Province <span class="label-required" aria-hidden="true">*</span></label>
                     <input type="text" id="province" name="province" placeholder="e.g. Misamis Oriental" maxlength="100"
                            title="Must start with a capital letter. No numbers, special characters, double spaces, or ALL CAPS."
-                           required>
+                           required autocomplete="off">
                     <div class="field-error" id="province_error" role="alert"></div>
                 </div>
             </div>
@@ -282,21 +324,21 @@ unset($_SESSION['register_old']);
             <div class="form-row">
                 <div class="form-group">
                     <label for="country">Country <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="text" id="country" name="country" value="Philippines" maxlength="100" required>
+                    <input type="text" id="country" name="country" value="Philippines" maxlength="100" required autocomplete="off">
                 </div>
                 <div class="form-group">
                     <label for="zip_code">ZIP Code <span class="label-required" aria-hidden="true">*</span></label>
                     <input type="text" id="zip_code" name="zip_code" placeholder="e.g. 9000"
-                           pattern="[0-9]{4}" maxlength="4" title="4-digit ZIP code" required>
+                           pattern="[0-9]{4}" maxlength="4" title="4-digit ZIP code" required autocomplete="off">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
                     <label for="email">Email Address <span class="label-required" aria-hidden="true">*</span></label>
-                    <input type="email" id="email" name="email" placeholder="e.g. juan.dela@email.com" maxlength="100" required>
+                    <input type="email" id="email" name="email" placeholder="e.g. juan.dela@email.com" maxlength="100" required autocomplete="off">
                 </div>
-                <div class="form-group">
+                <div class="form-group form-group--phone">
                     <label for="contact_number">Contact Number <span class="label-required" aria-hidden="true">*</span></label>
                     <div class="phone-input-group">
                         <div class="phone-country-code">
@@ -304,7 +346,7 @@ unset($_SESSION['register_old']);
                             <span class="phone-code-label">Country Code</span>
                         </div>
                         <input type="tel" id="contact_number" name="contact_number" placeholder="e.g. 917 123 4567"
-                               maxlength="20" inputmode="tel" autocomplete="tel-national"
+                               maxlength="20" inputmode="tel" autocomplete="off"
                                title="Enter the 10-digit Philippine mobile number after +63, e.g. 9171234567" required>
                     </div>
                     <div class="field-error" id="contact_number_error" role="alert"></div>
@@ -327,7 +369,7 @@ unset($_SESSION['register_old']);
 
             <?php for ($i = 1; $i <= 3; $i++): ?>
                 <div class="form-row">
-                    <div class="form-group">
+                    <div class="form-group form-group--select">
                         <label for="auth_question<?php echo $i; ?>">Security Question <?php echo $i; ?> <span class="label-required" aria-hidden="true">*</span></label>
                         <select id="auth_question<?php echo $i; ?>" name="auth_question<?php echo $i; ?>" required>
                             <option value="">Select a question</option>
@@ -339,7 +381,7 @@ unset($_SESSION['register_old']);
                     <div class="form-group">
                         <label for="auth_answer<?php echo $i; ?>">Answer <?php echo $i; ?> <span class="label-required" aria-hidden="true">*</span></label>
                         <input type="text" id="auth_answer<?php echo $i; ?>" name="auth_answer<?php echo $i; ?>"
-                               placeholder="e.g. Santos" maxlength="255" required>
+                               placeholder="e.g. Santos" maxlength="255" required autocomplete="off">
                     </div>
                 </div>
             <?php endfor; ?>
@@ -376,7 +418,7 @@ unset($_SESSION['register_old']);
                 </noscript>
             </div>
 
-            <p style="margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: #64748b;">
+            <p class="register-otp-note">
                 After registration, we will email a 6-digit code to activate your account. You cannot log in until it is verified.
             </p>
 
@@ -396,12 +438,13 @@ unset($_SESSION['register_old']);
                 </button>
             </div>
 
-            <p style="text-align: center; margin-top: 14px; font-size: 13px; color: #64748b;">
-                Already have an account? <a href="login.php" style="color: #2563eb; font-weight: 600; text-decoration: none;">Log in here</a>
+            <p class="register-login-redirect">
+                Already have an account? <a href="login.php">Log in here</a>
             </p>
         </form>
     </div>
 </div>
+</div><!-- /.register-neon-wrap -->
 
 <!-- Floating Privacy Consent Banner -->
 <div class="privacy-banner" id="privacyBanner" role="region" aria-label="Privacy consent" hidden>
@@ -688,6 +731,30 @@ unset($_SESSION['register_old']);
 </script>
 
 <script>
+    // Password visibility toggles for the two password fields.
+    (function () {
+        var toggles = document.querySelectorAll('[data-password-toggle]');
+
+        Array.prototype.forEach.call(toggles, function (toggle) {
+            toggle.addEventListener('click', function () {
+                var input = document.getElementById(toggle.getAttribute('data-target'));
+                if (!input) {
+                    return;
+                }
+
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                toggle.classList.toggle('is-visible', show);
+                toggle.setAttribute('aria-pressed', show ? 'true' : 'false');
+                toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                toggle.setAttribute('title', show ? 'Hide password' : 'Show password');
+                input.focus({ preventScroll: true });
+            });
+        });
+    })();
+</script>
+
+<script>
     (function () {
         var form = document.getElementById('registerForm');
         if (!form) {
@@ -959,6 +1026,9 @@ unset($_SESSION['register_old']);
         var sideSteps = Array.prototype.slice.call(document.querySelectorAll('.register-step-item'));
         var panels = track ? Array.prototype.slice.call(track.querySelectorAll('.register-step-panel')) : [];
         var current = 0;
+        var passwordInput = document.getElementById('password');
+        var confirmInput = document.getElementById('confirm_password');
+        var strengthMeter = document.getElementById('passwordStrength');
 
         if (!form || !viewport || !track || !nav || panels.length === 0) {
             return;
@@ -994,6 +1064,30 @@ unset($_SESSION['register_old']);
             viewport.style.height = panels[current].offsetHeight + 'px';
         }
 
+        // The first step can only be left once the meter is green (strong) and
+        // both password fields match.
+        function passwordIsStrong() {
+            return !!(strengthMeter
+                && strengthMeter.classList.contains('is-strong')
+                && passwordInput
+                && confirmInput
+                && passwordInput.value !== ''
+                && passwordInput.value === confirmInput.value);
+        }
+
+        function syncNextButton() {
+            if (!next) {
+                return;
+            }
+
+            var locked = current === 0 && !passwordIsStrong();
+            next.disabled = locked;
+            next.setAttribute('aria-disabled', locked ? 'true' : 'false');
+            next.title = locked
+                ? 'Choose a strong password (green) and make sure both passwords match.'
+                : '';
+        }
+
         function setStep(index, focusFirst) {
             if (index < 0 || index >= panels.length) {
                 return;
@@ -1019,6 +1113,7 @@ unset($_SESSION['register_old']);
             updateSidebar();
             setStepError('');
             updateHeight();
+            syncNextButton();
 
             if (focusFirst) {
                 var firstField = panels[index].querySelector('input:not([type="hidden"]):not([readonly]), select, textarea');
@@ -1110,6 +1205,16 @@ unset($_SESSION['register_old']);
                     setStep(current + 1, true);
                 }
             });
+        }
+
+        if (passwordInput) {
+            passwordInput.addEventListener('input', syncNextButton);
+            passwordInput.addEventListener('change', syncNextButton);
+        }
+
+        if (confirmInput) {
+            confirmInput.addEventListener('input', syncNextButton);
+            confirmInput.addEventListener('change', syncNextButton);
         }
 
         // The form submit validator can jump back to the step containing the
