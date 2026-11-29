@@ -21,6 +21,7 @@
     var pingInFlight = false;
     var warningEl = null;
     var countdownEl = null;
+    var stayButtonEl = null;
     var redirecting = false;
 
     function remainingSeconds() {
@@ -54,13 +55,13 @@
         window.location.href = logoutUrl;
     }
 
-    function ping() {
+    function ping(force) {
         if (redirecting || pingInFlight) {
             return;
         }
 
         var now = Date.now();
-        if (now - lastPing < 15000) {
+        if (!force && now - lastPing < 15000) {
             return;
         }
 
@@ -135,22 +136,56 @@
         countdownEl = document.getElementById('sessionTimeoutCountdown');
 
         var stayButton = document.getElementById('sessionStayBtn');
+        stayButtonEl = stayButton;
         if (stayButton) {
             stayButton.addEventListener('click', function () {
                 lastActivity = Date.now();
                 hideWarning();
-                ping();
+                ping(true);
             });
         }
+
+        // Keep keyboard focus inside the dialog so the page behind it cannot
+        // be operated while the user has not made a choice.
+        warningEl.addEventListener('keydown', function (event) {
+            if (event.key !== 'Tab') {
+                return;
+            }
+
+            var focusables = warningEl.querySelectorAll('button, a[href]');
+            if (!focusables.length) {
+                return;
+            }
+
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
     }
 
     function showWarning(secondsLeft) {
         ensureWarning();
+
+        var wasVisible = warningEl.classList.contains('is-visible');
+
         if (countdownEl) {
             countdownEl.textContent = formatSeconds(secondsLeft);
         }
         warningEl.classList.add('is-visible');
         warningEl.setAttribute('aria-hidden', 'false');
+
+        // Put the choice in front of the user: the dialog is now modal, so
+        // only an explicit "Stay signed in" keeps the session alive.
+        if (!wasVisible && stayButtonEl) {
+            stayButtonEl.focus();
+        }
     }
 
     function hideWarning() {
@@ -164,6 +199,14 @@
 
     function onActivity(event) {
         if (redirecting) {
+            return;
+        }
+
+        // Once the "Are you still there?" dialog is open, no other input may
+        // extend the session. The user has to choose: click "Stay signed in",
+        // click "Log out now", or let the countdown reach zero and be signed
+        // out automatically.
+        if (warningEl && warningEl.classList.contains('is-visible')) {
             return;
         }
 
@@ -185,11 +228,14 @@
         ping();
     }
 
-    ['mousemove', 'keydown', 'click', 'scroll', 'touchstart', 'pointerdown'].forEach(function (eventName) {
+    // Only deliberate input keeps the session alive. Pointer movement alone is
+    // not activity, so the "Are you still there?" warning still appears when the
+    // mouse is merely moved around the page.
+    ['keydown', 'click', 'scroll', 'touchstart', 'pointerdown'].forEach(function (eventName) {
         document.addEventListener(eventName, onActivity, { passive: true });
     });
 
-    function tick() {
+    function syncWarning() {
         if (redirecting) {
             return;
         }
@@ -206,9 +252,26 @@
         } else {
             hideWarning();
         }
+    }
 
+    function tick() {
+        if (redirecting) {
+            return;
+        }
+
+        syncWarning();
         window.setTimeout(tick, 1000);
     }
+
+    // Background tabs throttle timers, so re-check the clock as soon as the
+    // page becomes visible again instead of waiting for the next tick.
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+            syncWarning();
+        }
+    });
+
+    window.addEventListener('focus', syncWarning);
 
     // After logout, do not let the browser restore a protected page from the
     // back/forward cache. Reloading makes the server check the session again.
