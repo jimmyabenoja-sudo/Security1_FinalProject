@@ -20,16 +20,9 @@ include 'includes/header.php';
 </div>
 <?php
 
-$questions = [
-    "What is your mother's maiden name?",
-    "What was the name of your first pet?",
-    "What is the name of your elementary school?",
-    "What city were you born in?",
-    "What is your favorite book?",
-    "What is your favorite food?",
-    "What was your childhood nickname?",
-    "What is the name of your best friend in high school?"
-];
+require_once 'includes/security_questions.php';
+
+$questions = security_questions();
 
 // A failed submission stores non-sensitive fields in the session so the
 // wizard can be prefilled after the redirect.

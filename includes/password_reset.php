@@ -8,30 +8,17 @@
  */
 
 require_once __DIR__ . '/login_lockout.php';
+require_once __DIR__ . '/security_questions.php';
 
 /**
  * Plausible security questions used to build a per-username decoy set.
+ *
+ * Uses the same list registration offers, so every question shown during
+ * password recovery is one an account could actually have chosen.
  */
 function password_reset_question_pool()
 {
-    return [
-        'What was the name of your first pet?',
-        'What city were you born in?',
-        'What was the model of your first car?',
-        'What was your childhood nickname?',
-        "What is your mother's maiden name?",
-        'What was the name of your first school?',
-        'What is the name of your favorite teacher?',
-        'What was your first job?',
-        'What is your favorite book?',
-        'What street did you grow up on?',
-        'What was your favorite food as a child?',
-        'What was the name of your best childhood friend?',
-        'What is your favorite vacation destination?',
-        'What was the make of your first phone?',
-        'What is the name of your first employer?',
-        'What was your favorite sports team as a child?',
-    ];
+    return security_questions();
 }
 
 /**
