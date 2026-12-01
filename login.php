@@ -38,12 +38,18 @@ if (is_array($login_lockout)) {
 }
 
 // Attempts left before the next temporary lock, set by login_process.php on a
-// wrong password. The username is carried along so the notice always refers to
-// the account that was actually checked, not a previously typed account.
+// wrong password. The username that failed is carried along only so the form
+// can keep it filled in; the visible notice never repeats it.
 $failed_attempts_left = isset($_GET['attempts_left']) ? max(0, (int) $_GET['attempts_left']) : 0;
-$failed_attempts_user = isset($_GET['attempt_user']) && is_string($_GET['attempt_user'])
-    ? trim($_GET['attempt_user'])
-    : '';
+$failed_attempts_user = '';
+
+if (isset($_GET['attempt_user']) && is_string($_GET['attempt_user'])) {
+    $candidate = trim($_GET['attempt_user']);
+
+    if (preg_match('/^[A-Za-z][A-Za-z0-9_]{0,49}$/', $candidate)) {
+        $failed_attempts_user = $candidate;
+    }
+}
 
 // Keep the submitted account visible after a failure, or show the account that
 // is currently locked. Other accounts can still be entered while one is locked.
@@ -51,6 +57,7 @@ $username_value = $lockout_username !== '' ? $lockout_username : $failed_attempt
 
 // After a wrong password the username is already correct, so put the cursor in
 // the empty password field instead of making the person retype the username.
+// This applies to every account, locked or not.
 $focus_password = !$is_login_locked && $failed_attempts_user !== '';
 
 include 'includes/header.php';
@@ -163,8 +170,7 @@ include 'includes/header.php';
                         <span class="alert-attempts">
                             <?php echo (int) $failed_attempts_left; ?>
                             <?php echo $failed_attempts_left === 1 ? 'attempt' : 'attempts'; ?>
-                            left<?php echo $failed_attempts_user !== '' ? ' for ' . htmlspecialchars($failed_attempts_user) : ''; ?>
-                            before a temporary lock.
+                            left before a temporary lock.
                         </span>
                     <?php endif; ?>
                 </span>
@@ -178,7 +184,7 @@ include 'includes/header.php';
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
-                    <span>Too many failed login attempts<?php echo $lockout_username !== '' ? ' for ' . htmlspecialchars($lockout_username) : ''; ?></span>
+                    <span>Too many failed login attempts</span>
                 </div>
                 <p class="login-lockout-copy">
                     Please wait <span class="login-lockout-countdown" id="lockoutCountdown"><?php echo htmlspecialchars(otp_countdown_text($lockout_seconds_left)); ?></span>
