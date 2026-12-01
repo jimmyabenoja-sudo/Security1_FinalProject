@@ -17,8 +17,8 @@
     var loginUrl = config.loginUrl || 'login.php';
 
     // Keep the server's activity timestamp fresh enough for short idle
-    // timeouts (for example 10 seconds) without pinging on every event.
-    var pingInterval = Math.min(15000, Math.max(1000, Math.floor(idleTimeout * 1000 / 3)));
+    // timeouts (for example 15 seconds) without pinging on every event.
+    var pingInterval = Math.min(15000, Math.max(1000, Math.floor(idleTimeout * 1000 / 15)));
 
     var lastActivity = Date.now();
     var lastPing = 0;

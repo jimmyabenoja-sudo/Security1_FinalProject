@@ -19,8 +19,8 @@
  */
 return [
     'd1_seconds' => 4,
-    'idle_timeout_seconds' => 10,
-    'idle_warning_seconds' => 10,
+    'idle_timeout_seconds' => 15,
+    'idle_warning_seconds' => 5,
     'ip_block_threshold' => 10,
     'ip_block_minutes' => 1440,
     'enforce_ip_blocks' => true,
