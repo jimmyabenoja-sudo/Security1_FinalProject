@@ -3,7 +3,7 @@
  * Login and session security settings.
  *
  * Progressive lockout thresholds:
- *   failure 3  -> 15 + D1 seconds
+ *   failure 3  -> 15 seconds
  *   failure 6  -> 30 + (2 x D1) seconds
  *   failure 9  -> 60 + (4 x D1) seconds
  *
@@ -20,7 +20,7 @@
 return [
     'd1_seconds' => 4,
     'idle_timeout_minutes' => 2,
-    'idle_warning_seconds' => 60,
+    'idle_warning_seconds' => 10,
     'ip_block_threshold' => 10,
     'ip_block_minutes' => 1440,
     'enforce_ip_blocks' => true,

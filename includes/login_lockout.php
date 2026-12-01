@@ -47,7 +47,7 @@ function login_lockout_seconds($failures, $d1_seconds)
     $tier = min(3, intdiv($failures, 3));
 
     if ($tier === 1) {
-        return 15 + $d1_seconds;
+        return 15;
     }
 
     if ($tier === 2) {
