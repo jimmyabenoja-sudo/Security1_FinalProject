@@ -33,21 +33,28 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
+$username = isset($_POST['username']) && is_string($_POST['username'])
+    ? trim($_POST['username'])
+    : '';
+
 // Server-side letter CAPTCHA check. A missing or invalid code is refused
-// before any credential or lockout logic runs.
+// before any credential or lockout logic runs. The username is still carried
+// back so only the CAPTCHA and password need to be entered again.
 $captcha = captcha_verify($_POST['captcha_code'] ?? '');
 if (!$captcha['ok']) {
     activity_log($conn, 'LOGIN_FAILED', [
         'reason' => 'captcha_failed',
         'message' => $captcha['error'],
-    ], null, trim((string) ($_POST['username'] ?? '')));
+    ], null, $username);
 
-    login_fail($captcha['error']);
+    $captcha_params = [];
+    if ($username !== '' && preg_match('/^[A-Za-z][A-Za-z0-9_]{0,49}$/', $username)) {
+        $captcha_params['attempt_user'] = $username;
+    }
+
+    login_fail($captcha['error'], $captcha_params);
 }
 
-$username = isset($_POST['username']) && is_string($_POST['username'])
-    ? trim($_POST['username'])
-    : '';
 $password = isset($_POST['password']) && is_string($_POST['password'])
     ? $_POST['password']
     : '';

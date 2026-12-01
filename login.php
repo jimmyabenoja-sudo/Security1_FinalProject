@@ -49,6 +49,10 @@ $failed_attempts_user = isset($_GET['attempt_user']) && is_string($_GET['attempt
 // is currently locked. Other accounts can still be entered while one is locked.
 $username_value = $lockout_username !== '' ? $lockout_username : $failed_attempts_user;
 
+// After a wrong password the username is already correct, so put the cursor in
+// the empty password field instead of making the person retype the username.
+$focus_password = !$is_login_locked && $failed_attempts_user !== '';
+
 include 'includes/header.php';
 ?>
 
@@ -225,7 +229,7 @@ include 'includes/header.php';
                     title="1-50 characters, starts with a letter"
                     value="<?php echo htmlspecialchars($username_value); ?>"
                     required
-                    autofocus
+                    <?php echo $focus_password ? '' : 'autofocus'; ?>
                     autocomplete="off"
                 >
                 <label for="username" class="lux-label">Username</label>
@@ -249,6 +253,7 @@ include 'includes/header.php';
                     maxlength="64"
                     title="Enter your password"
                     required
+                    <?php echo $focus_password ? 'autofocus' : ''; ?>
                     autocomplete="off"
                 >
                 <label for="password" class="lux-label">Password</label>
