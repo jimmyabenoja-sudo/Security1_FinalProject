@@ -8,9 +8,9 @@
  *   failure 9  -> 60 + (4 x D1) seconds
  *
  * The values below use the example seed D1 = 4. Change d1_seconds to your
- * assigned seed if it is different. Set idle_timeout_minutes to your assigned
- * idle-timeout seed; it is a plain number of minutes. The warning is shown
- * idle_warning_seconds before the timeout.
+ * assigned seed if it is different. Set idle_timeout_seconds to the assigned
+ * idle-timeout value in seconds. The warning is shown idle_warning_seconds
+ * before the timeout.
  *
  * Security monitoring:
  *   ip_block_threshold  - failures in 24 hours before an IP is blocked
@@ -19,7 +19,7 @@
  */
 return [
     'd1_seconds' => 4,
-    'idle_timeout_minutes' => 2,
+    'idle_timeout_seconds' => 10,
     'idle_warning_seconds' => 10,
     'ip_block_threshold' => 10,
     'ip_block_minutes' => 1440,

@@ -16,6 +16,10 @@
     var manualLogoutUrl = config.manualLogoutUrl || 'logout.php';
     var loginUrl = config.loginUrl || 'login.php';
 
+    // Keep the server's activity timestamp fresh enough for short idle
+    // timeouts (for example 10 seconds) without pinging on every event.
+    var pingInterval = Math.min(15000, Math.max(1000, Math.floor(idleTimeout * 1000 / 3)));
+
     var lastActivity = Date.now();
     var lastPing = 0;
     var pingInFlight = false;
@@ -61,7 +65,7 @@
         }
 
         var now = Date.now();
-        if (!force && now - lastPing < 15000) {
+        if (!force && now - lastPing < pingInterval) {
             return;
         }
 

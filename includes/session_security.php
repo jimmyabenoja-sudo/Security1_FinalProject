@@ -17,6 +17,13 @@ function session_security_config()
 function session_security_idle_seconds()
 {
     $config = session_security_config();
+
+    // Prefer an explicit seconds value so short demo timeouts work; older
+    // configurations that only set idle_timeout_minutes keep working.
+    if (isset($config['idle_timeout_seconds'])) {
+        return max(1, (int) $config['idle_timeout_seconds']);
+    }
+
     $minutes = max(1, (int) ($config['idle_timeout_minutes'] ?? 10));
 
     return $minutes * 60;
