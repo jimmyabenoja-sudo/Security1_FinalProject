@@ -76,11 +76,17 @@ function session_security_destroy()
 /**
  * Return the current session state and refresh last_activity when valid.
  *
+ * A small grace window lets an explicit "Stay signed in" request renew the
+ * session even when the browser and server clocks drift by a second. Normal
+ * page requests always use the strict timeout.
+ *
+ * @param int $grace Extra seconds allowed past the idle timeout.
  * @return array{authenticated: bool, expired: bool, remaining: int, idle: int, warning: int}
  */
-function session_security_status()
+function session_security_status($grace = 0)
 {
     $idle = session_security_idle_seconds();
+    $grace = max(0, (int) $grace);
     $warning = session_security_warning_seconds();
 
     if (!isset($_SESSION['user_id'])) {
@@ -109,7 +115,7 @@ function session_security_status()
 
     $elapsed = max(0, $now - (int) $_SESSION['last_activity']);
 
-    if ($elapsed >= $idle) {
+    if ($elapsed >= $idle + $grace) {
         return [
             'authenticated' => true,
             'expired' => true,
@@ -124,7 +130,7 @@ function session_security_status()
     return [
         'authenticated' => true,
         'expired' => false,
-        'remaining' => $idle - $elapsed,
+        'remaining' => max(0, $idle - $elapsed),
         'idle' => $idle,
         'warning' => $warning,
     ];

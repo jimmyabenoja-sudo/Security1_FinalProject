@@ -23,6 +23,7 @@
     var lastActivity = Date.now();
     var lastPing = 0;
     var pingInFlight = false;
+    var pendingStay = false;
     var warningEl = null;
     var countdownEl = null;
     var stayButtonEl = null;
@@ -59,8 +60,17 @@
         window.location.href = logoutUrl;
     }
 
-    function ping(force) {
-        if (redirecting || pingInFlight) {
+    function ping(force, action) {
+        if (redirecting) {
+            return;
+        }
+
+        if (pingInFlight) {
+            // A normal ping is already refreshing the session. A "stay"
+            // request must not be dropped, so queue it for when that finishes.
+            if (action === 'stay') {
+                pendingStay = true;
+            }
             return;
         }
 
@@ -78,12 +88,19 @@
             cache: 'no-store',
             headers: {
                 'X-Requested-With': 'XMLHttpRequest',
-                'Accept': 'application/json'
-            }
+                'Accept': 'application/json',
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: action === 'stay' ? 'action=stay' : ''
         })
             .then(function (response) {
                 if (response.status === 401) {
-                    redirectToLogin();
+                    // If the person just chose "Stay signed in", the queued
+                    // stay request (with its small grace window) gets a chance
+                    // to renew the session instead of sending them to login.
+                    if (!pendingStay) {
+                        redirectToLogin();
+                    }
                     return null;
                 }
 
@@ -99,7 +116,9 @@
                 }
 
                 if (data.expired || !data.authenticated) {
-                    redirectToLogin();
+                    if (!pendingStay) {
+                        redirectToLogin();
+                    }
                     return;
                 }
 
@@ -111,6 +130,11 @@
             })
             .finally(function () {
                 pingInFlight = false;
+
+                if (pendingStay && !redirecting) {
+                    pendingStay = false;
+                    ping(true, 'stay');
+                }
             });
     }
 
@@ -145,7 +169,9 @@
             stayButton.addEventListener('click', function () {
                 lastActivity = Date.now();
                 hideWarning();
-                ping(true);
+                // The explicit choice renews the session on the server and
+                // never sends the person to the login page.
+                ping(true, 'stay');
             });
         }
 
