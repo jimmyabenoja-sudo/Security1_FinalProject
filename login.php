@@ -38,8 +38,16 @@ if (is_array($login_lockout)) {
 }
 
 // Attempts left before the next temporary lock, set by login_process.php on a
-// wrong password.
+// wrong password. The username is carried along so the notice always refers to
+// the account that was actually checked, not a previously typed account.
 $failed_attempts_left = isset($_GET['attempts_left']) ? max(0, (int) $_GET['attempts_left']) : 0;
+$failed_attempts_user = isset($_GET['attempt_user']) && is_string($_GET['attempt_user'])
+    ? trim($_GET['attempt_user'])
+    : '';
+
+// Keep the submitted account visible after a failure, or show the account that
+// is currently locked. Other accounts can still be entered while one is locked.
+$username_value = $lockout_username !== '' ? $lockout_username : $failed_attempts_user;
 
 include 'includes/header.php';
 ?>
@@ -151,7 +159,8 @@ include 'includes/header.php';
                         <span class="alert-attempts">
                             <?php echo (int) $failed_attempts_left; ?>
                             <?php echo $failed_attempts_left === 1 ? 'attempt' : 'attempts'; ?>
-                            left before a temporary lock.
+                            left<?php echo $failed_attempts_user !== '' ? ' for ' . htmlspecialchars($failed_attempts_user) : ''; ?>
+                            before a temporary lock.
                         </span>
                     <?php endif; ?>
                 </span>
@@ -165,7 +174,7 @@ include 'includes/header.php';
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
-                    <span>Too many failed login attempts</span>
+                    <span>Too many failed login attempts<?php echo $lockout_username !== '' ? ' for ' . htmlspecialchars($lockout_username) : ''; ?></span>
                 </div>
                 <p class="login-lockout-copy">
                     Please wait <span class="login-lockout-countdown" id="lockoutCountdown"><?php echo htmlspecialchars(otp_countdown_text($lockout_seconds_left)); ?></span>
@@ -214,7 +223,7 @@ include 'includes/header.php';
                     pattern="[A-Za-z][A-Za-z0-9_]{0,49}"
                     maxlength="50"
                     title="1-50 characters, starts with a letter"
-                    value="<?php echo htmlspecialchars($lockout_username); ?>"
+                    value="<?php echo htmlspecialchars($username_value); ?>"
                     required
                     autofocus
                     autocomplete="off"
@@ -271,7 +280,7 @@ include 'includes/header.php';
             <?php echo captcha_widget(); ?>
 
             <!-- Submit Button -->
-            <button type="submit" class="btn-login-cta" id="loginSubmitBtn" <?php echo $is_login_locked ? 'disabled' : ''; ?>>
+            <button type="submit" class="btn-login-cta" id="loginSubmitBtn">
                 <span>Sign in to RealEstate</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>

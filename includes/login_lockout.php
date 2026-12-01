@@ -1,9 +1,10 @@
 <?php
 /**
- * Shared progressive login/recovery lockout logic.
+ * Shared login/recovery lockout logic.
  *
  * The login form and the forgot-password security-question step both count
- * failures in the same login_attempts table and use the same tiers.
+ * failures in the same login_attempts table. Each username keeps its own
+ * counter, and every third consecutive failure applies a fixed 15-second lock.
  */
 
 require_once __DIR__ . '/security_alerts.php';
@@ -32,36 +33,27 @@ function login_lockout_get(PDO $conn, $username)
 /**
  * Return the lockout duration for a failure count, or 0 when no lock is due.
  *
- * Locks happen at consecutive failures 3, 6 and 9. After that the third-tier
- * duration repeats every third failure.
+ * Every third consecutive failure (3, 6, 9, ...) applies the same fixed
+ * 15-second lock, so the countdown never grows between attempts or accounts.
+ * The legacy $d1_seconds argument is accepted for existing callers but no
+ * longer changes the duration.
  */
-function login_lockout_seconds($failures, $d1_seconds)
+function login_lockout_seconds($failures, $d1_seconds = 0)
 {
     $failures = max(0, (int) $failures);
-    $d1_seconds = max(0, (int) $d1_seconds);
 
     if ($failures < 3 || $failures % 3 !== 0) {
         return 0;
     }
 
-    $tier = min(3, intdiv($failures, 3));
-
-    if ($tier === 1) {
-        return 15;
-    }
-
-    if ($tier === 2) {
-        return 30 + (2 * $d1_seconds);
-    }
-
-    return 60 + (4 * $d1_seconds);
+    return 15;
 }
 
 /**
- * Record a failed credential or security-answer check and apply a progressive
- * lock when due.
+ * Record a failed credential or security-answer check and apply the fixed
+ * 15-second lock when due.
  *
- * When a real account reaches a new lockout tier, the owner is emailed once for
+ * When a real account reaches a new alert tier, the owner is emailed once for
  * that tier. Nonexistent usernames are still rate-limited, but no email is sent
  * because there is no real owner to warn.
  */
@@ -103,8 +95,9 @@ function login_record_failure(PDO $conn, $username, $attempt, $d1_seconds, $user
             'account_exists' => is_array($user),
         ], $user['id_number'] ?? null, $username);
 
-        // Tier 1 = failures 3, tier 2 = failures 6, tier 3 = failures 9+.
-        // Only alert when this failure streak has not already alerted this tier.
+        // Alert tier 1 = failures 3, tier 2 = failures 6, tier 3 = failures 9+.
+        // The lock duration is fixed at 15 seconds, but each tier still sends
+        // at most one email for the current failure streak.
         $tier = min(3, intdiv($failures, 3));
         $alerted_tier = $attempt ? (int) ($attempt['alerted_tier'] ?? 0) : 0;
 

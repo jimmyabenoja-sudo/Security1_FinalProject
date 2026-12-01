@@ -2,15 +2,14 @@
 /**
  * Login and session security settings.
  *
- * Progressive lockout thresholds:
- *   failure 3  -> 15 seconds
- *   failure 6  -> 30 + (2 x D1) seconds
- *   failure 9  -> 60 + (4 x D1) seconds
+ * Lockout:
+ *   every third consecutive failure (3, 6, 9, ...) -> 15 seconds.
  *
- * The values below use the example seed D1 = 4. Change d1_seconds to your
- * assigned seed if it is different. Set idle_timeout_seconds to the assigned
- * idle-timeout value in seconds. The warning is shown idle_warning_seconds
- * before the timeout.
+ * The lock duration is fixed so the countdown never grows between attempts or
+ * accounts. d1_seconds is kept for backward compatibility with older callers
+ * but no longer changes the lock duration. Set idle_timeout_seconds to the
+ * assigned idle-timeout value in seconds. The warning is shown
+ * idle_warning_seconds before the timeout.
  *
  * Security monitoring:
  *   ip_block_threshold  - failures in 24 hours before an IP is blocked

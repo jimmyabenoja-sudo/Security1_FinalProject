@@ -70,19 +70,22 @@ The same rule applies to registration and password reset.
 
 The two-step login uses the values in `config/login_security.php`.
 
-Progressive lockout with `D1` seconds:
+Every third consecutive failure applies the same fixed 15-second lockout:
 
-- 3 consecutive failures: `15 + D1` seconds
-- 6 consecutive failures: `30 + (2 x D1)` seconds
-- 9 consecutive failures: `60 + (4 x D1)` seconds
+- 3 consecutive failures: 15 seconds
+- 6 consecutive failures: 15 seconds
+- 9 or more consecutive failures: 15 seconds
 
-The file currently uses `D1 = 4` from the example, so the lockouts are
-19, 38 and 76 seconds. Change `d1_seconds` if your assigned seed is different.
+Each username has its own row in `login_attempts`, so its failure counter and
+lockout are independent. Switching to another account neither extends nor
+consumes the first account's remaining attempts; returning to the first account
+continues its own counter.
 
 While a username is locked, the login page shows a live countdown and a
-`Forgot Password? Reset Here` link. The Log-in button, the
-`Please register here` link, the `Return to Homepage` link, the logo, and the
-nav-bar `Home` and `Register` links are disabled until the countdown ends.
+`Forgot Password? Reset Here` link. The form stays available so a different
+account can be entered, while the Back button and the `Please register here`,
+`Return to Homepage`, logo, nav-bar `Home`, and nav-bar `Register` links are
+guarded until the countdown ends.
 
 A successful login (after OTP verification) deletes the failure row, resetting
 the counter. Failed credentials are counted on the server, and a locked

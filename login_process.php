@@ -112,7 +112,10 @@ if (!$password_valid) {
 
     login_fail(
         $failure['locked'] ? '' : $generic_error,
-        $failure['locked'] ? [] : ['attempts_left' => (int) ($failure['attempts_left'] ?? 0)]
+        $failure['locked'] ? [] : [
+            'attempts_left' => (int) ($failure['attempts_left'] ?? 0),
+            'attempt_user' => $username,
+        ]
     );
 }
 
@@ -193,5 +196,8 @@ activity_log($conn, $failure_action, [
 
 login_fail(
     $failure['locked'] ? '' : $generic_error,
-    $failure['locked'] ? [] : ['attempts_left' => (int) ($failure['attempts_left'] ?? 0)]
+    $failure['locked'] ? [] : [
+        'attempts_left' => (int) ($failure['attempts_left'] ?? 0),
+        'attempt_user' => $username,
+    ]
 );

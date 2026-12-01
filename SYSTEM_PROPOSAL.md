@@ -114,7 +114,7 @@ The public registration form only creates buyers and sellers. Administrator acco
 | Bot protection | A built-in five-letter CAPTCHA is verified server-side before credential checks. |
 | OTP verification | Six-digit codes generated with `random_int()`, stored as hashes, single-use, time-limited, attempt-limited, and resend-cooldown protected. |
 | Session security | HttpOnly, SameSite=Lax cookies; HTTPS-aware Secure flag; session ID regeneration after login; idle timeout; cache prevention. |
-| Login lockout | Consecutive failure tracking with escalating lockout tiers and alert emails. |
+| Login lockout | Per-account consecutive failure tracking with a fixed 15-second lockout and alert emails. |
 | IP blocking | Security monitor can block addresses that exceed the failure threshold. |
 | Audit trail | Append-only `activity_logs`; application helpers only perform `INSERT`. |
 | Admin authorization | Dashboard validates `users.role = 'admin'` from the database on every request. |
