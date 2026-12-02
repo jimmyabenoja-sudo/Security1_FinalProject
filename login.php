@@ -55,10 +55,10 @@ if (isset($_GET['attempt_user']) && is_string($_GET['attempt_user'])) {
 // is currently locked. Other accounts can still be entered while one is locked.
 $username_value = $lockout_username !== '' ? $lockout_username : $failed_attempts_user;
 
-// After a wrong password the username is already correct, so put the cursor in
-// the empty password field instead of making the person retype the username.
-// This applies to every account, locked or not.
-$focus_password = !$is_login_locked && $failed_attempts_user !== '';
+// Whenever the username is already filled in (after a wrong password or during
+// a lockout), put the cursor straight in the empty password field so nobody has
+// to type the username again. This applies to every account.
+$focus_password = $username_value !== '';
 
 include 'includes/header.php';
 ?>
@@ -291,7 +291,7 @@ include 'includes/header.php';
             <?php echo captcha_widget(); ?>
 
             <!-- Submit Button -->
-            <button type="submit" class="btn-login-cta" id="loginSubmitBtn">
+            <button type="submit" class="btn-login-cta" id="loginSubmitBtn"<?php echo $is_login_locked ? ' disabled aria-disabled="true"' : ''; ?>>
                 <span>Sign in to RealEstate</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -464,6 +464,7 @@ include 'includes/header.php';
             if (loginButton) {
                 loginButton.disabled = false;
                 loginButton.removeAttribute('disabled');
+                loginButton.removeAttribute('aria-disabled');
                 loginButton.style.opacity = '';
                 loginButton.style.pointerEvents = '';
             }

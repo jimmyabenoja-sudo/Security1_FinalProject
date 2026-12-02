@@ -1528,6 +1528,20 @@ html:not(.aos-ready) [data-aos] {
     transform: translateY(-1px);
 }
 
+/* Locked account: keep the action visibly unusable until the countdown ends. */
+.page-login .btn-login-cta:disabled,
+.page-login .btn-login-cta[disabled] {
+    background: linear-gradient(135deg, #475569 0%, #334155 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transform: none;
+    cursor: not-allowed;
+}
+
+.page-login .btn-login-cta:disabled::before,
+.page-login .btn-login-cta[disabled]::before {
+    display: none;
+}
+
 .page-login .login-support-note {
     border-color: rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.07);
