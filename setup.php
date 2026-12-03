@@ -43,7 +43,8 @@ try {
         auth_question3 VARCHAR(255) NOT NULL,
         auth_answer3 VARCHAR(255) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        email_verified_at DATETIME DEFAULT NULL
+        email_verified_at DATETIME DEFAULT NULL,
+        privacy_consent_at DATETIME DEFAULT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
     // Add the verification column when upgrading an existing installation.
@@ -51,6 +52,13 @@ try {
     if ($columnCheck->rowCount() === 0) {
         $conn->exec("ALTER TABLE users ADD COLUMN email_verified_at DATETIME DEFAULT NULL AFTER created_at");
         $conn->exec("UPDATE users SET email_verified_at = created_at WHERE email_verified_at IS NULL");
+    }
+
+    // Record when the account accepted the Privacy Notice.
+    $columnCheck = $conn->query("SHOW COLUMNS FROM users LIKE 'privacy_consent_at'");
+    if ($columnCheck->rowCount() === 0) {
+        $conn->exec("ALTER TABLE users ADD COLUMN privacy_consent_at DATETIME DEFAULT NULL AFTER email_verified_at");
+        $conn->exec("UPDATE users SET privacy_consent_at = created_at WHERE privacy_consent_at IS NULL");
     }
 
     // Administrators are ordinary users with an explicit role. They sign in
@@ -75,14 +83,14 @@ try {
             birthdate, age, gender, email, contact_number,
             purok_street, barangay, municipal_city, province, country, zip_code,
             auth_question1, auth_answer1, auth_question2, auth_answer2,
-            auth_question3, auth_answer3, created_at, email_verified_at
+            auth_question3, auth_answer3, created_at, email_verified_at, privacy_consent_at
         )
         SELECT ?, ?, 'admin', 'admin', ?,
             'System', NULL, 'Administrator', NULL,
             '2000-01-01', 26, 'Other', ?, ?,
             'Admin Office', 'Admin', 'Admin', 'Admin', 'Philippines', '0000',
             'Admin account recovery', ?, 'Admin account recovery', ?,
-            'Admin account recovery', ?, NOW(), NOW()
+            'Admin account recovery', ?, NOW(), NOW(), NOW()
         WHERE NOT EXISTS (
             SELECT 1 FROM users WHERE username = 'Admin' OR id_number = 'ADMIN-0001'
         )"

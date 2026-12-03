@@ -268,8 +268,8 @@ $sql = "INSERT INTO users
         (id_number, username, account_type, password, first_name, middle_name, last_name, name_extension,
          birthdate, age, gender, email, contact_number, purok_street, barangay, municipal_city,
          province, country, zip_code, auth_question1, auth_answer1, auth_question2, auth_answer2,
-         auth_question3, auth_answer3)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+         auth_question3, auth_answer3, privacy_consent_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
 
 try {
     $stmt = $conn->prepare($sql);

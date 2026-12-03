@@ -41,7 +41,8 @@ $conn->exec("CREATE TABLE users (
     auth_question3 VARCHAR(255) NOT NULL,
     auth_answer3 VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    email_verified_at DATETIME DEFAULT NULL
+    email_verified_at DATETIME DEFAULT NULL,
+    privacy_consent_at DATETIME DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
 // The administrator is a normal user row with the admin role. They sign in
@@ -53,14 +54,14 @@ $admin_stmt = $conn->prepare(
         birthdate, age, gender, email, contact_number,
         purok_street, barangay, municipal_city, province, country, zip_code,
         auth_question1, auth_answer1, auth_question2, auth_answer2,
-        auth_question3, auth_answer3, created_at, email_verified_at
+        auth_question3, auth_answer3, created_at, email_verified_at, privacy_consent_at
     ) VALUES (
         ?, ?, 'admin', 'admin', ?,
         'System', NULL, 'Administrator', NULL,
         '2000-01-01', 26, 'Other', ?, ?,
         'Admin Office', 'Admin', 'Admin', 'Admin', 'Philippines', '0000',
         'Admin account recovery', ?, 'Admin account recovery', ?,
-        'Admin account recovery', ?, NOW(), NOW()
+        'Admin account recovery', ?, NOW(), NOW(), NOW()
     )"
 );
 $admin_stmt->execute([
