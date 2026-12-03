@@ -75,6 +75,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
+if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+    register_fail('Your session expired. Please reload the page and try again.');
+}
+
+// Hidden honeypot: real users never fill this off-screen field.
+if (trim((string) ($_POST['website'] ?? '')) !== '') {
+    register_fail('Registration failed. Please try again.');
+}
+
 $captcha = captcha_verify($_POST['captcha_code'] ?? '');
 if (!$captcha['ok']) {
     register_fail($captcha['error']);

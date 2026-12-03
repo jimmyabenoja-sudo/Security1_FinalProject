@@ -33,9 +33,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
+if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+    login_fail('Your session expired. Please reload the page and try again.');
+}
+
 $username = isset($_POST['username']) && is_string($_POST['username'])
     ? trim($_POST['username'])
     : '';
+
+// Hidden honeypot: real users never fill this off-screen field.
+if (trim((string) ($_POST['website'] ?? '')) !== '') {
+    activity_log($conn, 'LOGIN_FAILED', [
+        'reason' => 'honeypot',
+    ], null, $username);
+
+    login_fail('Invalid username or password.');
+}
 
 // Server-side letter CAPTCHA check. A missing or invalid code is refused
 // before any credential or lockout logic runs. The username is still carried

@@ -15,6 +15,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/../includes/session_security.php';
+require_once __DIR__ . '/../includes/csrf.php';
 
 if (!defined('SESSION_SECURITY_NO_ENFORCE')) {
     session_security_enforce();

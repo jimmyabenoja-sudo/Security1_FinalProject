@@ -216,6 +216,11 @@ include 'includes/header.php';
         <?php endif; ?>
 
         <form action="login_process.php" method="POST" class="login-form" id="loginForm" autocomplete="off">
+            <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label for="hp_website">Website</label>
+                <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <?php echo csrf_field(); ?>
             <!-- Username Input -->
             <div class="lux-field lux-field--icon has-icon">
                 <span class="lux-field-icon" aria-hidden="true">

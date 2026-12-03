@@ -97,6 +97,11 @@ include 'includes/header.php';
             <form action="forgot_password_process.php" method="POST" class="forgot-standard-form" id="recoveryQuestionForm" autocomplete="off">
                 <input type="hidden" name="action" value="answer">
                 <input type="hidden" name="flow_token" value="<?php echo htmlspecialchars($reset['flow_token'], ENT_QUOTES, 'UTF-8'); ?>">
+                <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+                    <label for="hp_website_answer">Website</label>
+                    <input type="text" id="hp_website_answer" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <?php echo csrf_field(); ?>
 
                 <div class="forgot-field">
                     <label>Security question</label>
@@ -155,6 +160,11 @@ include 'includes/header.php';
         <?php else: ?>
             <form action="forgot_password_process.php" method="POST" class="forgot-standard-form" id="forgotIdentifyForm" autocomplete="off">
                 <input type="hidden" name="action" value="identify">
+                <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+                    <label for="hp_website_identify">Website</label>
+                    <input type="text" id="hp_website_identify" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <?php echo csrf_field(); ?>
 
                 <div class="forgot-field">
                     <label for="username">Username</label>

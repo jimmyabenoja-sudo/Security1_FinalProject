@@ -30,7 +30,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit();
 }
 
+if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+    forgot_fail('Your session expired. Please reload the page and try again.');
+}
+
 $action = (string) ($_POST['action'] ?? '');
+
+// Hidden honeypot: real users never fill this off-screen field.
+if (trim((string) ($_POST['website'] ?? '')) !== '') {
+    forgot_fail('We could not process that request. Please try again.');
+}
 
 if ($action === 'identify') {
     // The CAPTCHA belongs to the identify step only.

@@ -107,6 +107,11 @@ unset($_SESSION['register_old']);
         <?php endif; ?>
 
         <form action="register_process.php" method="POST" id="registerForm" autocomplete="off">
+            <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label for="hp_website">Website</label>
+                <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <?php echo csrf_field(); ?>
 
             <noscript>
                 <style>
