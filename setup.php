@@ -29,7 +29,7 @@ try {
         age INT NOT NULL,
         gender ENUM('Male', 'Female', 'Other') NOT NULL,
         email VARCHAR(100) NOT NULL,
-        contact_number VARCHAR(15) NOT NULL,
+        contact_number VARCHAR(255) NOT NULL,
         purok_street VARCHAR(100) NOT NULL,
         barangay VARCHAR(100) NOT NULL,
         municipal_city VARCHAR(100) NOT NULL,
@@ -62,6 +62,10 @@ try {
 
     $conn->exec("ALTER TABLE users MODIFY COLUMN account_type ENUM('buyer', 'seller', 'admin') NOT NULL DEFAULT 'buyer'");
 
+    // contact_number now stores AES-256-GCM ciphertext, which is longer than
+    // the original 15-character plaintext column.
+    $conn->exec("ALTER TABLE users MODIFY COLUMN contact_number VARCHAR(255) NOT NULL");
+
     // Seed the administrator directly in the database. Registration never
     // creates an admin account. Username Admin, password @dm1n.
     $admin_stmt = $conn->prepare(
@@ -75,7 +79,7 @@ try {
         )
         SELECT ?, ?, 'admin', 'admin', ?,
             'System', NULL, 'Administrator', NULL,
-            '2000-01-01', 26, 'Other', ?, '00000000000',
+            '2000-01-01', 26, 'Other', ?, ?,
             'Admin Office', 'Admin', 'Admin', 'Admin', 'Philippines', '0000',
             'Admin account recovery', ?, 'Admin account recovery', ?,
             'Admin account recovery', ?, NOW(), NOW()
@@ -88,6 +92,7 @@ try {
         'Admin',
         '$2y$10$UUhTpPRRj0zzuy6e4K4L1uPTrrHiWJLK6eqOYvV6N.M78Clvl8un2',
         $admin_email,
+        contact_encrypt('00000000000'),
         '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',
         '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',
         '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',

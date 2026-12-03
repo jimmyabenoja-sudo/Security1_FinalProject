@@ -33,6 +33,7 @@ try {
 }
 
 require_once __DIR__ . '/../includes/activity_log.php';
+require_once __DIR__ . '/../includes/contact_crypto.php';
 require_once __DIR__ . '/../includes/ip_block.php';
 
 // Blocked addresses are refused before the page or JSON endpoint can render.

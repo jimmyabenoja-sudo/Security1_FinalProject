@@ -274,7 +274,7 @@ try {
 
         $params = [
             $username, $first_name, $middle_name, $last_name, $name_extension,
-            $gender, $birthdate, $age, $email, $contact_number,
+            $gender, $birthdate, $age, $email, contact_encrypt($contact_number),
             $purok_street, $barangay, $municipal_city, $province,
             $country, $zip_code,
             $questions[1], $hashed_answers[1],
@@ -318,7 +318,7 @@ try {
     $conn->prepare($sql)->execute([
         $new_id, $username, password_hash($password, PASSWORD_DEFAULT),
         $first_name, $middle_name, $last_name, $name_extension,
-        $birthdate, $age, $gender, $email, $contact_number,
+        $birthdate, $age, $gender, $email, contact_encrypt($contact_number),
         $purok_street, $barangay, $municipal_city, $province, $country, $zip_code,
         $questions[1], $hashed_answers[1],
         $questions[2], $hashed_answers[2],

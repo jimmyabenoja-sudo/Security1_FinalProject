@@ -232,7 +232,7 @@ include 'includes/admin_header.php';
             <div class="admin-field">
                 <label for="contact_number">Contact Number <span class="admin-required">*</span></label>
                 <input type="text" id="contact_number" name="contact_number" maxlength="15"
-                       value="<?php echo htmlspecialchars($seller['contact_number']); ?>"
+                       value="<?php echo htmlspecialchars(contact_decrypt($seller['contact_number'])); ?>"
                        placeholder="09171234567" required autocomplete="off">
                 <span class="admin-field-hint">Philippine mobile number (09xxxxxxxxx or +639xxxxxxxxx).</span>
             </div>

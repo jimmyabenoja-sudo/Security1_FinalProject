@@ -113,7 +113,7 @@ try {
     $stmt = $conn->prepare($sql);
     $stmt->execute([
         $first_name, $middle_name, $last_name, $name_extension,
-        $gender, $birthdate, $age, $email, $contact_number,
+        $gender, $birthdate, $age, $email, contact_encrypt($contact_number),
         $purok_street, $barangay, $municipal_city, $province,
         $country, $zip_code, $member_id
     ]);

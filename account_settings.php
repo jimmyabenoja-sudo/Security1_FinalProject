@@ -150,7 +150,7 @@ include 'includes/header.php';
                 </div>
                 <div class="form-group">
                     <label for="contact_number">Contact Number</label>
-                    <input type="text" id="contact_number" name="contact_number" maxlength="15" value="<?php echo htmlspecialchars($user['contact_number']); ?>" required autocomplete="off">
+                    <input type="text" id="contact_number" name="contact_number" maxlength="15" value="<?php echo htmlspecialchars(contact_decrypt($user['contact_number'])); ?>" required autocomplete="off">
                 </div>
             </div>
 

@@ -266,7 +266,7 @@ try {
     $stmt = $conn->prepare($sql);
     $stmt->execute([
         $id_number, $username, $account_type, $hashed_password, $first_name, $middle_name, $last_name, $name_extension,
-        $birthdate, $age, $gender, $email, $contact_number, $purok_street, $barangay, $municipal_city,
+        $birthdate, $age, $gender, $email, contact_encrypt($contact_number), $purok_street, $barangay, $municipal_city,
         $province, $country, $zip_code, $auth_question1, $hashed_answer1, $auth_question2, $hashed_answer2,
         $auth_question3, $hashed_answer3
     ]);

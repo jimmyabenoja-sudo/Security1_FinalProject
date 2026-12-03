@@ -12,6 +12,9 @@ config/recaptcha.local.php
 # Local administrator OTP mailbox
 config/admin.local.php
 
+# Local AES-256-GCM key for users.contact_number
+config/contact_key.local.php
+
 # Editor / OS files
 .DS_Store
 Thumbs.db

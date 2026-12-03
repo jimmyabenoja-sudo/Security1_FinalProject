@@ -80,7 +80,7 @@ if ($existing) {
         ) VALUES (
             'ADMIN-0001', 'Admin', 'admin', 'admin', ?,
             'System', NULL, 'Administrator', NULL,
-            '2000-01-01', 26, 'Other', ?, '00000000000',
+            '2000-01-01', 26, 'Other', ?, ?,
             'Admin Office', 'Admin', 'Admin', 'Admin', 'Philippines', '0000',
             'Admin account recovery', ?, 'Admin account recovery', ?,
             'Admin account recovery', ?, NOW(), NOW()
@@ -89,6 +89,7 @@ if ($existing) {
     $insert->execute([
         $admin_hash,
         $admin_email,
+        contact_encrypt('00000000000'),
         $answer_hash,
         $answer_hash,
         $answer_hash,

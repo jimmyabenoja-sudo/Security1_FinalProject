@@ -27,7 +27,7 @@ $conn->exec("CREATE TABLE users (
     age INT NOT NULL,
     gender VARCHAR(10) NOT NULL,
     email VARCHAR(100) NOT NULL,
-    contact_number VARCHAR(15) NOT NULL,
+    contact_number VARCHAR(255) NOT NULL,
     purok_street VARCHAR(100) NOT NULL,
     barangay VARCHAR(100) NOT NULL,
     municipal_city VARCHAR(100) NOT NULL,
@@ -57,7 +57,7 @@ $admin_stmt = $conn->prepare(
     ) VALUES (
         ?, ?, 'admin', 'admin', ?,
         'System', NULL, 'Administrator', NULL,
-        '2000-01-01', 26, 'Other', ?, '00000000000',
+        '2000-01-01', 26, 'Other', ?, ?,
         'Admin Office', 'Admin', 'Admin', 'Admin', 'Philippines', '0000',
         'Admin account recovery', ?, 'Admin account recovery', ?,
         'Admin account recovery', ?, NOW(), NOW()
@@ -68,6 +68,7 @@ $admin_stmt->execute([
     'Admin',
     '$2y$10$UUhTpPRRj0zzuy6e4K4L1uPTrrHiWJLK6eqOYvV6N.M78Clvl8un2',
     $admin_email,
+    contact_encrypt('00000000000'),
     '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',
     '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',
     '$2y$10$C12y3BEnB0Z4lLRJrSQvs.e3jMDdffSamWRh5zN4P2o5p24EcIwNi',
