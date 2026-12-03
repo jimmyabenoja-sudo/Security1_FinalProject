@@ -15,6 +15,9 @@ config/admin.local.php
 # Local AES-256-GCM key for users.contact_number
 config/contact_key.local.php
 
+# Local database credentials
+config/db.local.php
+
 # Editor / OS files
 .DS_Store
 Thumbs.db

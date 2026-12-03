@@ -20,10 +20,27 @@ if (!defined('SESSION_SECURITY_NO_ENFORCE')) {
     session_security_enforce();
 }
 
-$host = 'localhost';
-$dbname = 'realstate_db';
-$db_user = 'root';
-$db_pass = '';
+// Local development defaults. Real credentials belong in the ignored
+// config/db.local.php; config/db.local.example.php shows the expected shape.
+$db_config = [
+    'host' => 'localhost',
+    'dbname' => 'realstate_db',
+    'user' => 'root',
+    'pass' => '',
+];
+
+$db_local = __DIR__ . '/db.local.php';
+if (is_file($db_local)) {
+    $override = require $db_local;
+    if (is_array($override)) {
+        $db_config = array_merge($db_config, $override);
+    }
+}
+
+$host = (string) $db_config['host'];
+$dbname = (string) $db_config['dbname'];
+$db_user = (string) $db_config['user'];
+$db_pass = (string) $db_config['pass'];
 
 try {
     $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $db_user, $db_pass);
